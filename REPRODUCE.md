@@ -263,13 +263,12 @@ Every hardware run of the paper is in the repository, so all hardware tables are
 | tinyA and tinyB on the three devices | `data/tiny/tiny_ibm/`, `tiny_iqm/`, `tiny_piastq/` | `plan.json`, `circuits.qpy`, raw counts, `analysis.csv` |
 | job identifiers | `data/hardware/ibm_jobs.json`, `iqm_jobs.json`, `piastq_jobs.json` | one entry per job |
 | calibration | `data/hardware/calibration/`, and the `calibration` entries of the plans | snapshots of the days of the runs |
-| models of the 8 benchmark instances | `data/hardware/bundles/` | read by the analysis |
+| models of the 11 instances run on hardware (the 8 of the paper and 3 run but not reported) | `data/hardware/bundles/` | read by the analysis |
 
 The benchmark instances were chosen with `scripts/gate_counts_compare.py` (routed gate counts and the estimated
 probability of a run without gate error, `data/gate_counts_compare.csv`); the angles come from exact simulation
 (`%QU% hardware angles`, which runs `quantum/qaoa_hubo.py` and writes `data/hardware/angles_selected.jsonl`).
-`%QU% hardware refresh` re-analyzes every archived run from its raw counts; this needs the model bundles of all
-instances of a run, which `%QU% qaoa-export` or the pipeline rebuild in `data/export/`.
+`%QU% hardware refresh` re-analyzes every archived run from its raw counts, with the models in `data/hardware/bundles/`.
 
 ### 5.2 Level C: new runs
 

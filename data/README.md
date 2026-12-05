@@ -17,7 +17,7 @@ repository (see `.gitignore`); everything else is.
 | `qaoa_models/` | QAOA input models (within 22 qubits) | yes |
 | `qaoa_models_runs.csv`, `qaoa_depth_p6.csv` | QAOA simulation results (p = 2; depths 1-6 on the tiny set) | yes |
 | `gate_counts_compare.csv` | routed gate counts used to select the hardware instances | yes |
-| `hardware/` | the benchmark-instance hardware runs: one folder per device run (`ibm_*`, `iqm_*`, `piastq_*`) with `plan.json`, `circuits.qpy`, raw counts `counts_*.json` and their analyses; job logs `*_jobs.json`; calibration snapshots in `calibration/`; `bundles/` with the models of the 8 benchmark instances; the consolidated `hardware_results.csv` and `hardware_gaps.csv` | yes |
+| `hardware/` | the benchmark-instance hardware runs: one folder per device run (`ibm_*`, `iqm_*`, `piastq_*`) with `plan.json`, `circuits.qpy`, raw counts `counts_*.json` and their analyses; job logs `*_jobs.json`; calibration snapshots in `calibration/`; `bundles/` with the models of the 11 instances run on hardware (the 8 of the paper and 3 not reported); the consolidated `hardware_results.csv` and `hardware_gaps.csv` | yes |
 | `tables/` | LaTeX table bodies written by the scripts in `scripts/` | yes |
 | `export/` | exported model bundles of every instance (3.2 GB) | no, *regenerated* (`QuboUflp export` / `pipeline`) |
 
