@@ -1,0 +1,316 @@
+[
+ {
+  "time": "2026-11-29 21:50:26",
+  "runs": [
+   {
+    "circuit": "bell",
+    "job_id": "c131c23e-0300-49c2-84c8-e004b9cd6cda",
+    "shots": 100,
+    "failed": true,
+    "record": {
+     "id": "c131c23e-0300-49c2-84c8-e004b9cd6cda",
+     "membership_id": "bca7693f-7a20-451b-9713-3868cbee5024",
+     "device_id": "3ac99a4c-152b-42d6-8b7c-41af119c69d1",
+     "session_id": "ebb2382d-c7f2-49c0-83c3-7cdc36153b68",
+     "label_session_id": null,
+     "shots": 100,
+     "program": "{\"format\":\"custom1\",\"program\":{\"repetitions\":100,\"quantum_circuit\":[{\"qubit\":0,\"phi\":0.0,\"theta\":1.0,\"operation\":\"R\"},{\"qubits\":[0,1],\"theta\":0.5,\"operation\":\"RXX\"},{\"qubit\":0,\"phi\":-0.5,\"operation\":\"RZ\"},{\"qubit\":0,\"phi\":1.0,\"theta\":0.5,\"operation\":\"R\"},{\"qubit\":1,\"phi\":1.0,\"theta\":0.5,\"operation\":\"R\"},{\"operation\":\"MEASURE\"}],\"number_of_qubits\":2},\"wait_timeout\":5}",
+     "priority": 20,
+     "status": "failed",
+     "created_at": "2026-11-29T18:40:22.872524Z",
+     "started_at": "2026-11-29T18:40:22.881525Z",
+     "result": null,
+     "place_in_queue": null
+    },
+    "wall_seconds": 602.7,
+    "transpiled_ops": {
+     "r": 3,
+     "measure": 2,
+     "rxx": 1,
+     "rz": 1
+    }
+   }
+  ],
+  "usage_before": [
+   {
+    "device": {
+     "name": "ORCA-PT-1-MOCK",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "MOCK",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "ORCA-PT-1-A",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "PIAST-Q",
+     "accounting_type": "time"
+    },
+    "group_quota": {
+     "usage_limit": 36000000000,
+     "used": 0
+    },
+    "member_quota": {
+     "usage_limit": null,
+     "used": 0
+    }
+   }
+  ]
+ },
+ {
+  "time": "2026-11-30 15:41:31",
+  "runs": [
+   {
+    "circuit": "bell",
+    "job_id": "046e3f18-23f7-4226-b1ee-eb97b9fb37de",
+    "shots": 100,
+    "wall_seconds": 52.3,
+    "transpiled_ops": {
+     "r": 3,
+     "measure": 2,
+     "rxx": 1,
+     "rz": 1
+    },
+    "depth": 5,
+    "counts": {
+     "00": 52,
+     "11": 44,
+     "10": 3,
+     "01": 1
+    }
+   },
+   {
+    "circuit": "bitorder",
+    "job_id": "2af72e3e-4fef-4ec8-a08c-ed3213069c65",
+    "shots": 100,
+    "wall_seconds": 46.8,
+    "transpiled_ops": {
+     "measure": 3,
+     "r": 1
+    },
+    "depth": 2,
+    "counts": {
+     "001": 99,
+     "000": 1
+    }
+   }
+  ],
+  "p_bell": 0.96,
+  "bitorder_ok": true,
+  "usage_before": [
+   {
+    "device": {
+     "name": "ORCA-PT-1-MOCK",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "MOCK",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "ORCA-PT-1-A",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "PIAST-Q",
+     "accounting_type": "time"
+    },
+    "group_quota": {
+     "usage_limit": 36000000000,
+     "used": 0
+    },
+    "member_quota": {
+     "usage_limit": null,
+     "used": 0
+    }
+   }
+  ],
+  "usage_after": [
+   {
+    "device": {
+     "name": "ORCA-PT-1-MOCK",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "MOCK",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "ORCA-PT-1-A",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "PIAST-Q",
+     "accounting_type": "time"
+    },
+    "group_quota": {
+     "usage_limit": 36000000000,
+     "used": 20154800
+    },
+    "member_quota": {
+     "usage_limit": null,
+     "used": 20154800
+    }
+   }
+  ]
+ },
+ {
+  "time": "2026-11-30 15:47:58",
+  "runs": [
+   {
+    "circuit": "bell",
+    "job_id": "a846176b-409f-42e3-a373-8528a7a5ff5e",
+    "shots": 200,
+    "wall_seconds": 51.6,
+    "transpiled_ops": {
+     "r": 3,
+     "measure": 2,
+     "rxx": 1,
+     "rz": 1
+    },
+    "depth": 5,
+    "counts": {
+     "00": 108,
+     "11": 91,
+     "10": 1
+    }
+   },
+   {
+    "circuit": "bitorder",
+    "job_id": "7efadfba-61b2-4079-8cb9-0cc56fe8a71d",
+    "shots": 200,
+    "wall_seconds": 67.0,
+    "transpiled_ops": {
+     "measure": 3,
+     "r": 1
+    },
+    "depth": 2,
+    "counts": {
+     "001": 197,
+     "000": 3
+    }
+   }
+  ],
+  "p_bell": 0.995,
+  "bitorder_ok": true,
+  "usage_before": [
+   {
+    "device": {
+     "name": "ORCA-PT-1-MOCK",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "MOCK",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "ORCA-PT-1-A",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "PIAST-Q",
+     "accounting_type": "time"
+    },
+    "group_quota": {
+     "usage_limit": 36000000000,
+     "used": 20154800
+    },
+    "member_quota": {
+     "usage_limit": null,
+     "used": 20154800
+    }
+   }
+  ],
+  "usage_after": [
+   {
+    "device": {
+     "name": "ORCA-PT-1-MOCK",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "MOCK",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "ORCA-PT-1-A",
+     "accounting_type": "shots"
+    },
+    "group_quota": null,
+    "member_quota": null
+   },
+   {
+    "device": {
+     "name": "PIAST-Q",
+     "accounting_type": "time"
+    },
+    "group_quota": {
+     "usage_limit": 36000000000,
+     "used": 57149600
+    },
+    "member_quota": {
+     "usage_limit": null,
+     "used": 57149600
+    }
+   }
+  ]
+ }
+]

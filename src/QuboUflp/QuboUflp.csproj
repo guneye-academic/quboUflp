@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>QuboUflp</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+   <DefineConstants>$(DefineConstants);GUROBI</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Gurobi 12.0: found through GUROBI_HOME, which the Gurobi installer sets (e.g. C:\gurobi1200\win64). -->
+    <Reference Include="Gurobi120.NET">
+      <HintPath Condition="'$(GUROBI_HOME)' != ''">$(GUROBI_HOME)\bin\Gurobi120.NET.dll</HintPath>
+      <HintPath Condition="'$(GUROBI_HOME)' == ''">C:\gurobi1200\win64\bin\Gurobi120.NET.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  
+
+</Project>

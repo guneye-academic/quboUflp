@@ -1,0 +1,298 @@
+{
+  "profiles": {
+    "1 | Pipeline smoke test (2 instances, short budgets)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag smoke --maxm 13 --K 3 --time 60 --reads 50 --sweeps 100 --p \"1 2\" --restarts 2 --shots 300 data/raw/hard/gapA_n24_m12_k3_s1000.txt data/raw/hard/gapC_n12_m12_k3_s1011.txt"
+    },
+    "1 | Self-test (Demo)": {
+      "commandName": "Project",
+      "commandLineArgs": ""
+    },
+    "2 | TINYGEN: generate the tiny instances tinyC-tinyH (4,000 seeded candidates per size, Gurobi LP; minutes)": {
+      "commandName": "Project",
+      "commandLineArgs": "tinygen --candidates 4000 --seed 2026"
+    },
+    "2 | Hardgen (small hard instances, Gurobi)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardgen --per 5 --tries 200 --minlpgap 0.01 --minubgap 0.01 --time 60"
+    },
+    "4.1 | SIZE TABLE: UA-Q, H and H-Q-Chain sizes without reduction, with NDGR-fast and with NDGR, all sets (minutes; then scripts/size_table.py)": {
+      "commandName": "Project",
+      "commandLineArgs": "size-table @data/bench_tiny.lst @data/bench_hard.lst @data/bench_tier1.lst"
+    },
+    "4.2 | C1a [c1a_ilp]: IP only (Gurobi), full pack: tier-1 48 + small 40 + tiny 8 (~1 h; the QUBO filter ilp_only matches no model)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c1a_ilp --reduction ndgr-fast --exact-models ilp_only --maxm 1000 --K 3 --time 300 --skip m0,qaoa,anneal @data/bench_tier1.lst @data/bench_hard.lst @data/bench_tiny.lst"
+    },
+    "4.2 | C1b-1 [c1b_assign_tier1]: Gurobi-Q on UA-Q-Gen, UA-Q-Opt, UA-Q, tier-1 48, PreQLinearize 1 (~10-12 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c1b_assign_tier1 --qlinearize 1 --reduction ndgr-fast --exact-models \"assignment_generic assignment_half_opt assignment_exact\" --maxm 1000 --K 3 --time 300 --skip m0,qaoa,anneal @data/bench_tier1.lst"
+    },
+    "4.2 | C1b-2 [c1b_free_tier1]: Gurobi-Q on H-Q-Ros, H-Q-Chain, H-R-Q (NDGR-fast), tier-1 48, PreQLinearize 1 (~6-8 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c1b_free_tier1 --qlinearize 1 --reduction ndgr-fast --exact-models \"rosenberg_full chain_full chain_sparsified\" --maxm 1000 --K 3 --time 300 --skip m0,qaoa,anneal @data/bench_tier1.lst"
+    },
+    "4.2 | C1b-3 [c1b_lp_tier1]: Gurobi-Q on H-R-Q (NDGR), ORLIB + Koerkel-Ghosh (on Gap identical to NDGR-fast), PreQLinearize 1 (~1-2 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c1b_lp_tier1 --qlinearize 1 --reduction ndgr --upper-k 3 --exact-models chain_sparsified --maxm 1000 --K 3 --time 300 --skip m0,qaoa,anneal @data/bench_tier1_orlib_kg.lst"
+    },
+    "4.2 | C1b-4 [c1b_small]: Gurobi-Q on all NDGR-fast models (UA-Q-Gen/Opt/UA-Q, H-Q-Ros, H-Q-Chain, H-R-Q (NDGR-fast)), small 40 + tiny 8, PreQLinearize 1 (~1-3 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c1b_small --qlinearize 1 --reduction ndgr-fast --exact-models \"assignment_generic assignment_half_opt assignment_exact rosenberg_full chain_full chain_sparsified\" --maxm 17 --K 3 --time 120 --skip m0,qaoa,anneal @data/bench_hard.lst @data/bench_tiny.lst"
+    },
+    "4.2 | C1b-5 [c1b_lp_small]: Gurobi-Q on H-R-Q (NDGR), small 40 + tiny 8, PreQLinearize 1 (minutes)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c1b_lp_small --qlinearize 1 --reduction ndgr --upper-k 3 --exact-models chain_sparsified --maxm 17 --K 3 --time 120 --skip m0,qaoa,anneal @data/bench_hard.lst @data/bench_tiny.lst"
+    },
+    "4.2 | C1b-6 [c1b_ros_kg250]: Gurobi-Q on H-Q-Ros, Koerkel-Ghosh 250 (3 inst.), PreQLinearize 1, 300 s (~1-2 h incl. the builds)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c1b_ros_kg250 --qlinearize 1 --reduction ndgr-fast --exact-models \"rosenberg_full\" --maxm 1000 --K 3 --time 300 --skip m0,qaoa,anneal @data/bench_kg250.lst"
+    },
+    "4.2 | UA-R-Q 1 [c1b_qar_small]: Gurobi-Q on UA-R-Q (exact weights on the LP lists), tiny 8 + small, 120 s": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c1b_qar_small --qlinearize 1 --reduction ndgr --upper-k 3 --exact-models \"assignment_exact_reduced\" --maxm 17 --K 3 --time 120 --skip m0,qaoa,anneal @data/bench_hard.lst @data/bench_tiny.lst"
+    },
+    "4.2 | UA-R-Q 2 [c1b_qar_tier1]: Gurobi-Q on UA-R-Q, tier-1 (ORLIB, Gap, KG), 300 s": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c1b_qar_tier1 --qlinearize 1 --reduction ndgr --upper-k 3 --exact-models \"assignment_exact_reduced\" --maxm 1000 --K 3 --time 300 --skip m0,qaoa,anneal @data/bench_tier1.lst"
+    },
+    "4.3 | C2-1 [c2_dsa_tier1]: D-Wave SA on the new models UA-Q-Gen, UA-Q-Opt, H-Q-Ros, ORLIB + Gap, 100 x 1000 (~1-2 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c2_dsa_tier1 --reduction ndgr-fast --maxm 1000 --K 3 --reads 100 --sweeps 1000 --skip exact,m0,qaoa,psa --anneal-models \"assignment_generic assignment_half_opt rosenberg_full\" @data/bench_tier1_orlib_gap.lst"
+    },
+    "4.3 | C2-2 [c2_dsa_kg]: D-Wave SA on the new models UA-Q-Gen, UA-Q-Opt, H-Q-Ros, Koerkel-Ghosh, 20 x 200 (~1 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c2_dsa_kg --reduction ndgr-fast --maxm 1000 --K 3 --reads 20 --sweeps 200 --skip exact,m0,qaoa,psa --anneal-models \"assignment_generic assignment_half_opt rosenberg_full\" @data/bench_tier1_kg.lst"
+    },
+    "4.3 | C2-3 [c2_dsa_small]: D-Wave SA on UA-Q-Gen, UA-Q-Opt, H-Q-Ros, small 40 + tiny 2, 500 x 1000 (~1 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c2_dsa_small --reduction ndgr-fast --maxm 17 --K 3 --reads 500 --sweeps 1000 --skip exact,m0,qaoa,psa --anneal-models \"assignment_generic assignment_half_opt rosenberg_full\" @data/bench_hard.lst data/tiny/tinyA.txt data/tiny/tinyB.txt"
+    },
+    "4.3 | C2-4 [c2_dsa_tiny]: D-Wave SA on every quadratic model (UA-Q-Gen/Opt/UA-Q, H-Q-Ros, H-Q-Chain, H-R-Q (NDGR-fast)), tiny 8, 500 x 1000 (~10 min)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c2_dsa_tiny --reduction ndgr-fast --maxm 17 --K 3 --reads 500 --sweeps 1000 --skip exact,m0,qaoa,psa --anneal-models \"assignment_generic assignment_half_opt assignment_exact rosenberg_full chain_full chain_sparsified\" @data/bench_tiny.lst"
+    },
+    "4.3 | C2-5 [c2_dsa_tiny_lp]: D-Wave SA on H-R-Q (NDGR), tiny 8, 500 x 1000 (minutes)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c2_dsa_tiny_lp --reduction ndgr --upper-k 3 --maxm 17 --K 3 --reads 500 --sweeps 1000 --skip exact,m0,qaoa,psa --anneal-models chain_sparsified @data/bench_tiny.lst"
+    },
+    "4.3 | C4-1 [c4_psa_small]: PB-SA on all eight models (UA-Q-Gen/Opt/UA-Q, H, H-R, H-Q-Ros, H-Q-Chain, H-R-Q (NDGR)), tiny 8 + small 40, 500 x 1000 (~30 min)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c4_psa_small --reduction ndgr --upper-k 3 --maxm 17 --K 3 --reads 500 --sweeps 1000 --skip exact,m0,qaoa,anneal --psa-models \"assignment_generic assignment_half_opt assignment_exact hubo_full hubo_sparsified rosenberg_full chain_full chain_sparsified\" @data/bench_hard.lst @data/bench_tiny.lst"
+    },
+    "4.3 | C4-2 [c4_psa_tier1]: PB-SA on all eight models, ORLIB + Gap, 100 x 1000 (~3-6 h; the assignment QUBOs of Gap dominate)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c4_psa_tier1 --reduction ndgr --upper-k 3 --maxm 1000 --K 3 --reads 100 --sweeps 1000 --skip exact,m0,qaoa,anneal --psa-models \"assignment_generic assignment_half_opt assignment_exact hubo_full hubo_sparsified rosenberg_full chain_full chain_sparsified\" @data/bench_tier1_orlib_gap.lst"
+    },
+    "4.3 | C4-3 [c4_psa_kg]: PB-SA on all eight models, Koerkel-Ghosh, 20 x 200 (~1-1.5 h; the HUBOs at 500 facilities take ~8 min each)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c4_psa_kg --reduction ndgr --upper-k 3 --maxm 1000 --K 3 --reads 20 --sweeps 200 --skip exact,m0,qaoa,anneal --psa-models \"assignment_generic assignment_half_opt assignment_exact hubo_full hubo_sparsified rosenberg_full chain_full chain_sparsified\" @data/bench_tier1_kg.lst"
+    },
+    "4.3 | C2-6 [c2_dsa_ros_kg250]: D-Wave SA on H-Q-Ros, Koerkel-Ghosh 250 (3 inst.), 20 x 200 (~1-2 h incl. the builds)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c2_dsa_ros_kg250 --reduction ndgr-fast --maxm 1000 --K 3 --reads 20 --sweeps 200 --skip exact,m0,qaoa,psa --anneal-models \"rosenberg_full\" @data/bench_kg250.lst"
+    },
+    "4.3 | C4-4 [c4_psa_ros_kg250]: PB-SA on H-Q-Ros, Koerkel-Ghosh 250 (3 inst.), 20 x 200 (~1-2 h incl. the builds)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c4_psa_ros_kg250 --reduction ndgr --upper-k 3 --maxm 1000 --K 3 --reads 20 --sweeps 200 --skip exact,m0,qaoa,anneal --psa-models \"rosenberg_full\" @data/bench_kg250.lst"
+    },
+    "4.3 | UA-R-Q 3 [c2_dsa_qar_small]: D-Wave SA on UA-R-Q, tiny 8 + small, 500 x 1000": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c2_dsa_qar_small --reduction ndgr --upper-k 3 --maxm 17 --K 3 --reads 500 --sweeps 1000 --skip exact,m0,qaoa,psa --anneal-models \"assignment_exact_reduced\" @data/bench_hard.lst @data/bench_tiny.lst"
+    },
+    "4.3 | UA-R-Q 4 [c2_dsa_qar_tier1]: D-Wave SA on UA-R-Q, ORLIB + Gap, 100 x 1000": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c2_dsa_qar_tier1 --reduction ndgr --upper-k 3 --maxm 1000 --K 3 --reads 100 --sweeps 1000 --skip exact,m0,qaoa,psa --anneal-models \"assignment_exact_reduced\" @data/bench_tier1_orlib_gap.lst"
+    },
+    "4.3 | UA-R-Q 5 [c2_dsa_qar_kg]: D-Wave SA on UA-R-Q, Koerkel-Ghosh, 20 x 200": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c2_dsa_qar_kg --reduction ndgr --upper-k 3 --maxm 1000 --K 3 --reads 20 --sweeps 200 --skip exact,m0,qaoa,psa --anneal-models \"assignment_exact_reduced\" @data/bench_tier1_kg.lst"
+    },
+    "4.3 | UA-R-Q 6 [c4_psa_qar_small]: PB-SA on UA-R-Q, tiny 8 + small, 500 x 1000": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c4_psa_qar_small --reduction ndgr --upper-k 3 --maxm 17 --K 3 --reads 500 --sweeps 1000 --skip exact,m0,qaoa,anneal --psa-models \"assignment_exact_reduced\" @data/bench_hard.lst @data/bench_tiny.lst"
+    },
+    "4.3 | UA-R-Q 7 [c4_psa_qar_tier1]: PB-SA on UA-R-Q, ORLIB + Gap, 100 x 1000": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c4_psa_qar_tier1 --reduction ndgr --upper-k 3 --maxm 1000 --K 3 --reads 100 --sweeps 1000 --skip exact,m0,qaoa,anneal --psa-models \"assignment_exact_reduced\" @data/bench_tier1_orlib_gap.lst"
+    },
+    "4.3 | UA-R-Q 8 [c4_psa_qar_kg]: PB-SA on UA-R-Q, Koerkel-Ghosh, 20 x 200": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag c4_psa_qar_kg --reduction ndgr --upper-k 3 --maxm 1000 --K 3 --reads 20 --sweeps 200 --skip exact,m0,qaoa,anneal --psa-models \"assignment_exact_reduced\" @data/bench_tier1_kg.lst"
+    },
+    "4.3 | Final 3 (NDGR-fast) [final_heur_L]: SA on UA-Q, H-Q-Chain, H-R-Q, ORLIB + Gap (2-3 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag final_heur_L --reduction ndgr-fast --maxm 1000 --K 3,11 --time 300 --skip exact,qaoa --reads 100 --sweeps 1000 --anneal-models \"chain_full chain_sparsified assignment_exact upper_K11\" @data/bench_tier1_orlib_gap.lst"
+    },
+    "4.3 | Final 4 (NDGR-fast) [final_heur_kg_L]: SA, Koerkel-Ghosh (1-2 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag final_heur_kg_L --reduction ndgr-fast --maxm 1000 --K 11 --time 600 --skip exact,qaoa --reads 20 --sweeps 200 --anneal-models \"assignment_exact chain_full chain_sparsified upper_K11\" @data/bench_tier1_kg.lst"
+    },
+    "4.3 | Final 5 (NDGR) [final_heur_P]: SA on H-R-Q, ORLIB (minutes)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag final_heur_P --reduction ndgr --upper-k 3 --maxm 1000 --K 3 --time 300 --skip exact,m0,qaoa --reads 100 --sweeps 1000 --anneal-models chain_sparsified @data/bench_orlib.lst"
+    },
+    "4.3 | Final 6 (NDGR) [final_heur_kg_P]: SA on H-R-Q, Koerkel-Ghosh (~1 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag final_heur_kg_P --reduction ndgr --upper-k 3 --maxm 1000 --K 11 --time 600 --skip exact,m0,qaoa --reads 20 --sweeps 200 --anneal-models chain_sparsified @data/bench_tier1_kg.lst"
+    },
+    "4.3 | Final 7 (NDGR-fast) [final_small_L]: small set, exact + SA (40 instances, 1-2 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag final_small_L --reduction ndgr-fast --maxm 17 --K 2,3,4 --time 120 --skip qaoa --reads 500 --sweeps 1000 @data/bench_hard.lst"
+    },
+    "4.3 | Final 8 (NDGR) [final_small_P]: small set, exact + SA on H-R-Q (40 instances, < 1 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag final_small_P --reduction ndgr --upper-k 3 --exact-models chain_sparsified --maxm 17 --K 3 --time 120 --skip m0,qaoa --reads 500 --sweeps 1000 --anneal-models chain_sparsified @data/bench_hard.lst"
+    },
+    "4.4 | UA-R-Q 9a: re-export the tiny set for QAOA, adds UA-R-Q (seconds)": {
+      "commandName": "Project",
+      "commandLineArgs": "qaoa-export --max-qubits 22 @data/bench_tiny.lst"
+    },
+    "4.4 | UA-R-Q 9b: plain QAOA p=1,2 on UA-R-Q, tiny 8 (minutes, resumable; run 9a first)": {
+      "commandName": "Executable",
+      "executablePath": "$(ProjectDir)..\\..\\.venv\\Scripts\\python.exe",
+      "commandLineArgs": "quantum/qaoa_models.py --include \"^tiny\" --models assignment_exact_reduced --p 1 2 --restarts 8 --shots 2000 --resume",
+      "workingDirectory": "$(ProjectDir)..\\.."
+    },
+    "4.4 | QAOA-D: depth sweep, plain QAOA p=1..6 on the tiny set, UA-R-Q and the five assignment-free models -> data/qaoa_depth_p6.csv (fresh file: delete it before a rerun)": {
+      "commandName": "Executable",
+      "executablePath": "$(ProjectDir)..\\..\\.venv\\Scripts\\python.exe",
+      "commandLineArgs": "quantum/qaoa_models.py --include \"^tiny\" --models assignment_exact_reduced chain_full rosenberg_full chain_sparsified_lp hubo_full hubo_sparsified --p 1 2 3 4 5 6 --restarts 8 --shots 2000 --out data/qaoa_depth_p6.csv",
+      "workingDirectory": "$(ProjectDir)..\\.."
+    },
+    "4.4 | QAOA-M 1: export every model within 22 qubits (tiny, small m=12/16, ORLIB) to data/qaoa_models (minutes)": {
+      "commandName": "Project",
+      "commandLineArgs": "qaoa-export --max-qubits 22 @data/bench_qaoa.lst"
+    },
+    "4.4 | QAOA-M 2: plain QAOA p=1,2 on the exported models: tiny + ORLIB + small m=16 (at most ~7 h, resumable)": {
+      "commandName": "Executable",
+      "executablePath": "$(ProjectDir)..\\..\\.venv\\Scripts\\python.exe",
+      "commandLineArgs": "quantum/qaoa_models.py --include \"^tiny|^cap|_m16_\" --p 1 2 --restarts 8 --shots 2000 --resume",
+      "workingDirectory": "$(ProjectDir)..\\.."
+    },
+    "4.4 | QAOA-M 3: plain QAOA p=1,2 on the exported models: small m=12 (at most ~23 h, resumable)": {
+      "commandName": "Executable",
+      "executablePath": "$(ProjectDir)..\\..\\.venv\\Scripts\\python.exe",
+      "commandLineArgs": "quantum/qaoa_models.py --include \"_m12_\" --p 1 2 --restarts 8 --shots 2000 --resume",
+      "workingDirectory": "$(ProjectDir)..\\.."
+    },
+    "4.5 | LAMBDA 1: check UB_1 <= sum c_i^(m) on all benchmark families (seconds)": {
+      "commandName": "Project",
+      "commandLineArgs": "lambda-check @data/bench_tier1.lst @data/bench_hard.lst data/tiny/tinyA.txt data/tiny/tinyB.txt"
+    },
+    "4.5 | LAMBDA 2: lambda scan, Gurobi on scaled penalty weights (11 values; small set + ORLIB + tiny; ~2-3 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "lambda-scan --time 120 @data/bench_hard_m12.lst @data/bench_orlib.lst data/tiny/tinyA.txt data/tiny/tinyB.txt"
+    },
+    "4.6 | Final 1 (NDGR-fast) [final_exact_L]: exact, tier-1 48 instances (overnight)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag final_exact_L --reduction ndgr-fast --maxm 1000 --K 2,3,5,11 --time 300 --skip m0,qaoa,anneal @data/bench_tier1.lst"
+    },
+    "4.6 | Final 1b (NDGR-fast) [final_exact_kg_new_L]: exact, Koerkel-Ghosh, newly enabled assignment and full models (~1.5 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag final_exact_kg_new_L --reduction ndgr-fast --exact-models \"assignment_exact chain_full\" --maxm 1000 --K 3 --time 300 --skip m0,qaoa,anneal @data/bench_tier1_kg.lst"
+    },
+    "4.6 | Final 2 (NDGR) [final_exact_P]: Gurobi-Q on H-R-Q only, ORLIB + Koerkel-Ghosh (~1 h)": {
+      "commandName": "Project",
+      "commandLineArgs": "pipeline --tag final_exact_P --reduction ndgr --upper-k 3 --exact-models chain_sparsified --maxm 1000 --K 3 --time 300 --skip m0,qaoa,anneal @data/bench_tier1_orlib_kg.lst"
+    },
+    "4.7 | TINY: assignment QUBO vs our models, same QAOA, tinyA + tinyB (simulation, ~30-60 min)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware tiny"
+    },
+    "5.1 | HW 0: angles for the 13 hardware instances (p=1,2; the file also holds Dicke-C angles for a follow-up study; ~15-30 min)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware angles"
+    },
+    "5.1 | HW results: consolidated table of all hardware runs (data/hardware/hardware_results.csv)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware results"
+    },
+    "5.1 | HW refresh: re-analyze all hardware runs (qubits, fidelities) and rebuild the results table": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware refresh"
+    },
+    "5.2 | IQM 0: fetch today's EQE1 calibration from qclogin (SSH; free)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware calibration"
+    },
+    "5.2 | IQM 1: EQE1 campaign, PLAN only (fetch calibration, plan the four jobs; free, submits nothing)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware iqm"
+    },
+    "5.2 | IQM 2: EQE1 campaign, RUN (fetch, plan, SUBMIT and analyze the four jobs; resumes, never repeats a done job)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware iqm --confirm"
+    },
+    "5.2 | PQ 0: PIAST-Q quota and devices (VPN; free, submits nothing)": {
+      "commandName": "Executable",
+      "executablePath": "$(ProjectDir)..\\..\\.venv-piastq\\Scripts\\python.exe",
+      "commandLineArgs": "quantum/piastq_check.py",
+      "workingDirectory": "$(ProjectDir)..\\.."
+    },
+    "5.2 | PQ 2a: PIAST-Q tiny comparison, PLAN only (free)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware piastq --part tiny --python .venv-piastq\\Scripts\\python.exe"
+    },
+    "5.2 | PQ 2b: PIAST-Q tiny comparison, RUN (~17 min, budget 25 min; rerun continues)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware piastq --part tiny --confirm --budget 25 --python .venv-piastq\\Scripts\\python.exe"
+    },
+    "5.2 | PQ 2c: PIAST-Q tiny comparison, COLLECT finished jobs only (submits nothing)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware piastq --part tiny --collect-only --python .venv-piastq\\Scripts\\python.exe"
+    },
+    "5.2 | PQ 3a: PIAST-Q benchmark p=1, PLAN only (free)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware piastq --part p1 --python .venv-piastq\\Scripts\\python.exe"
+    },
+    "5.2 | PQ 3b: PIAST-Q benchmark p=1, RUN (~16 min, budget 25 min; rerun continues)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware piastq --part p1 --confirm --budget 25 --python .venv-piastq\\Scripts\\python.exe"
+    },
+    "5.2 | PQ 4a: PIAST-Q benchmark p=2, PLAN only (free)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware piastq --part p2 --python .venv-piastq\\Scripts\\python.exe"
+    },
+    "5.2 | PQ 4b: PIAST-Q benchmark p=2, RUN (~19 min, budget 25 min; rerun continues)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware piastq --part p2 --confirm --budget 25 --python .venv-piastq\\Scripts\\python.exe"
+    },
+    "5.2 | HW 4 [ibm_p1]: IBM plan phase 1 (p=1, 11 instances + uniform, 2000 shots; no submission)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware plan --backend ibm:ibm_fez --p 1 --uniform --shots 2000 --tag ibm_p1 --instances cap101 cap102 gapB_n12_m12_k3_s1052 gapB_n12_m12_k3_s1057 gapC_n12_m12_k3_s1039 gapC_n12_m12_k3_s1015 gapC_n16_m16_k3_s1005 gapC_n16_m16_k3_s1002 gapB_n16_m16_k3_s1052 gapB_n16_m16_k3_s1023 gapA_n32_m16_k3_s1004"
+    },
+    "5.2 | HW 5 [ibm_p1]: IBM RUN phase 1 (SUBMITS 33 circuits to IBM)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware run --tag ibm_p1 --confirm"
+    },
+    "5.2 | HW 6 [ibm_p1]: IBM analyze phase 1": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware analyze --tag ibm_p1"
+    },
+    "5.2 | HW 7 [ibm_batch2]: IBM batch (phase 2 + rerun): plan and merge only, NO submission (check)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware batch --backend ibm:ibm_fez --tag ibm_batch2 --part p2|2|2000|cap101,cap102,gapB_n12_m12_k3_s1052,gapB_n12_m12_k3_s1057,gapC_n12_m12_k3_s1039,gapC_n12_m12_k3_s1015,gapB_n16_m16_k3_s1052,gapB_n16_m16_k3_s1023 --part rerun|1|8000|gapC_n12_m12_k3_s1015,gapB_n16_m16_k3_s1052,gapB_n16_m16_k3_s1023"
+    },
+    "5.2 | HW 8 [ibm_batch2]: IBM batch (phase 2 + rerun) as ONE job: plan, merge, SUBMIT, analyze": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware batch --backend ibm:ibm_fez --tag ibm_batch2 --part p2|2|2000|cap101,cap102,gapB_n12_m12_k3_s1052,gapB_n12_m12_k3_s1057,gapC_n12_m12_k3_s1039,gapC_n12_m12_k3_s1015,gapB_n16_m16_k3_s1052,gapB_n16_m16_k3_s1023 --part rerun|1|8000|gapC_n12_m12_k3_s1015,gapB_n16_m16_k3_s1052,gapB_n16_m16_k3_s1023 --confirm"
+    },
+    "5.2 | TINY-HW 1: validate all circuits against the simulation (free)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware tinyhw --action validate"
+    },
+    "5.2 | TINY-HW 2 [tiny_ibm]: IBM plan (37 circuits incl. uniform baselines, 2000 shots; no submission)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware tinyhw --action plan --backend ibm:ibm_fez --tag tiny_ibm --shots 2000 --uniform"
+    },
+    "5.2 | TINY-HW 3 [tiny_ibm]: IBM RUN (SUBMITS 37 circuits to IBM)": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware tinyhw --action run --backend ibm:ibm_fez --tag tiny_ibm --confirm"
+    },
+    "5.2 | TINY-HW 4 [tiny_ibm]: IBM analyze": {
+      "commandName": "Project",
+      "commandLineArgs": "hardware tinyhw --action analyze --backend ibm:ibm_fez --tag tiny_ibm"
+    }
+  }
+}

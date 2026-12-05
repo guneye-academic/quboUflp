@@ -1,0 +1,1570 @@
+\RequirePackage{fix-cm}
+% Mathematical Programming Computation: Springer svjour3, option smallextended (journal instructions);
+% envcountsect keeps the class's internal theorem counter well defined (without it the class registers the
+% counter under a nonexistent chapter counter, which makes cleveref loop); our own environments are defined below
+\documentclass[smallextended,envcountsect]{svjour3}
+%\usepackage[a4paper,margin=1.2cm]{geometry}  % proof-reading copy only
+\smartqed
+\journalname{Mathematical Programming Computation}
+% svjour3 predefines theorem-like environments; we undefine those we use and define them with amsthm,
+% so that numbering (Theorem 3.2, Lemma 3.3, ...) and cleveref names stay correct
+\let\theorem\relax\let\endtheorem\relax\let\lemma\relax\let\endlemma\relax
+\let\proposition\relax\let\endproposition\relax\let\corollary\relax\let\endcorollary\relax
+\let\definition\relax\let\enddefinition\relax\let\remark\relax\let\endremark\relax
+\let\example\relax\let\endexample\relax\let\proof\relax\let\endproof\relax
+
+% ---------------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% lmodern omitted: not every TeX installation ships it; add back on Overleaf if desired
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{adjustbox}  % shrink only floats wider than the svjour3 text block
+\usepackage[figuresleft]{rotating}  % landscape pages for the two widest tables (figuresleft keeps them inside the svjour3 page)
+\setlength{\emergencystretch}{2em}  % the smallextended text block is narrow: let TeX loosen lines with long inline math
+\usepackage{graphicx}
+\usepackage{float}  % [H]: figures placed exactly where they stand in the text
+\usepackage{placeins}
+% float placement: allow up to three floats at the top of a page and full float pages
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,fit}
+\usepackage[ruled,linesnumbered,vlined]{algorithm2e}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+% ---------------------------------------------------------------------------
+% Macros
+% ---------------------------------------------------------------------------
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\B}{\{0,1\}}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\lb}{\mathrm{LB}}
+\newcommand{\ub}{\mathrm{UB}}
+\newcommand{\pos}[1]{\left(#1\right)^{+}}
+\newcommand{\cs}[2]{c_{#1}^{(#2)}}       % sorted cost c_i^{(k)}
+\newcommand{\dd}[2]{\Delta_{#1}^{(#2)}}  % increment Delta_i^{(k)}
+\newcommand{\w}[2]{w_{#1}^{#2}}          % noncoverage indicator
+\newcommand{\HUBO}{\mathrm{HUBO}}
+\newcommand{\QUBO}{\mathrm{QUBO}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+
+% one counter for all theorem-like environments, numbered within sections (the class already owns "theorem")
+\newcounter{thmctr}[section]
+\renewcommand{\thethmctr}{\thesection.\arabic{thmctr}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[thmctr]{Theorem}
+\newtheorem{lemma}[thmctr]{Lemma}
+\newtheorem{proposition}[thmctr]{Proposition}
+\newtheorem{corollary}[thmctr]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[thmctr]{Definition}
+\newtheorem{remark}[thmctr]{Remark}
+\newtheorem{example}[thmctr]{Example}
+
+\title{Assignment-Free Formulations and Exact Problem Reduction for Quantum Optimization of the Uncapacitated Facility Location Problem}
+\titlerunning{Assignment-free formulations for quantum optimization of the UFLP}
+
+\author{Evren G{\"u}ney}
+\institute{E. G{\"u}ney \at
+  Department of Industrial Engineering, Faculty of Engineering, MEF University, Istanbul, T{\"u}rkiye\\
+  ORCID: \href{https://orcid.org/0000-0001-7572-8627}{0000-0001-7572-8627}\\
+  \email{guneye@mef.edu.tr}}
+\date{Received: date / Accepted: date}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Quantum optimization approaches to the uncapacitated facility
+location problem (UFLP) commonly use assignment-based QUBO
+formulations with $nm+m$ variables and costly constraint penalties.
+We investigate an assignment-free alternative based on the classical
+Hammer--Beresnev pseudo-Boolean formulation, representing the
+objective through nested noncoverage terms in facility-opening
+variables alone. Every nonzero facility vector is feasible.
+We derive customer-specific, worst-case tight sufficient penalty
+bounds for the assignment QUBO and an exact structured quadratization
+of the higher-order model with linearly many auxiliary variables
+and interactions and local penalty bounds. A nested dual-guided
+reduction (NDGR) combines bound-free elimination, dual ascent
+and LP-based tests to sparsify customer--facility lists while
+preserving optimality. Experiments on ORLIB, Kochetov--Ivanenko
+and K\"orkel--Ghosh benchmarks compare exact optimization,
+simulated annealing and QAOA. Direct higher-order formulations
+provide strong sampling performance on difficult instances,
+while NDGR further reduces model dimensions where dual-based
+elimination is effective. On two ORLIB instances with $50$
+customers and $25$ facilities, assignment elimination and
+NDGR reduce $1{,}275$ variables to $16$ and $13$ logical qubits.
+On three gate-based quantum processors, the reduced formulation
+samples an optimum on a selected small instance with probability
+$0.83$--$0.94$ per shot, versus at most $0.005$ for the
+assignment QUBO, while requiring up to $95\%$ fewer transpiled
+two-qubit gates. These results demonstrate substantial gains
+in quantum resource efficiency and solution quality from
+formulation and optimality-preserving preprocessing.
+
+\keywords{Uncapacitated facility location \and Pseudo-Boolean optimization \and QUBO \and Problem reduction \and QAOA \and Quantum hardware}
+\subclass{90B80 \and 90C27 \and 90C09 \and 81P68}
+\end{abstract}
+
+% ===========================================================================
+\section{Introduction}\label{sec:intro}
+% ===========================================================================
+
+The uncapacitated facility location problem (UFLP), also called the simple plant location problem, asks which facilities to open, each at a fixed cost, so that the sum of fixed costs and of the costs of serving every customer from its cheapest open facility is minimal. It is NP-hard, it is one of the most studied models in location science~\citep{cornuejols1990uflp,laporte2019location}, and it is at the same time well understood classically: the strong linear relaxation is often integral in practice, Erlenkotter's dual-based procedure~\citep{erlenkotter1978dual} and its refinements~\citep{korkel1989exact} solve instances with hundreds of facilities to optimality, and the benchmark families that remain difficult for exact methods are mainly those with a large integrality gap~\citep{kochetov2005difficult} or with cost structures that limit dual-based preprocessing. This combination of practical relevance, a rich polyhedral theory and a known hardness landscape is what makes the UFLP attractive as a benchmark for quantum optimization: it is a problem where one can tell apart what the quantum solver contributes from what the classical theory already provides. Benchmarks of this kind are a recognized need of the field~\citep{abbas2024challenges}, and recent benchmark libraries for quantum optimization deliberately collect problem classes that are hard for state-of-the-art classical solvers, together with classical baseline results~\citep{koch2025qoblib}.
+
+A common way to solve combinatorial problems on quantum annealers and with the quantum approximate optimization algorithm (QAOA)~\citep{farhi2014qaoa} is to write them as an unconstrained objective over binary variables: a quadratic unconstrained binary optimization (QUBO) model for annealers, which need quadratic interactions, and a quadratic or higher-order one for gate-based QAOA. The standard route to such a model goes through the integer program: constraints are moved into the objective as quadratic penalties, inequalities receive slack variables, and a penalty weight is chosen that is large enough to make every infeasible configuration more expensive than the optimum~\citep{lucas2014ising,glover2022tutorial}. The quantum studies of the UFLP in the literature follow this route, with one variation: Wang et al.~\citep{wang2024vqapfs} keep the one-hot assignment constraints feasible through the mixer of a variational ansatz and penalize only the linking constraints. Li, Hennig, Kochenberger and Glover~\citep{li2026uflp} penalize the assignment and linking constraints of the classical model and solve the resulting QUBO with Gurobi, D-Wave's hybrid solver and a proprietary solver on instances with up to $250{,}000$ variables; the penalty is chosen empirically as a percentage of the optimal value. Broesamle and Nickel~\citep{broesamle2026location} give QUBO models for $p$-median, $p$-center, capacitated fixed-charge location and related problems with a generic penalty bound equal to the sum of all cost coefficients, and run QAOA on a noise-free simulator for instances with three or four sites. Ding et al.~\citep{ding2021logistic} wrap a quantum-annealed assignment subproblem in a classical simulated-annealing search over facility sets. Ciacco et al.~\citep{ciacco2024twolevel} treat a two-level variant with a heuristic network reduction.
+
+Three gaps are visible in this body of work.
+\begin{itemize}
+\item \emph{Size.} The assignment model needs $nm+m$ variables for $n$ customers and $m$ facilities and, after penalization, $\Theta(nm^2)$ quadratic couplings. A $50\times 16$ ORLIB instance already needs $816$ qubits, which rules out simulation, gate-based hardware and direct embedding on today's annealers.
+\item \emph{Penalty theory.} The available bounds are either generic, $P>\sum|c|$ in~\citep{broesamle2026location}, or empirical, $P\in\{25,50,75,100\}\%$ of the optimum in~\citep{li2026uflp}. The empirical finding that even $25\%$ never produced an infeasible solution suggests that penalties far below the generic bound may be effective in practice, but neither work analyzes where the exact threshold lies. Since the penalty weight sets the dynamic range of the coefficients, and dynamic range is the binding resource on analog hardware, this matters.
+\item \emph{Experiments.} Gate-based results exist only for toy sizes, and annealing results only through hybrid solvers whose quantum contribution cannot be isolated.
+\end{itemize}
+
+This paper addresses all three by changing the model rather than the solver to improve scalability and solution performance. The starting point is a classical observation of Hammer~\citep{hammer1968plant} and Beresnev~\citep{beresnev1973}: once the set of open facilities is fixed, the assignment is trivial, so the UFLP is an unconstrained minimization of a pseudo-Boolean polynomial in the $m$ facility variables alone. In that polynomial, each customer contributes a telescoping sum over its facilities sorted by cost, with a noncoverage indicator for the event ``none of my $k$ cheapest facilities is open''. The structure is that of a weighted coverage function with nested sets, which explains the supermodularity of the UFLP cost~\citep{cornuejols1977float} and connects the model to coverage objectives, which have been studied with QAOA, for instance maximum $k$-vertex cover under the quantum alternating operator ansatz~\citep{hadfield2019qaoa,cook2020maxkvc}. For quantum optimization the consequences are immediate: there are no assignment or slack variables and no penalties for the original constraints, apart from a single term that may be needed to exclude the all-closed configuration; every bit string with at least one open facility is a feasible solution; and the model is a natural higher-order unconstrained binary optimization (HUBO) objective for gate-based devices. For annealers, which need a quadratic objective, we exploit this structure for an efficient quadratization. Finally, we incorporate classical UFLP preprocessing techniques to reduce the size of the assignment-free model while preserving at least one optimal solution. The procedure, which we call nested dual-guided reduction (NDGR), applies a bound-free elimination rule and then dual-based reduction tests with two dual solutions, that of a near-linear dual ascent and the optimal dual of the linear relaxation, together with the best of the available upper bounds. The resulting reduced facility lists are used to construct a sparsified formulation that preserves the optimal value.
+
+Two research questions guide the study. The effects of formulation and preprocessing are evaluated through controlled comparisons within each solution method, with classical exact optimization as the reference for solution quality:
+\paragraph{RQ1 (Scalability).}
+To what extent can alternative formulations and preprocessing extend the size of UFLP instances that can be handled within limited quantum hardware resources? We assess reductions in logical qubits, interactions, gate counts, and circuit depth, and the resulting increase in instance sizes that fit a given hardware budget.
+
+\paragraph{RQ2 (Solution quality and sampling efficiency).}
+How do alternative formulations and preprocessing improve solution quality under a fixed computational or sampling budget? We compare feasibility rates, optimality gaps, probabilities of obtaining optimal or near-optimal solutions, and the computational effort or number of samples required to reach a target solution quality.
+
+Our contributions are the following:
+\begin{enumerate}
+
+\item \textbf{Exact, worst-case tight penalties for the assignment model.}
+We derive customer-specific penalty bounds for the conventional
+assignment-based QUBO formulation that are provably sufficient for exactness and tight in the worst case, substantially improving upon existing
+generic bounds and providing a theoretical explanation for previously
+reported empirical observations (\cref{sec:xy-penalty}).
+
+\item \textbf{A quantum realization of the Hammer--Beresnev formulation.}
+We adapt the classical Hammer--Beresnev formulation to quantum optimization,
+characterize the exact penalty for excluding the all-closed configuration,
+and exploit the polynomial's sign structure to develop compact
+representations (\cref{sec:pb-model}).
+
+\item \textbf{Exact quadratization exploiting the nested noncoverage terms.}
+We develop a compact quadratization that exploits the nested noncoverage
+terms, substantially reduces quadratic interactions, and admits provably
+sufficient customer-specific penalty weights. For full facility lists and $m\ge3$, the quadratized model has $m+n(m-3)$ variables and at most $n(3m-8)$ couplings, against $nm+m$ variables and $\Theta(nm^2)$ couplings for the assignment model (\cref{sec:chain}).
+
+\item \textbf{Optimality-preserving sparsification through NDGR.}
+We integrate classical bound-free and dual-based elimination tests into a
+nested dual-guided reduction (NDGR). The tests are classical; the new elements are their
+combination and the construction of reduced pseudo-Boolean models
+that preserve the optimal value and at least one optimal solution (\cref{sec:framework}).
+
+\item \textbf{Resource and solution-quality comparison across implementations.}
+We develop gate-based and quantum annealing implementations and evaluate the formulations using exact optimization, simulated annealing, QAOA,
+and quantum hardware. The results demonstrate substantial reductions in model size and improvements in solution quality, while identifying the conditions under which these advantages diminish
+(\cref{sec:experiments}).
+
+\end{enumerate}
+
+The rest of the paper is organized as follows. \Cref{sec:related} reviews the classical and quantum literature. \Cref{sec:models} fixes notation and presents the models and the theoretical results. \Cref{sec:framework} describes the solution framework and illustrates it on a small example (\cref{sec:example}), \cref{sec:experiments} the experiments and their results, \cref{sec:discussion} discusses what they show and their limitations, and \cref{sec:conclusion} concludes.
+
+% ===========================================================================
+\section{Related work}\label{sec:related}
+% ===========================================================================
+
+\subsection{Classical models and algorithms for the UFLP}
+
+The textbook model of the UFLP uses location variables $y_j$ and assignment variables $x_{ij}$ with assignment equalities and the linking constraints $x_{ij}\le y_j$~\citep{cornuejols1990uflp}. Its linear relaxation, the \emph{strong} relaxation, is remarkably tight on most instance families, which is why dual-based methods dominate the exact literature. Erlenkotter's DUALOC~\citep{erlenkotter1978dual} computes a near-optimal dual solution of the strong relaxation by a greedy ascent followed by an adjustment phase, derives a primal solution by complementary slackness, and embeds both in a branch-and-bound scheme; K\"orkel~\citep{korkel1989exact} improved the ascent and adjustment steps, introduced the dual-based tests that fix facilities and remove customer--facility pairs without losing an optimal solution, and solved instances with several hundred facilities. Beasley~\citep{beasley1993lagrangian} gave Lagrangian counterparts of these tests. Letchford and Miller~\citep{letchford2012fast,letchford2014aggressive} gave fast ascent variants, two bound-free elimination rules and LP-based versions of the tests, combined in an ``aggressive reduction'' scheme that solves very large Euclidean instances, and Fischetti, Ljubi\'c and Sinnl~\citep{fischetti2017benders} solved many previously open benchmark instances by Benders decomposition on the facility variables. Large integrality gaps are an important source of difficulty for these methods; Kochetov and Ivanenko~\citep{kochetov2005difficult} designed such instances deliberately, and they remain the standard hard benchmark. Other characteristics, such as dense service costs, can also limit the effectiveness of reduction and exact optimization. On the approximation side, the UFLP cost is supermodular in the set of open facilities, so the profit version admits greedy guarantees~\citep{cornuejols1977float}, and the metric case has an LP-rounding algorithm with approximation ratio $1.488$~\citep{li2013approx}.
+
+
+The model we build on is older than all of these. Hammer~\citep{hammer1968plant} observed that the UFLP is the minimization of a pseudo-Boolean polynomial in the location variables alone, and Beresnev~\citep{beresnev1973} gave the explicit form that we use in \cref{sec:pb-model}; Beresnev et al. have continued to use it for local search~\citep{beresnev2012local}.
+Goldengorin et al. used the same polynomial, which they call the Hammer--Beresnev function, in branch-and-peg and data-correcting algorithms~\citep{goldengorin2003branch,goldengorin2003data} and showed that many benchmark instances are equivalent to instances with far fewer nonzero coefficients~\citep{albdaiwi2009equivalent}. For the $p$-median problem, AlBdaiwi et al.~\citep{albdaiwi2011data} and Goldengorin and Krushinsky~\citep{goldengorin2011complexity} truncate the polynomial to degree $m-p$ and merge similar monomials; the truncation is exact there, because with exactly $p$ open facilities every customer finds an open one among its $m-p+1$ cheapest. In the UFLP the number of open facilities is free, so no truncation degree is exact in general. Our sparsification results in \cref{sec:dual} are in the same spirit but are motivated by the number of variables, interaction terms and the polynomial degree that a quantum solver must represent, rather than by the number of nonzero costs. A related classical idea is the radius formulation of $p$-center and $p$-median problems~\citep{elloumi2004pcenter,garcia2011radius}, in which a variable records whether a customer is served at a distance of at least the $k$-th sorted value; the auxiliary variables of our structured quadratization in \cref{sec:chain} have exactly this meaning.
+
+\subsection{QUBO models and penalty weights}
+
+The methodology for turning constrained binary programs into QUBO models is laid out in~\citep{lucas2014ising,glover2022tutorial,kochenberger2014survey}: equality constraints become squared penalties, inequalities receive binary-expanded slack variables, and special constraints have known compact penalties, among them $x\le y\mapsto x(1-y)$ for linking constraints. The weight of the penalty must exceed the largest gain that a violation can buy. Generic sufficient bounds scale with the sum of the absolute objective coefficients~\citep{broesamle2026location}, whereas problem-specific analysis can yield much smaller values; Verma and Lewis~\citep{verma2022penalty} discuss their effect on solver performance, and the ``unbalanced penalization'' of Monta\~nez-Barrera et al.~\citep{montanez2024unbalanced} avoids slack variables for inequalities at the price of an approximate penalty. Higher-order objectives can be quadratized with auxiliary variables~\citep{rosenberg1975reduction,ishikawa2011transformation,boros2002pseudo}; Dattani~\citep{dattani2019quadratization} surveys the many gadgets, whose cost depends on the sign and the structure of the monomials. On gate-based devices higher-order terms can be implemented directly, which is why constraint-free HUBO models are attractive there~\citep{hadfield2019qaoa}. Koch et al.~\citep{koch2026hubo} show for several combinatorial problems that direct higher-order encodings need fewer qubits and two-qubit gates than their QUBO counterparts; our construction exploits the nested structure specific to the UFLP.
+
+\subsection{Quantum approaches to facility location}
+
+\Cref{tab:related} summarizes the quantum studies of facility location problems that are most relevant to our work. All studies of the UFLP and its capacitated variants keep the assignment variables; the one model with location variables only, that of Moncayo-Mart\'inez and He~\citep{moncayo2026qaoa}, treats facility location as a minimum dominating set, a covering problem without fixed or service costs. Giraldo-Quintero et al.~\citep{giraldo2022mclp} also study a covering model, the maximal covering location problem, and solve its nine small instances, with up to $25$ demand nodes and $7$ candidate sites, to optimality directly on a D-Wave 2000Q annealer; their QAOA runs, on a simulator, solve three of them. Most of the assignment-based models turn the assignment and linking constraints into penalties or decompose around them; Wang et al.~\citep{wang2024vqapfs} instead keep the one-hot assignment constraints feasible with a constraint-preserving mixer, combined with a hardware-efficient ansatz on the facility and slack variables, and penalize the linking constraints, written as equalities with slack variables, and they report higher success probabilities than QAOA, QAOA$^+$ and a hardware-efficient ansatz. That work changes the quantum ansatz to manage feasibility; ours removes the assignment variables analytically. Ciacco et al.~\citep{ciacco2024twolevel} reduce the network before building the QUBO, but heuristically: their reduction of the candidate set can lose the optimum, by about $4\%$ on average on their instances. Among the approaches reviewed here, none combines the Hammer--Beresnev formulation with an optimality-preserving reduction or an instance-dependent penalty bound, and none runs a UFLP instance as a whole on quantum hardware: Li et al.\ use D-Wave's hybrid solver, whose quantum contribution, as they note, cannot be separated from the classical one; Ding et al.\ send fragments of an assignment subproblem to the annealer inside a classical search over the facilities; and the gate-based studies are simulations. Our hardware runs, on IBM, IQM and AQT processors, execute each instance as a single circuit, with no classical search in the loop. A different route to fewer qubits, not specific to location, uses the binary variables themselves more densely: Sciorilli et al.~\citep{sciorilli2025pce} represent $m$ variables by the signs of multi-qubit Pauli correlators on $O(m^{1/k})$ qubits and train the circuit on a relaxation of the objective, which reaches MaxCut instances with $2{,}000$ vertices on $17$ trapped-ion qubits but gives no guarantee of feasibility or optimality. Our reduction is of the other kind: it removes variables exactly, and every sample yields a feasible solution.
+
+\begin{table}[tbp]
+\centering\tiny
+\caption{Quantum optimization studies of facility location problems. ``Pen.'' is how the penalty weight is chosen; instance sizes are customers $\times$ facilities unless stated otherwise. Ding et al.\ formulate capacity constraints, but the reference values they report are the uncapacitated ORLIB optima. FCFLP: fixed-charge facility location problem; HEA: hardware-efficient ansatz; NGQ: the proprietary Next Generation Quantum solver; SA, QA: simulated and quantum annealing.}
+\label{tab:related}
+\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{2.30cm}>{\raggedright\arraybackslash}p{1.65cm}@{}}
+\toprule
+Reference & Problem & Model & Pen. & Solvers & Largest instance \\
+\midrule
+Ding et al.~\citep{ding2021logistic} & FLP with capacities & $x$--$y$, SA over $y$, QA over $x$ & heuristic & D-Wave 2000Q via qbsolv & $50\times 50$ (ORLIB) \\
+Giraldo-Quintero et al.~\citep{giraldo2022mclp} & Maximal covering & location and coverage variables, slacks & $75$--$150\%$ of an objective estimate & D-Wave 2000Q (direct); QAOA (simulator) & $25$ demand nodes, $7$ sites \\
+Ciacco et al.~\citep{ciacco2024twolevel} & Two-level capacitated & $x$--$y$--$z$ with slacks, heuristic preprocessing & not stated & D-Wave (solver not stated), SA & $8\times16\times24$ (QA) \\
+Li et al.~\citep{li2026uflp} & UFLP & $x$--$y$ & $25$--$100\%$ of OPT & Gurobi QUBO, D-Wave hybrid, NGQ & $500\times 500$ \\
+Broesamle \& Nickel~\citep{broesamle2026location} & $p$-median, FCFLP, \dots & $x$--$y$, slacks for capacities & $\sum|c|$ & QAOA, WS-QAOA (simulator), SA, tabu & $n=4$ ($p$-median, $20$ qubits) \\
+Wang et al.~\citep{wang2024vqapfs} & UFLP & $x$--$y$--$z$ (slacks), one-hot kept by XY mixer, linking penalized & empirical & VQA-PFS vs.\ QAOA, QAOA$^+$, HEA (simulator) & $5\times 2$ ($22$ qubits) \\
+Moncayo-Mart\'inez \& He~\citep{moncayo2026qaoa} & FL as minimum dominating set & location variables only, covering by slacks or unbalanced penalization & empirical & QAOA (noiseless; IBM noise model) & $8$ locations \\
+This paper & UFLP & $y$ only (HUBO / quadratized model) & exact, local & QAOA (simulator; IBM, IQM and AQT hardware), SA, Gurobi & $500\times 500$ (Gurobi, SA); $50\times 25$ (QAOA on hardware) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two observations from these papers motivate our work directly. Li et al.~\citep{li2026uflp} report that no infeasible solution was returned even with a penalty of $25\%$ of the optimum, and that instances with a large integrality gap were much harder for their quantum-based solvers than larger instances with a small gap. Broesamle and Nickel~\citep{broesamle2026location} note that smaller penalties may suffice when problem-specific information or relaxation-based estimates are available. \Cref{sec:xy-penalty} gives the missing penalty analysis; \cref{sec:dual} turns the relaxation information into preprocessing for the assignment-free model, which no longer exposes the assignment structure of the mixed-integer formulation to the solver.
+
+
+\section{Models and theoretical results}\label{sec:models}
+
+We first introduce the UFLP and the notation required for our analysis.
+We then develop exact penalty bounds for the conventional assignment model,
+followed by the assignment-free pseudo-Boolean formulation and its structured
+quadratization.
+
+\subsection{The UFLP and sorted-cost notation}\label{sec:notation}
+
+Let $\I=\{1,\dots,n\}$ be the customers and $\J=\{1,\dots,m\}$ the candidate facilities. Opening facility $j$ costs $f_j\ge 0$; serving customer $i$ from facility $j$ costs $c_{ij}\ge 0$. A solution is a nonempty set $S\subseteq\J$ of open facilities, with cost
+\begin{equation}\label{eq:uflp-set}
+F(S)=\sum_{j\in S}f_j+\sum_{i\in\I}\min_{j\in S}c_{ij},
+\end{equation}
+and $\opt=\min_{\emptyset\ne S\subseteq\J}F(S)$. We identify $S$ with its indicator $y\in\B^m$ and write $F(y)$; we also write $g_i(y)=\min_{j:\,y_j=1}c_{ij}$ for the service cost of customer $i$. Throughout, $z_j=1-y_j$ denotes the complemented variable, equal to one when facility $j$ is \emph{closed}.
+
+The central objects of this paper are the facilities of each customer ranked by cost, and the sets of its least-cost facilities.
+
+\begin{definition}[Cost-ranked facility sets and noncoverage indicators]\label{def:prefix}
+For each customer $i$, let $\sigma_i$ denote a permutation of the facilities in nondecreasing order of service cost,
+\[
+\cs{i}{1}\le\cs{i}{2}\le\dots\le\cs{i}{m},\qquad \cs{i}{k}:=c_{i,\sigma_i(k)},
+\]
+with ties broken arbitrarily but fixed, and let $\dd{i}{k}:=\cs{i}{k+1}-\cs{i}{k}\ge0$ $(k=1,\dots,m-1)$ be its \emph{increments}, so that $\cs{i}{k}=\cs{i}{1}+\sum_{l<k}\dd{i}{l}$. The set of the $k$ least-cost facilities for customer $i$ is
+\[
+S_i^k:=\{\sigma_i(1),\dots,\sigma_i(k)\}\qquad(k=1,\dots,m).
+\]
+We associate with each such set a \emph{noncoverage indicator}
+\begin{equation}\label{eq:w}
+\w{i}{k}(y):=\prod_{j\in S_i^k}(1-y_j)=\prod_{l=1}^{k}z_{\sigma_i(l)},
+\end{equation}
+which equals one if none of the facilities in $S_i^k$ is open, and zero otherwise. Since $S_i^k\subset S_i^{k+1}$, these indicators form a nested sequence satisfying $\w{i}{k+1}(y)=\w{i}{k}(y)\,(1-y_{\sigma_i(k+1)})$.
+\end{definition}
+
+The objects of \cref{def:prefix} are classical. In the pseudo-Boolean location literature the permutations $\sigma_i$ are the columns of the \emph{ordering matrix}, the increments form the \emph{difference matrix}, and the nested noncoverage indicators of one customer are the \emph{embedded} terms of the Hammer--Beresnev polynomial~\citep{albdaiwi2011data,goldengorin2011complexity}. The name we use is descriptive and reflects the coverage form of \cref{sec:pb-model}: $\w{i}{k}$ is the complement of the coverage indicator, $\mathrm{cov}(S_i^k;y)=1-\w{i}{k}(y)$, which equals one when $S_i^k$ contains an open facility, and the identity holds exactly also when service costs are tied. We call the weighted quantities $\dd{i}{k}\w{i}{k}$ \emph{noncoverage terms}, and keep the word monomial for statements about the degree of the polynomial.
+
+The following quantities are used in the characterization of the penalty parameters in \cref{sec:xy-penalty}. We write $R_i:=\cs{i}{m}-\cs{i}{1}$ for the cost range of customer $i$, $f_{\min}:=\min_j f_j$, and
+\begin{equation}\label{eq:ub1}
+\ub_1:=\min_{j\in\J}\Big(f_j+\sum_{i\in\I}c_{ij}\Big)
+\end{equation}
+for the cost of the best single-facility solution, a trivial upper bound on $\opt$. It satisfies
+\begin{equation}\label{eq:ub1-bound}
+\ub_1\le f_{\min}+\sum_{i\in\I}\cs{i}{m},
+\end{equation}
+because the facility of minimum fixed cost serves every customer at a cost of at most $\cs{i}{m}$. This inequality is what makes the penalty bounds computable from the data alone, without knowing the optimum.
+
+The classical integer program is
+\begin{equation}\label{eq:ip}
+\begin{aligned}
+\min\ &\sum_{j}f_jy_j+\sum_{i,j}c_{ij}x_{ij}\\
+\text{s.t.}\ &\sum_{j}x_{ij}=1\ (i\in\I),\quad x_{ij}\le y_j\ (i\in\I,\,j\in\J),\\
+&x\in\B^{nm},\ y\in\B^m.
+\end{aligned}
+\end{equation}
+Its linear relaxation with the disaggregated linking constraints is the \emph{strong relaxation}, with value $\lb_{\mathrm{LP}}\le\opt$.
+
+
+
+\subsection{The assignment model and its exact penalties}\label{sec:xy-penalty}
+
+The QUBO model used in~\citep{li2026uflp,broesamle2026location} penalizes the two constraint families of \eqref{eq:ip} separately. We allow per-customer weights, which costs nothing on any solver:
+\begin{equation}\label{eq:HA}
+H_A(x,y)=\sum_{j}f_jy_j+\sum_{i,j}c_{ij}x_{ij}+\sum_{i}\alpha_i\Big(1-\sum_{j}x_{ij}\Big)^2+\sum_{i,j}\beta_i\,x_{ij}(1-y_j),
+\end{equation}
+with $(x,y)\in\B^{nm}\times\B^m$. The first penalty vanishes iff customer $i$ is assigned exactly once; the second vanishes iff no customer is assigned to a closed facility. Both are standard~\citep{glover2022tutorial}. The generic bound of~\citep[Thm.~2]{broesamle2026location} gives $\alpha_i=\beta_i=P>\sum_jf_j+\sum_{i,j}c_{ij}$. The following theorem replaces it by a bound of the order of a single customer's service cost.
+
+\begin{theorem}[Exact penalties for the assignment model]\label{thm:xy}
+Let $\ub\ge\opt$ be any upper bound and define the clipped correction
+\[
+\delta^{+}:=\max\Big\{0,\ \frac{1}{n}\Big(\ub-\sum_{i\in\I}\cs{i}{m}\Big)\Big\}\ \ge 0 .
+\]
+If
+\[
+\alpha_i>\cs{i}{m}+\delta^{+}\qquad\text{and}\qquad\beta_i>R_i+\delta^{+}=\cs{i}{m}-\cs{i}{1}+\delta^{+}\qquad\text{for all }i\in\I,
+\]
+then every global minimizer $(x,y)$ of $H_A$ is feasible for \eqref{eq:ip} and optimal. With non-strict inequalities one still has $\min H_A=\opt$. For $\ub=\ub_1$ one has $0\le\delta^{+}\le f_{\min}/n$, and $\delta^{+}=0$ whenever $\ub\le\sum_i\cs{i}{m}$.
+\end{theorem}
+
+\begin{proof}
+Fix $(x,y)$ and let $t_i=\sum_jx_{ij}$ and $\ell_i=|\{j:x_{ij}=1,\,y_j=0\}|$. Write $H_A(x,y)=\sum_jf_jy_j+\sum_iC_i$ with the customer terms
+\[
+C_i=\sum_jc_{ij}x_{ij}+\alpha_i(1-t_i)^2+\beta_i\ell_i\ \ge\ 0 .
+\]
+
+\emph{Case $y\ne0$.} We claim $C_i\ge g_i(y)$ for every $i$; this is where $\delta^{+}\ge0$ is used. If $t_i=0$ then $C_i=\alpha_i>\cs{i}{m}+\delta^{+}\ge\cs{i}{m}\ge g_i(y)$. If $t_i\ge1$ and some assigned facility is open then $C_i\ge c_{ij}$ for that facility, hence $C_i\ge g_i(y)$. If $t_i\ge1$ and every assigned facility is closed then $\ell_i=t_i\ge1$ and $C_i\ge c_{ij}+\beta_i>\cs{i}{1}+R_i+\delta^{+}\ge\cs{i}{m}\ge g_i(y)$. Summing, $H_A(x,y)\ge\sum_jf_jy_j+\sum_ig_i(y)=F(y)=H_A(x^*(y),y)$, where $x^*(y)$ assigns each customer to its cheapest open facility; the inequality is strict as soon as some $C_i>g_i(y)$, which happens whenever $(x,y)$ is infeasible (either $t_i=0$, or $\ell_i\ge1$, or $t_i\ge 2$ with $c\ge0$ and $\alpha_i>0$ giving $C_i\ge g_i(y)+\alpha_i(t_i-1)^2>g_i(y)$).
+
+\emph{Case $y=0$.} Every assignment is to a closed facility, so $\ell_i=t_i$ and $C_i\ge\min\{\alpha_i,\ \cs{i}{1}+\beta_i\}>\cs{i}{m}+\delta^{+}$. Hence $H_A(x,0)>\sum_i\cs{i}{m}+n\delta^{+}\ge\ub\ge\opt$, where $\sum_i\cs{i}{m}+n\delta^{+}\ge\ub$ is immediate from the definition of $\delta^{+}$ in both of its cases.
+
+In both cases an infeasible point is strictly worse than some feasible point, so global minimizers are feasible, and on feasible points $H_A$ equals the cost in \eqref{eq:ip}. The bounds on $\delta^{+}$ follow from \eqref{eq:ub1-bound}.
+\end{proof}
+
+Three properties of \cref{thm:xy} matter for what follows. The correction must be clipped at zero: with the unclipped value $\frac1n(\ub-\sum_i\cs{i}{m})$, which is negative whenever the upper bound lies below the sum of the farthest costs, the weights can fall below a customer's farthest cost and admit an infeasible global minimizer. The thresholds are tight in the worst case: for one customer and two facilities with service costs $c=(0,R)$ and opening costs $f=(M,0)$, $M>R$, the optimum is $R$, and any $\alpha_1<R$ or $\beta_1<R$ admits an infeasible global minimizer (the customer left unassigned, or assigned to the closed facility~1). And because the weights are set per customer, they are smaller than the generic bound by a factor of order $nm$ when the service costs are of comparable size, whereas the empirical rule $P=\rho\cdot\opt$ of Li et al.~\citep{li2026uflp} falls below the threshold of some customers on ORLIB (on cap71, $0.25\,\opt$ is below $\cs{i}{m}$ for $6$ of the $50$ customers), so its observed feasibility reflects the instances rather than a guarantee (\cref{rem:threshold}).
+
+\subsection{The assignment-free pseudo-Boolean model}\label{sec:pb-model}
+
+Once the open set is fixed, the assignment is determined, which is the content of the following identity~\citep{hammer1968plant,beresnev1973}. The classical statement concerns solutions with at least one open facility; we extend it by the value at the all-closed configuration $y=0$, which an unconstrained model must account for and which leads to the exclusion term of \cref{thm:pb}.
+
+\begin{lemma}[Hammer--Beresnev identity]\label{lem:hb}
+For every $y\in\B^m\setminus\{0\}$ and every customer $i$,
+\begin{equation}\label{eq:hb}
+g_i(y)=\min_{j:\,y_j=1}c_{ij}=\cs{i}{1}+\sum_{k=1}^{m-1}\dd{i}{k}\,\w{i}{k}(y).
+\end{equation}
+For $y=0$ the right-hand side equals $\cs{i}{m}$.
+\end{lemma}
+\begin{proof}
+Let $r$ be the smallest rank with $y_{\sigma_i(r)}=1$, so that $g_i(y)=\cs{i}{r}$. Then $\w{i}{k}(y)=1$ for $k<r$, because all of $S_i^k\subseteq S_i^{r-1}$ are closed, and $\w{i}{k}(y)=0$ for $k\ge r$, because $\sigma_i(r)\in S_i^k$ is open. The sum therefore telescopes to $\cs{i}{1}+\sum_{k<r}\dd{i}{k}=\cs{i}{r}$. If $y=0$ every $\w{i}{k}$ equals one and the sum is $\cs{i}{m}$.
+\end{proof}
+
+The \emph{assignment-free model} is the unconstrained polynomial
+\begin{equation}\label{eq:F-lambda}
+\begin{aligned}
+F_\Lambda(y):={}&\sum_{j\in\J}f_jy_j+\sum_{i\in\I}\Big(\cs{i}{1}+\sum_{k=1}^{m-1}\dd{i}{k}\prod_{j\in S_i^k}(1-y_j)\Big)\\
+&+\Lambda\prod_{j\in\J}(1-y_j),\qquad y\in\B^m,
+\end{aligned}
+\end{equation}
+where the last term is the only ``constraint'': it removes the all-closed configuration, which \cref{lem:hb} prices at $\sum_i\cs{i}{m}$ rather than at infinity.
+
+\begin{theorem}[Exactness of the assignment-free model]\label{thm:pb}
+For $y\ne0$, $F_\Lambda(y)=F(y)$. If $\Lambda>\ub-\sum_i\cs{i}{m}$ for some upper bound $\ub\ge\opt$, then every global minimizer of $F_\Lambda$ is nonzero and is an optimal UFLP solution. In particular $\Lambda>f_{\min}$ always suffices, and $\Lambda=0$ suffices whenever $\ub<\sum_i\cs{i}{m}$. If $\ub=\sum_i\cs{i}{m}$ and $\Lambda=0$, the minimum value is still $\opt$, but the all-closed string may tie with an optimal solution and must then be excluded or rejected.
+\end{theorem}
+\begin{proof}
+The first claim is \cref{lem:hb} summed over customers, since the last term vanishes for $y\ne0$. For $y=0$, $F_\Lambda(0)=\sum_i\cs{i}{m}+\Lambda>\ub\ge\opt=\min_{y\ne0}F_\Lambda(y)$. The bound $\Lambda>f_{\min}$ follows from \eqref{eq:ub1-bound} with $\ub=\ub_1$.
+\end{proof}
+
+\begin{remark}[Sufficient versus exact thresholds]\label{rem:threshold}
+The conditions of \cref{thm:xy,thm:pb} are sufficient and computable from an upper bound. The exact threshold depends on the unknown optimum: for \eqref{eq:F-lambda} it is $\Lambda^*=\opt-\sum_i\cs{i}{m}$; every $\Lambda>\Lambda^*$ works, at $\Lambda=\Lambda^*$ the all-closed configuration ties with an optimum, and when $\Lambda^*<0$ already $\Lambda=0$ suffices. The theorem replaces $\opt$ by $\ub$ because $\opt$ is not available in advance. The same holds for $\delta^{+}$ in \cref{thm:xy}. What the theorems do pin down is the \emph{worst case} over instances, which the tightness examples attain; on a given instance the working weight can be lower. For a heuristic sampler it may need to be \emph{higher}, for a reason that does not affect exactness: at the threshold weight the all-closed string sits barely above the optimum behind gadget penalties, and a single-flip annealer stays trapped in it; twice the threshold removes the trap on the instances we tested. We use this weight for every sampled model.
+\end{remark}
+
+Three features of \eqref{eq:F-lambda} matter for quantum optimization.
+
+\paragraph{Every nonzero sample is feasible.} Every nonzero facility vector represents a feasible UFLP solution, whose cost $F(y)$ is evaluated directly by the nearest-open-facility rule in $O(nm)$ time. The all-closed configuration is the only exception; it is excluded by the penalty of \cref{thm:pb} when required, or rejected during decoding.
+
+\paragraph{Sign structure.} In the closed-facility variables $z=1-y$ the model reads
+\begin{equation}\label{eq:F-z}
+F_\Lambda=\sum_jf_j+\sum_i\cs{i}{1}-\sum_jf_jz_j+\sum_i\sum_{k=1}^{m-1}\dd{i}{k}\prod_{l\le k}z_{\sigma_i(l)}+\Lambda\prod_jz_j ,
+\end{equation}
+a polynomial whose nonlinear monomials all have nonnegative coefficients and whose only negative terms are the linear opening-cost terms $-f_jz_j$. Nonnegative coefficients characterize the service-cost part, the Hammer--Beresnev polynomial~\citep{albdaiwi2011data}; the opening costs add the negative linear terms. One should never expand $\prod_{j\in S}(1-y_j)$ in the $y$ variables: it produces $2^{|S|}$ monomials of alternating sign. The sign structure also determines which quadratization gadgets apply, see \cref{sec:chain}.
+
+\paragraph{Coverage form and supermodularity.} Since the complement of the noncoverage indicator, $\mathrm{cov}(S_i^k;y)=1-\w{i}{k}(y)$, is the indicator that the set $S_i^k$ is \emph{covered} by $y$, \eqref{eq:F-lambda} can be rewritten as
+\begin{equation}\label{eq:coverage}
+F_\Lambda(y)=\sum_i\cs{i}{m}+\sum_jf_jy_j-\sum_i\sum_{k=1}^{m-1}\dd{i}{k}\,\mathrm{cov}(S_i^k;y)+\Lambda\prod_j(1-y_j),
+\end{equation}
+a modular fixed-cost term minus a weighted coverage function over the nested family $S_i^1\subset S_i^2\subset\dots$. Coverage functions are submodular, so $F$, extended to the empty set by \eqref{eq:coverage}, is supermodular in the open set; this is the classical reason why the greedy ADD heuristic has a performance guarantee on the profit version of the UFLP~\citep{cornuejols1977float}. For us the form \eqref{eq:coverage} is useful because QAOA circuits for coverage objectives, where each covered set contributes a phase controlled on the \emph{absence} of all its elements~\citep{cook2020maxkvc}, are what \eqref{eq:F-lambda} needs, with nested sets instead of edges (\cref{sec:gate}).
+
+The degree of $F_\Lambda$ is $m$ in the worst case. Its service-cost part has at most $n(m-1)$ nonconstant noncoverage terms; together with the $m$ opening-cost terms, the constant and the all-closed term, $F_\Lambda$ has at most $n(m-1)+m+2$ terms before identical monomials are combined, and cost-ranked facility sets shared by customers with the same nearest facilities reduce the count further. Both quantities are reduced exactly by the preprocessing of \cref{sec:dual}.
+
+\subsection{Structured quadratization of the assignment-free model}\label{sec:chain}
+
+Annealers need a quadratic objective. Generic quadratization of \eqref{eq:F-z} is unattractive: in the $z$ variables all monomials are positive, which is the expensive case for gadgets such as Ishikawa's ($\lfloor(d-1)/2\rfloor$ auxiliaries per monomial of degree $d$~\citep{ishikawa2011transformation}), and treating the $n(m-1)$ monomials independently ignores that within a customer they are nested. The standard alternative is Rosenberg's pairwise substitution~\citep{rosenberg1975reduction}, applied greedily: the pair of variables that occurs in the most monomials of degree at least three is replaced everywhere by a new variable, until every monomial is quadratic. On \eqref{eq:F-z} this recovers part of the nesting and also shares auxiliaries between customers with the same nearest facilities, so it can need fewer variables. Sharing has a price: a substitution is exact only if its penalty covers every monomial it serves, so the weights of shared auxiliaries accumulate across customers, and the reduction offers neither a weight local to a customer nor a model size known in advance. We use it as the baseline in \cref{sec:experiments}, with a weight that makes each substitution exact, the sum of the coefficients of the monomials it serves (by the argument of \cref{thm:chain}). We instead exploit the nesting. Within a customer, consecutive noncoverage indicators satisfy $\w{i}{k}=\w{i}{k-1}z_{\sigma_i(k)}$, so each indicator can be represented by a binary auxiliary variable tied to the previous one by a single \emph{one-sided} AND gadget. The gadget does not enforce the product equality at every zero-penalty configuration; exactness holds after minimization over the auxiliaries, because the noncoverage terms have nonnegative coefficients (\cref{thm:chain}). Only the intermediate ranks need such a variable: the first indicator is a facility variable itself, and the last one enters the objective as a quadratic product, see \eqref{eq:Q}.
+
+\begin{lemma}[One-sided AND gadget]\label{lem:gadget}
+Let $E(u,v,w):=uv-uw-vw+w$ on $\B^3$. Then $E\ge0$, and $E(u,v,w)=0$ unless $(u,v,w)\in\{(1,1,0),(0,0,1)\}$, where $E=1$. In particular $E(u,v,uv)=0$ and $E(u,v,w)>0$ whenever $w<uv$.
+\end{lemma}
+\begin{proof}
+$E(u,v,w)=uv+w(1-u-v)$; evaluating the eight points gives the claim.
+\end{proof}
+
+The gadget penalizes only the violation $w<uv$ and the harmless state $u=v=0,\,w=1$; it does not forbid $w=1$ when $uv=0$ and $u+v=1$. That is enough because the objective coefficients of the $w$ variables are nonnegative, so a minimizer never raises a $w$ without being forced to. Compared with Rosenberg's two-sided gadget $uv-2uw-2vw+3w$~\citep{rosenberg1975reduction} this halves the coefficient magnitude of the gadget and, as the proof below shows, admits a smaller exact weight.
+
+Let $T_i$ be the number of noncoverage terms of customer $i$ and $\theta_{ik}\ge0$ their coefficients: $T_i=m-1$ and $\theta_{ik}=\dd{i}{k}$ for the full model \eqref{eq:F-lambda}; for the sparsified models of \cref{sec:dual} the lists are shorter and the last coefficient is the terminal one, $\theta_{iT_i}=\cs{i}{m}-\cs{i}{L_i}$, where $L_i$ is the length of customer $i$'s list (\cref{sec:dual}). For ranks $k=2,\dots,T_i-1$ introduce $w_{ik}\in\B$, and identify $w_{i1}:=z_{\sigma_i(1)}$ (not a variable). The highest monomial receives no auxiliary of its own: it equals $w_{i,T_i-1}z_{\sigma_i(T_i)}$, which is already quadratic. The \emph{quadratized model} is
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+Q_P(y,w)=\ &\sum_jf_jy_j+\sum_i\Big(\cs{i}{1}+\theta_{i1}z_{\sigma_i(1)}+\sum_{k=2}^{T_i-1}\theta_{ik}w_{ik}+\theta_{iT_i}w_{i,T_i-1}z_{\sigma_i(T_i)}\Big)\\
+&+\sum_iP_i\Big(E\big(z_{\sigma_i(1)},z_{\sigma_i(2)},w_{i2}\big)+\sum_{k=3}^{T_i-1}E\big(w_{i,k-1},z_{\sigma_i(k)},w_{ik}\big)\Big),
+\end{aligned}
+\end{equation}
+written here for $T_i\ge3$; a customer with $T_i\le2$ contributes the natively quadratic polynomial $\cs{i}{1}+\theta_{i1}z_{\sigma_i(1)}+\theta_{i2}z_{\sigma_i(1)}z_{\sigma_i(2)}$ (or its linear part) and no auxiliary. Here $z_{j}=1-y_j$ is substituted so that $Q_P$ is a quadratic polynomial in $(y,w)$; a customer with the full list needs $m-3$ auxiliaries. For the moment we assume $\Lambda=0$ in \eqref{eq:F-lambda}, i.e.\ $\ub\le\sum_i\cs{i}{m}$; \cref{rem:lambda-chain} treats the other case.
+
+\begin{theorem}[Exactness of the quadratized model]\label{thm:chain}
+Assume $\ub_1\le\sum_i\cs{i}{m}$ and $L_i=m$. If $P_i\ge\cs{i}{m}-\cs{i}{2}$ for every customer $i$, then $\min_{y,w}Q_P(y,w)=\opt$, and every minimizer $(y,w)$ with $y\ne 0$ satisfies $F(y)=\opt$. If the inequalities are strict and $\ub_1<\sum_i\cs{i}{m}$, every minimizer has $y\ne0$.
+\end{theorem}
+\begin{proof}
+Fix $y$ and let $w^*$ be the true noncoverage indicators, $w^*_{ik}=\w{i}{k}(y)$. By \cref{lem:gadget} every gadget vanishes at $w^*$, so $Q_P(y,w^*)=F_0(y)$, which equals $F(y)$ for $y\ne0$ and $\sum_i\cs{i}{m}\ge\ub_1\ge\opt$ for $y=0$. It remains to show $Q_P(y,w)\ge Q_P(y,w^*)$ for every $w$, and we do so customer by customer, since $Q_P$ separates over customers once $y$ is fixed.
+
+Fix $i$ with $T_i=m-1\ge3$ (customers with $T_i\le2$ have no auxiliaries and contribute $g_i(y)$ exactly), write $w_k,w_k^*,\Delta^{(k)},P$ for $w_{ik},w^*_{ik},\dd{i}{k},P_i$, and let $A=\{k\in\{2,\dots,T_i-1\}:w_k=0<w_k^*\}$ be the false zeros and $B$ the false ones. All objective terms of customer $i$ have nonnegative coefficients, so false ones can only increase them, and false zeros can remove only monomials of rank at least $\min A$, including the top monomial $\Delta^{(T_i)}w_{T_i-1}z_{\sigma_i(T_i)}$ when $w_{T_i-1}$ is a false zero. If $A=\emptyset$ we are done because the gadgets are nonnegative. Otherwise let $a=\min A\ge2$. Since $w^*_a=1$, the facilities $\sigma_i(1),\dots,\sigma_i(a)$ are all closed, so $z_{\sigma_i(a)}=1$ and $w^*_{a-1}=1$; and since $a-1\notin A$ (for $a\ge3$) or $w_{a-1}=z_{\sigma_i(1)}=1$ (for $a=2$), we have $w_{a-1}=1$. The gadget at rank $a$ is therefore evaluated at $(1,1,0)$ and contributes $P$. Finally the objective part of customer $i$ decreases by at most $\sum_{k=a}^{m-1}\Delta^{(k)}=\cs{i}{m}-\cs{i}{a}\le\cs{i}{m}-\cs{i}{2}\le P$. Hence the total change is at least $P-(\cs{i}{m}-\cs{i}{a})\ge0$, and it is strictly positive under the strict hypothesis. The statements about minimizers follow.
+\end{proof}
+
+\begin{remark}[The weight is local and worst-case tight]
+$P_i$ depends only on customer $i$'s cost range beyond its second-nearest facility. On instances where the optimum serves some customer by its farthest facility, a weight below $\cs{i}{m}-\cs{i}{2}$ admits a minimizer with a false zero at rank $2$, so the bound cannot be improved in general. For a customer with a shorter list the same proof gives the weight $P_i\ge\sum_{k\ge2}\theta_{ik}$, which is $\cs{i}{m}-\cs{i}{2}$ (with $\cs{i}{2}$ the second cost of the list) for the sparsified model of \cref{sec:dual}, whose terminal coefficient $\cs{i}{m}-\cs{i}{L_i}$ reaches the largest cost. Sparsification therefore shortens the lists but does not by itself reduce the exact penalty; whether it reduces the precision a device needs is measured in \cref{sec:experiments}.
+\end{remark}
+
+\begin{remark}[Excluding the all-closed string on an annealer]\label{rem:lambda-chain}
+If $\ub_1>\sum_i\cs{i}{m}$, \cref{thm:pb} requires $\Lambda>\ub_1-\sum_i\cs{i}{m}$ on the degree-$m$ monomial $\prod_jz_j$. On an annealer this monomial is realized as a separate nested sequence over all $m$ facilities, quadratized with $m-2$ auxiliaries in the reduced construction and gadget weight $\Lambda$. If all nonzero objective values are to stay unchanged, no term of lower degree can replace it: the multilinear polynomials that vanish at every $y\ne0$ are exactly the multiples of $\prod_jz_j$. In practice the simplest remedy is to discard the zero sample, which an annealer identifies at no cost. The condition $\ub_1\le\sum_i\cs{i}{m}$ holds on all $110$ instances we checked, which include every instance of this study: on every benchmark family the sum of the farthest service costs exceeds $\ub_1$ by at least $9.9\%$ (Kochetov--Ivanenko classes Gap-B and Gap-C), by $25$ to $27\%$ on the K\"orkel--Ghosh instances and by $77$ to $78\%$ on ORLIB, so that $\Lambda=0$ suffices throughout and the exclusion term is needed neither for exactness nor in our annealing runs.
+\end{remark}
+
+
+\paragraph{Size and structure.}
+Let $m'\le m$ denote the number of retained facilities.
+The quadratized model requires at most
+$m'+\sum_i\max(T_i-2,0)$ variables and
+$\sum_i\big(3\max(T_i-2,0)+[T_i\ge2]\big)$
+quadratic couplings. For full facility lists and $m\ge3$, these
+bounds become $m+n(m-3)$ variables and $n(3m-8)$
+couplings, compared with $nm+m$ variables and
+$n\binom{m}{2}+nm$ couplings for the assignment
+model \eqref{eq:HA}. As illustrated in
+\cref{fig:chain}, the interaction graph consists
+of customer-specific auxiliary paths connected
+through shared facility nodes, which are the main
+source of embedding complexity.
+Thus, structured quadratization substantially
+reduces the number of couplings, while the largest
+reductions in model size arise from the exact
+preprocessing of \cref{sec:dual}.
+\Cref{tab:sizes} summarizes the model sizes.
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0,
+  fac/.style={circle,draw,thick,fill=blue!10,minimum size=11mm,inner sep=0pt,font=\footnotesize},
+  aux/.style={rectangle,draw,thick,fill=orange!15,minimum size=6.5mm,inner sep=1pt,font=\footnotesize},
+  lab/.style={font=\scriptsize}]
+  % facility nodes
+  \node[fac] (y1) at (0,2.2) {$y_{\sigma(1)}$};
+  \node[fac] (y2) at (2,2.2) {$y_{\sigma(2)}$};
+  \node[fac] (y3) at (4,2.2) {$y_{\sigma(3)}$};
+  \node[lab] (yd) at (5.6,2.2) {$\cdots$};
+  \node[fac] (yT1) at (7.2,2.2) {$y_{\sigma(T-1)}$};
+  \node[fac] (yT) at (9.6,2.2) {$y_{\sigma(T)}$};
+  % auxiliaries: ranks 2,...,T-1 only
+  \node[aux] (w2) at (2,0) {$w_{2}$};
+  \node[aux] (w3) at (4,0) {$w_{3}$};
+  \node[lab] (wd) at (5.6,0) {$\cdots$};
+  \node[aux] (wT1) at (7.2,0) {$w_{T-1}$};
+  % gadget triangles
+  \draw[thick] (y1) -- (y2);  \draw[thick] (y1) -- (w2);  \draw[thick] (y2) -- (w2);
+  \draw[thick] (w2) -- (y3);  \draw[thick] (w2) -- (w3);  \draw[thick] (y3) -- (w3);
+  \draw[thick,dashed] (w3) -- (wd);  \draw[thick,dashed] (wd) -- (wT1);
+  \draw[thick] (yT1) -- (wT1);  \draw[thick,dashed] (wd) -- (yT1);
+  % terminal term: one coupling, no auxiliary of its own
+  \draw[very thick,red!70!black] (wT1) -- (yT) node[midway,below right,lab,text=red!70!black] {$\theta_{iT}$};
+  % linear coefficients
+  \node[lab,anchor=north] at (0,-0.1) {$\dd{i}{1}$ on $z_{\sigma(1)}$};
+  \node[lab,anchor=north] at (2,-0.45) {$\dd{i}{2}$};
+  \node[lab,anchor=north] at (4,-0.45) {$\dd{i}{3}$};
+  \node[lab,anchor=north] at (7.2,-0.45) {$\theta_{i,T-1}$};
+\end{tikzpicture}
+\caption{Interaction graph of one customer's nested noncoverage terms in the quadratized model \eqref{eq:Q}. Circles are facility variables (shared by all customers), squares are the customer's auxiliaries $w_{ik}$, which equal one iff the $k$ nearest facilities are all closed. The triangle $(y_{\sigma(1)},y_{\sigma(2)},w_2)$ carries the gadget $E(z_{\sigma(1)},z_{\sigma(2)},w_2)$ and each later triangle $(w_{k-1},y_{\sigma(k)},w_k)$ carries $E(w_{k-1},z_{\sigma(k)},w_k)$; every gadget contributes three couplings, and the linear coefficients $\theta_{ik}\ge0$ (here $\dd{i}{k}$) sit on the auxiliaries. The last rank has no auxiliary of its own: its term $\theta_{iT}w_{T-1}z_{\sigma(T)}$ is a single coupling between the last auxiliary and the facility node $\sigma_i(T)$ (red), where $T=T_i$.}
+\label{fig:chain}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Model sizes for $n$ customers and $m$ facilities; $L_i$ is the length of customer $i$'s list after reduction, $T_i$ its number of noncoverage terms, and $m'\le m$ the number of facilities that appear in some list. ``Degree'' is the degree of the polynomial; ``variables'' are the binary variables of the model as passed to the solver, i.e.\ QUBO variables for an annealer and qubits for a gate-based device; ``interaction terms'' are the couplings of a QUBO and the monomials of degree at least two of a HUBO, not counting the all-closed term (one more monomial, of degree $m$, when $\Lambda>0$). Variables and terms are upper bounds, since shared or zero terms can make the actual counts smaller. The last column gives the sufficient conditions of \cref{thm:xy,thm:pb,thm:chain}, with $0\le\delta^{+}\le f_{\min}/n$.}
+\label{tab:sizes}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Degree & Variables & Interaction terms & Sufficient penalty condition \\
+\midrule
+Assignment \eqref{eq:HA}, generic bound & 2 & $nm+m$ & $n\binom{m}{2}+nm$ & $P>\sum f+\sum c$ \\
+Assignment \eqref{eq:HA}, \cref{thm:xy} & 2 & $nm+m$ & $n\binom{m}{2}+nm$ & $\alpha_i>\cs{i}{m}+\delta^{+}$, $\beta_i>R_i+\delta^{+}$ \\
+Assignment-free \eqref{eq:F-lambda} & $\le m$ & $m$ & $n(m-2)$ & $\Lambda>\ub-\sum_i\cs{i}{m}$ (often $\Lambda=0$) \\
+Sparsified \eqref{eq:FA} & $\le\max_iL_i$ & $m'$ & $\sum_i(L_i-1)$ & as for \eqref{eq:F-lambda} \\
+Quadratized model \eqref{eq:Q} & 2 & $m'+\sum_i\max(T_i-2,0)$ & $\sum_i(3\max(T_i-2,0)+[T_i\ge2])$ & $P_i\ge\sum_{k\ge2}\theta_{ik}$ \\
+\quad full lists ($T_i=m-1$) & 2 & $m+n(m-3)$ & $n(3m-8)$ & $P_i\ge\cs{i}{m}-\cs{i}{2}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+
+\paragraph{Coefficient precision.}
+Although the gadget penalties are customer-specific,
+their contributions accumulate at shared facility
+variables, potentially producing large coefficients.
+To assess the resulting coefficient range, we write a QUBO as
+$\sum_ua_ux_u+\sum_{u<v}b_{uv}x_ux_v$, use the
+magnitudes of its Ising coefficients,
+$|J_{uv}|=|b_{uv}|/4$ and
+$|h_u|=|a_u/2+\sum_{v\ne u}b_{uv}/4|$, and define
+\[
+\rho:=
+\frac{\max\{\max_u|h_u|,\ \max_{u<v}|J_{uv}|\}}{r},
+\]
+with
+\[
+r:=\min\Big(
+\{\dd{i}{k}:\dd{i}{k}>0\}
+\cup\{f_j:f_j>0\}
+\Big).
+\]
+Here $r$ is the smallest positive cost increment
+or facility opening cost. We report $\log_2\rho$
+as a normalized coefficient-range diagnostic,
+rather than a measure of the physical precision
+required by an annealer. In particular, coefficient
+cancellations, hardware noise, and embedding
+can affect the resolution of energy differences.
+The computational comparisons are presented in
+\cref{sec:results-orlib,sec:results-scale}.
+
+
+
+
+
+% ===========================================================================
+\section{Solution framework}\label{sec:framework}
+% ===========================================================================
+
+The models of \cref{sec:models} are exact but their cost on a quantum device is governed by the list lengths $L_i$ and the penalty weights. The list lengths are obtained from the problem reduction of \cref{sec:dual}, which we run once per instance and whose output feeds every later step; the penalty weights are not automatically reduced by it (\cref{sec:chain}), so their effect is measured rather than assumed. \Cref{fig:pipeline} shows the pipeline and \cref{alg:pipeline} lists it.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[>=Stealth,
+  box/.style={rectangle,draw,thick,rounded corners,align=center,minimum height=10mm,inner sep=3pt,font=\footnotesize},
+  cls/.style={box,fill=gray!12},
+  mdl/.style={box,fill=blue!12},
+  slv/.style={box,fill=white},
+  outb/.style={box,fill=green!12}]
+  % classical steps
+  \node[cls] (inst) at (0,0) {instance\\$(f,c)$};
+  \node[cls] (sort) at (3.4,0) {sort costs\\$\sigma_i,\ \dd{i}{k}$};
+  \node[cls] (dual) at (7.0,0) {NDGR (\cref{sec:dual})\\duals $v$; bounds $\lb,\ \ub$};
+  \node[cls] (spar) at (10.8,0) {fix \& sparsify\\$A_i$ (\cref{prop:fix})};
+  % models
+  \node[box,dashed,fill=gray!4] (assn) at (0,-2.3) {assignment QUBO \eqref{eq:HA}\\UA-Q\\(comparison)};
+  \node[mdl] (full) at (3.9,-2.3) {full lists\\H \eqref{eq:F-lambda};\\H-Q-Chain \eqref{eq:Q}, H-Q-Ros};
+  \node[mdl] (red) at (10.8,-2.3) {reduced lists $A_i$\\H-R \eqref{eq:FA};\\H-R-Q \eqref{eq:Q}};
+  % solvers
+  \node[slv] (ann) at (2.2,-4.9) {annealing (\cref{sec:anneal})\\QUBOs: D-Wave SA\\QUBOs and HUBOs: PB-SA};
+  \node[slv] (ex) at (7.4,-4.9) {exact QUBO solver\\Gurobi-Q};
+  \node[slv] (qaoa) at (12.9,-4.9) {QAOA (\cref{sec:gate})\\simulation / hardware};
+  \node[outb] (dec) at (7.4,-7.0) {decode facility bits $y\ne0$, nearest-open cost $F(y)$,\\certified gap against $\lb$};
+  % classical chain
+  \draw[->,thick] (inst) -- (sort);
+  \draw[->,thick] (sort) -- (dual);
+  \draw[->,thick] (dual) -- (spar);
+  \draw[->,thick,dashed] (inst) -- (assn);
+  \draw[->,thick] (sort.south) -- ++(0,-0.6) -| (full.north);
+  \draw[->,thick] (spar) -- (red);
+  % every model to every solver that accepts it
+  \draw[thick] (full.south) -- (full.south |- 0,-3.55);
+  \draw[thick] (red.south) -- (red.south |- 0,-3.55);
+  \draw[thick,dashed] (assn.south) -- (assn.south |- 0,-3.55);
+  \draw[thick] (0,-3.55) -- (12.3,-3.55);
+  \draw[->,thick] (2.2,-3.55) -- (ann.north);
+  \draw[->,thick] (7.4,-3.55) -- (ex.north);
+  \draw[->,thick] (12.3,-3.55) -- (12.3,-4.9 |- qaoa.north);
+  % decoding
+  \draw[->,thick] (ann.south) |- (dec.west);
+  \draw[->,thick] (ex) -- (dec);
+  \draw[->,thick] (qaoa.south) |- (dec.east);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Solution pipeline. Grey: classical steps, sorting and problem reduction; blue: the assignment-free models, on the full lists or on the reduced lists; white: the solvers, each run on every model it accepts (Gurobi-Q and D-Wave SA take QUBOs only); green: the common decoding and certification step. Dashed: the assignment QUBO, the baseline the models are compared with.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Problem reduction: bounds, fixing and exact sparsification}\label{sec:dual}
+
+The size of every assignment-free model is governed by the lists of facilities from which each customer may be served. Shortening these lists while preserving at least one optimal solution is the classical task of \emph{problem reduction} for the UFLP~\citep{korkel1989exact,letchford2014aggressive}. We use its three classical phases, bound-free elimination, lower and upper bounds, and dual-based elimination, and translate the surviving customer--facility assignments into a sparsified pseudo-Boolean formulation that preserves the optimal value, whose size is what a quantum solver has to represent. The elimination tests themselves are classical; what is new is their combination in one procedure and the construction of the reduced models for quantum solvers.
+
+\paragraph{Bound-free elimination.} We first simplify the assignment-free formulation by removing noncoverage terms with zero coefficients, which arise from ties in the sorted service costs. We then apply the bound-free elimination rule of Letchford and Miller.
+
+\begin{lemma}[Letchford and Miller~\citep{letchford2014aggressive}]\label{lem:boundfree}
+For each customer $i$, let $D_i:=\min_{j\in\J}(c_{ij}+f_j)$, and let $k(i)$ be a facility attaining this minimum. There is an optimal solution in which every customer $i$ is served either by $k(i)$ or by a facility $j$ with $c_{ij}<D_i$. Consequently, all other customer--facility pairs can be eliminated without changing the optimal objective value.
+\end{lemma}
+
+The rule requires $O(nm)$ operations and is particularly effective when facility opening costs are small relative to service costs. Letchford and Miller also propose a dominance-based elimination rule, which we do not consider here.
+
+\paragraph{Lower and upper bounds.} The strong LP relaxation of the reduced instance has the condensed dual~\citep{erlenkotter1978dual}
+\begin{equation}\label{eq:dual}
+\max\ \sum_{i\in\I}v_i\qquad\text{s.t.}\qquad \sum_{i:(i,j)\text{ retained}}\pos{v_i-c_{ij}}\le f_j\quad(j\in\J).
+\end{equation}
+For a dual-feasible $v$ we write $s_j(v):=f_j-\sum_{i:(i,j)\text{ retained}}\pos{v_i-c_{ij}}\ge0$ for the slack of facility $j$ and $\lb(v):=\sum_iv_i$; every such $v$ satisfies $\lb(v)\le\mathrm{LP}_R\le\opt$, where $\mathrm{LP}_R$ is the value of the reduced relaxation. The optimal dual gives the strongest LP lower bound, while dual ascent~\citep{erlenkotter1978dual,korkel1989exact,letchford2012fast} provides inexpensive feasible dual solutions. Upper bounds come from feasible facility sets: the primal solution of the ascent and a primal heuristic (below).
+
+\paragraph{Dual-based elimination and exact sparsification.} We apply the classical dual-based reduction tests of K\"orkel~\citep{korkel1989exact}, which Letchford and Miller state for the optimal LP dual~\citep{letchford2014aggressive}.
+
+\begin{proposition}[Dual-based reduction; K\"orkel~\citep{korkel1989exact}]\label{prop:fix}
+Let $v$ be feasible for \eqref{eq:dual} and $\ub\ge\opt$. A customer--facility pair $(i,j)$ belongs to no optimal solution of the reduced instance if
+\[
+\lb(v)+s_j(v)+\pos{c_{ij}-v_i}>\ub .
+\]
+In particular, facility $j$ can be fixed closed if $\lb(v)+s_j(v)>\ub$.
+\end{proposition}
+
+
+Each dual-feasible vector gives a valid certificate, so several can be combined: with a set $V$ of dual vectors (in NDGR below, the LP dual and the ascent's dual) a pair is eliminated as soon as one of them eliminates it, which is never weaker than either alone and can be stronger (see NDGR below). The certified lower bound we report is $\lb=\max_{v\in V}\lb(v)$; this maximum serves certification only and does not replace the separate test for each $v\in V$. The lists that survive both phases are
+\begin{equation}\label{eq:allowed}
+\begin{aligned}
+A_i:=\big\{j:\ &(i,j)\text{ survives \cref{lem:boundfree}, and}\\
+&\lb(v)+s_j(v)+\pos{c_{ij}-v_i}\le\ub\ \text{for all }v\in V\big\},
+\end{aligned}
+\end{equation}
+and a facility that appears in no list is fixed closed. The sets $A_i$ define the \emph{sparsified assignment-free model}: sort $A_i$ by cost, let $L_i=|A_i|$, recompute the increments $\dd{i}{k}$ on the sorted list, and set
+\begin{equation}\label{eq:FA}
+F^{A}(y):=\sum_{j}f_jy_j+\sum_i\Big(\cs{i}{1}+\sum_{k=1}^{L_i-1}\dd{i}{k}\w{i}{k}(y)+\big(\cs{i}{m}-\cs{i}{L_i}\big)\w{i}{L_i}(y)\Big),
+\end{equation}
+where $\sigma_i$, $\cs{i}{k}$ and $\w{i}{k}$ now refer to the sorted list $A_i$, except that $\cs{i}{m}$ keeps its original meaning as the largest service cost of customer $i$. Facilities that appear in no list are removed from $\J$ altogether.
+
+\begin{theorem}[Exactness of the sparsified model]\label{thm:sparse}
+Let the lists $A_i$ be obtained by applying \cref{lem:boundfree} to the original instance and then \cref{prop:fix}, for every $v\in V$, to the reduced instance, and compare $F^A$ with $F$ on facility vectors extended by zero to the facilities fixed closed. Then $F^A(y)\ge F(y)$ for every $y\ne0$, and $F^A(y^*)=\opt$ for some optimal $y^*$. Hence $\min_{y\ne0}F^A=\opt$ and every minimizer of $F^A$ over $y\ne0$ is an optimal UFLP solution. The degree of $F^A$ is at most $\max_iL_i$, and its structured quadratization has at most $m'+\sum_i\max(L_i-2,0)$ variables, where $m'$ is the number of facilities that appear in some list.
+\end{theorem}
+\begin{proof}
+By the telescoping argument of \cref{lem:hb}, the $i$-th term of $F^A$ equals $\min_{j\in A_i,\,y_j=1}c_{ij}$ if some facility of $A_i$ is open and $\cs{i}{m}$ otherwise; both are at least $g_i(y)$, which proves $F^A\ge F$. By \cref{lem:boundfree} there is an optimal solution $(x^*,y^*)$ of the original instance that uses only pairs of the reduced instance, so it is an optimal solution of the reduced instance as well. Its cost is $\opt\le\ub$, so by \cref{prop:fix} none of its pairs is eliminated by any $v\in V$, and every customer $i$ is served by some $j\in A_i$ with $y^*_j=1$ and $c_{ij}=g_i(y^*)$, the latter by optimality. The $i$-th term of $F^A(y^*)$ is therefore at most $g_i(y^*)$, hence equal to it, and $F^A(y^*)=F(y^*)=\opt$. Since $F^A\ge F\ge\opt$ on $y\ne0$, every minimizer of $F^A$ is optimal. The remaining claims follow.
+\end{proof}
+
+Exactness here means that the optimal value and at least one optimal facility configuration are preserved; at other facility vectors $F^A$ may overestimate the original cost, which is why every sample is evaluated with $F$ rather than $F^A$.
+
+The order of the reductions matters. Bound-free elimination preserves at least one optimal solution, so it is applied first, to the original instance; the dual-based tests then exclude only assignments that belong to no optimal solution of the reduced instance, so they can be combined across several dual solutions without compromising exactness.
+
+\paragraph{Nested dual-guided reduction (NDGR).} We combine the three phases into one procedure, the \emph{nested dual-guided reduction} (NDGR). It applies \cref{lem:boundfree} to the original instance; computes two dual vectors of the reduced relaxation, the vector $v_{\mathrm{asc}}$ of the dual ascent and the optimal LP dual $v_{\mathrm{LP}}$; and applies \cref{prop:fix} with $V=\{v_{\mathrm{asc}},v_{\mathrm{LP}}\}$ and the better of two upper bounds, the ascent's primal solution and a primal heuristic (the best solution Gurobi finds within $30$\,s for the restricted QUBO in which each customer may be served only by its three nearest facilities; any valid upper bound serves). Sorting and the ascent take $O(nm\log m)$ and a few $O(nm)$ passes, so the cost of NDGR is polynomial and dominated by the linear program. The name reflects two nesting properties. First, the phases act on nested instances: a dual vector feasible for the full relaxation stays feasible on the retained pairs, with the same $\lb(v)$ and slacks that can only grow, so applying the bound-free rule first never weakens a dual-based test. Second, the eliminations of the two dual vectors are combined by union, so the lists of NDGR are contained in those that either dual vector would leave alone with the same upper bound. The LP dual gives the strongest lower bound, but the ascent's vector can still eliminate pairs that the LP dual keeps, since a larger $\lb(v)$ does not imply larger slacks and reduced costs for every pair.
+
+\paragraph{When the dual-based tests are effective.} By \eqref{eq:allowed}, a pair survives exactly when its reduced cost fits into the window between the bounds,
+\[
+s_j(v)+\pos{c_{ij}-v_i}\ \le\ \ub-\lb(v)\qquad\text{for all }v\in V,
+\]
+so the effectiveness of the reduction depends on the primal--dual gap and on the distribution of service costs and dual slacks. The window cannot be smaller than the integrality gap of the reduced relaxation, $\ub-\lb(v)\ge\opt-\mathrm{LP}_R$; since $s_j(v)\le f_j$, no facility can be fixed closed when $\opt-\mathrm{LP}_R\ge\max_jf_j$, whatever the dual vector and upper bound, and only pairs with a large reduced cost $c_{ij}-v_i$ can still be eliminated. This is the regime of instances designed to have a large integrality gap, such as the Kochetov--Ivanenko classes~\citep{kochetov2005difficult}. Even with a small gap, elimination is limited when many pairs have small reduced costs, as on instances with dense service costs~\citep{letchford2014aggressive}. These observations explain the contrasting reduction patterns across the benchmark families of \cref{sec:experiments}.
+
+
+\subsection{Gate-based quantum implementation}\label{sec:gate}
+
+The QAOA phase separator $U_C(\gamma)=e^{-i\gamma H_C}$, where the cost Hamiltonian $H_C$ is the diagonal operator whose eigenvalue on the computational basis state $\ket{y}$ is the pseudo-Boolean objective at $y$,
+implements the assignment-free objective as a sequence of
+commuting, customer-specific phases. Each noncoverage term
+$\theta_{ik}\w{i}{k}(y)$ applies the phase
+$e^{-i\gamma\theta_{ik}}$ when the customer's $k$
+least-cost facilities are all closed.
+
+The nested structure permits an ancilla-assisted implementation
+that reuses partial products across successive terms.
+For each customer, these products are computed recursively
+using Toffoli gates, the corresponding phases are applied,
+and the ancillas are uncomputed. This requires
+$2\max(T_i-2,0)$ Toffoli gates and $T_i$ phase gates
+per customer and layer. Reusing ancillas across customers
+gives a register of
+$m'+\max_i\max(T_i-2,0)$ qubits, where $m'$ denotes
+the number of retained facilities.
+
+Our simulations and hardware experiments instead use
+ancilla-free decompositions of the multi-controlled phases,
+trading additional gates for fewer qubits. For the controlled
+comparisons of \cref{sec:results-tiny}, all formulations
+are compiled using the same Pauli-$Z$ decomposition to
+ensure a consistent comparison. The standard QAOA mixer
+acts on the facility qubits.
+
+Unlike the assignment QUBO, which requires $nm+m$ logical
+qubits, the assignment-free formulation uses only the
+retained facility variables, with optional reusable ancillas.
+Nevertheless, circuit depth remains a limiting factor,
+particularly for long facility lists. We therefore assess
+hardware feasibility using transpiled two-qubit gate counts
+and circuit depths (\cref{sec:results-ibm}).
+
+
+\subsection{Quantum annealing implementation}\label{sec:anneal}
+
+An annealer that accepts higher-order terms, such as the polynomial annealer PB-SA of \cref{sec:protocol}, samples $F^A$ itself and needs no auxiliaries; in our experiments this is the stronger route (\cref{sec:results-exact}). For annealers that accept only quadratic models we submit the structured quadratization of $F^A$ with the weights of \cref{thm:chain}, $P_i=\cs{i}{m}-\cs{i}{2}$ (with $\cs{i}{2}$ the second cost of the list), without a strictness margin: by \cref{thm:chain} the non-strict weights already make every minimizer with $y\ne0$ optimal, and samples are decoded by their facility bits only. (A positive margin $\epsilon$ is harmful in practice: wherever a fixed cost cancels against gadget terms exactly, it leaves a coefficient of size $\epsilon$ that inflates the dynamic range without changing the model.) The model is passed as a binary quadratic model in the $(y,w)$ variables; its penalties are local rather than global, its precision requirement is the one quantified in \cref{sec:chain}, and the interaction graph of \cref{fig:chain} has $\sum_i\max(T_i-2,0)$ path-shaped auxiliaries hanging off at most $m$ hub nodes. Every returned sample is decoded by its facility part only: we discard $y=0$, compute $F(y)$ by the nearest-open rule, and keep the best. Since samples are evaluated with the original objective, errors in the auxiliary bits do not affect the feasibility or the reported cost of the decoded facility set, although they may affect the sampling behavior of the quadratic model.
+
+\paragraph{What is certified and what is sampled.} Three kinds of numbers appear in our results and must not be confused. \emph{Sampled values} are costs $F(y)$ of solutions returned by a heuristic or quantum solver; they are upper bounds on $\opt$ and nothing more. \emph{Exact values} are minima proven by Gurobi. \emph{Certified bounds} are what we report gaps against: the dual bound $\lb$ of \cref{sec:dual}. For every feasible $\hat y$ returned by any solver,
+\begin{equation}\label{eq:cert}
+0\ \le\ F(\hat y)-\opt\ \le\ F(\hat y)-\lb,
+\end{equation}
+and this is the only optimality gap we attach to a quantum or heuristic run; gaps to the Gurobi optimum are reported separately where it is known, labeled as such.
+
+\subsection{An illustrative example}\label{sec:example}
+
+We illustrate every step of the framework on a small instance: $n=4$ customers, $m=4$ facilities, fixed costs $f=(6,7,3,5)$ and the service costs of \cref{tab:toy-data}. Its optimum opens $S^*=\{3,4\}$ at cost $\opt=16$; the strong relaxation has value $15.5$, so the instance has a positive integrality gap.
+
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Illustrative instance: service costs $c_{ij}$ and fixed costs $f_j$; for each customer, the facilities in order of increasing cost ($\sigma_i$, facility indices), the sorted costs and their increments.}
+\label{tab:toy-data}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & $j=1$ & $j=2$ & $j=3$ & $j=4$ & $\sigma_i$ & $(\cs{i}{1},\dots,\cs{i}{4})$ & $(\dd{i}{1},\dd{i}{2},\dd{i}{3})$\\
+\midrule
+$i=1$ & 3 & 2 & 5 & 9 & $(2,1,3,4)$ & $(2,3,5,9)$ & $(1,2,4)$\\
+$i=2$ & 2 & 3 & 6 & 1 & $(4,1,2,3)$ & $(1,2,3,6)$ & $(1,1,3)$\\
+$i=3$ & 1 & 8 & 0 & 3 & $(3,1,4,2)$ & $(0,1,3,8)$ & $(1,2,5)$\\
+$i=4$ & 7 & 8 & 3 & 2 & $(4,3,1,2)$ & $(2,3,7,8)$ & $(1,4,1)$\\
+\midrule
+$f_j$ & 6 & 7 & 3 & 5 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Assignment-free model.} Each row of \cref{tab:toy-data} gives one customer's nested noncoverage terms of \cref{lem:hb}; for customer~1, with facilities ranked $\sigma_1=(2,1,3,4)$ and costs $(2,3,5,9)$, it reads $g_1(y)=2+z_2+2z_2z_1+4z_2z_1z_3$. Read from left to right: customer~1 pays $2$ if facility~2 is open; $2+1=3$ if facility~2 is closed and facility~1 is open; $3+2=5$ if facilities~2 and~1 are closed and facility~3 is open; and $5+4=9$ if only facility~4 is open. Summing the four customers' terms, the twelve noncoverage terms collapse to ten because two cost-ranked facility sets are shared (customers~2 and~4 both start with facility~4, and customers~3 and~4 share the set $\{1,3,4\}$):
+\begin{align*}
+F(y)={}&6y_1+7y_2+3y_3+5y_4+5+z_2+z_3+2z_4\\
+&+2z_1z_2+2z_1z_3+z_1z_4+4z_3z_4\\
+&+4z_1z_2z_3+3z_1z_2z_4+6z_1z_3z_4 .
+\end{align*}
+At $y^*=(0,0,1,1)$ only $z_2$ and $z_1z_2$ survive, and $F(y^*)=8+5+1+2=16$. Since $\ub_1=17$ (facility~3 alone) does not exceed $\sum_i\cs{i}{m}=31$, \cref{thm:pb} gives $\Lambda=0$: the all-closed string costs $31$ and needs no exclusion term.
+
+\paragraph{QUBO models and their penalties.} The assignment QUBO \eqref{eq:HA} has $nm+m=20$ variables and $40$ couplings. \Cref{thm:xy} gives $\delta^{+}=\max\{0,(17-31)/4\}=0$ and the exact weights $\alpha>(9,6,8,8)$ and $\beta>(7,5,8,6)$, against the generic bound $P>\sum_jf_j+\sum_{i,j}c_{ij}=84$. With the smallest integer generic weight, $P=85$, and the exact weights increased by a small margin $\varepsilon$ to make the inequalities strict, as in our experiments, the largest QUBO coefficient, $2\alpha_i$, drops from $170$ to $18+2\varepsilon$. The quadratized model \eqref{eq:Q} of $F$ has $m+n(m-3)=8$ variables, one auxiliary per customer, and $16$ couplings; for customer~1 the auxiliary is $w_{12}$, enforced by $6\,E(z_2,z_1,w_{12})$ with $P_1=\cs{1}{4}-\cs{1}{2}=6$, while the cubic term $4z_2z_1z_3$ becomes the coupling $4w_{12}z_3$. The four penalties are $P=(6,4,7,5)$, and the model needs a precision ratio of $2.8$ ($1.5$ bits) against $15.3$ ($3.9$ bits) for the exact-weight assignment QUBO.
+
+\paragraph{Problem reduction.} NDGR applies the bound-free rule of \cref{lem:boundfree} first. The cheapest ways to serve each customer from a newly opened facility cost $D=(8,6,3,6)$, attained at the facilities $k=(3,4,3,3)$, so every pair with $c_{ij}\ge D_i$ other than $(i,k(i))$ can go: $(1,4)$, $(2,3)$, $(3,4)$, $(3,2)$, $(4,1)$ and $(4,2)$. Six of the sixteen pairs disappear without any bound, and the lists become $(2,1,3)$, $(4,1,2)$, $(3,1)$ and $(4,3)$. The reduced relaxation has value $\mathrm{LP}_R=15.5$ with dual $v=(5,4.5,2.5,3.5)$ and slacks $s=(0,2.5,0,0)$; the dual ascent reaches $v=(5,4,3,3)$, a weaker bound $\lb(v)=15$, and slacks $(0,3,0,1)$. Its primal step opens the zero-slack facilities $\{1,3\}$, which no DROP or ADD move improves, at cost $17$; the primal heuristic finds the optimum $\{3,4\}$, since every customer's facility in it is among its three nearest, so NDGR uses $\ub=16$. The tests of \cref{prop:fix} now remove the two remaining pairs that use facility~2: with the LP dual, $(1,2)$ costs at least $\lb+s_2+\pos{c_{12}-v_1}=15.5+2.5+0=18>16$, and likewise $(2,2)$. Facility~2 then appears in no list and is fixed closed, and the lists are
+\[
+A_1=(1,3),\quad A_2=(4,1),\quad A_3=(3,1),\quad A_4=(4,3),
+\]
+eight pairs instead of sixteen, all of length two. The sparsified model \eqref{eq:FA} on the three remaining facilities is therefore natively quadratic,
+\[
+F^A=6y_1+3y_3+5y_4+6+2z_1+z_3+2z_4+11z_1z_3+4z_1z_4+5z_3z_4 ,
+\]
+a QUBO model on three variables with three couplings, no auxiliary and no penalty; with the ascent's dual and its upper bound $17$ alone, and without the bound-free rule, ten pairs would survive, with lists of length three, a cubic monomial and one auxiliary. As \cref{thm:sparse} requires, $F^A\ge F$ on every set without facility~2, with equality at the optimum, $F^A(\{3,4\})=F(\{3,4\})=16$, but not everywhere: $F^A(\{1\})=20>F(\{1\})=19$ and $F^A(\{4\})=25>F(\{4\})=20$, because the reduced lists leave customers of these sets without their cheapest open facility.
+
+\paragraph{Certified gap.} If a solver now returns $\hat y=y^*$, \eqref{eq:cert} certifies $F(\hat y)-\opt\le16-\lb=16-15.5$, i.e.\ a relative gap of at most $0.5/16$, without knowing the optimum.
+
+
+\begin{algorithm}[t]
+\caption{Assignment-free quantum optimization of the UFLP}
+\label{alg:pipeline}
+\KwIn{fixed costs $f\in\R^m_{\ge0}$, service costs $c\in\R^{n\times m}_{\ge0}$, solver type}
+\KwOut{feasible $y$, its cost $F(y)$, certified bounds}
+sort each row of $c$: $\sigma_i$, $\cs{i}{k}$, $\dd{i}{k}$\;
+NDGR: bound-free reduction (\cref{lem:boundfree}; terms with zero increments removed)\;
+NDGR: dual vectors $V=\{v_{\mathrm{asc}},v_{\mathrm{LP}}\}$ of the reduced relaxation (dual ascent and LP dual), $\lb=\max_{v\in V}\lb(v)$, slacks $s_j(v)$; primal solution $y^{\ub}$, the better of the ascent's solution and a primal heuristic, $\ub=F(y^{\ub})$\;
+\If{$\ub=\lb$}{\Return $y^{\ub}$ (optimal; disabled in the experiments of \cref{sec:experiments})\;}
+NDGR: apply \cref{prop:fix} for every $v\in V$: build $A_i$ by \eqref{eq:allowed}, remove facilities in no list; set $L_i=|A_i|$ (for the models on the full lists, $A_i$ is the whole sorted row and $L_i=m$)\;
+\uIf{solver is gate-based}{
+  build $H_C$ from \eqref{eq:FA} (and the zero-exclusion term if $\ub_1>\sum_i\cs{i}{m}$); run QAOA from the uniform start with the phase separator of \cref{sec:gate}\;
+}\uElseIf{solver accepts higher-order terms}{
+  sample $F^A$ \eqref{eq:FA} directly (in our experiments the polynomial annealer PB-SA, \cref{sec:protocol})\;
+}\Else{
+  build $Q_P$ by \eqref{eq:Q} with $P_i$ from \cref{thm:chain}; sample it with a quadratic annealer or solve it with an exact QUBO solver (in our experiments simulated annealing and Gurobi, \cref{sec:protocol})\;
+}
+for every sample keep the facility bits $y\ne0$, evaluate $F(y)$ by the nearest-open rule, keep the best $\hat y$\;
+\Return $\hat y$, $F(\hat y)$, and the certified gap $F(\hat y)-\lb$ \eqref{eq:cert}\;
+\end{algorithm}
+
+% ===========================================================================
+\section{Experiments}\label{sec:experiments}
+% ===========================================================================
+
+Quantum hardware and quantum optimization algorithms are at an early stage, and neither current annealers nor gate-based devices are expected to compete with mature classical solvers on UFLP instances. We therefore ask which formulation gives a quantum solver the best chance, and answer the two research questions of \cref{sec:intro} by holding the solver fixed and changing only the formulation: \cref{sec:results-rq1} answers RQ1 (scalability); \cref{sec:results-exact,sec:results-anneal} answer RQ2 (solution quality and sampling efficiency) across all methods, \cref{sec:sensitivity} varies the reduction, the penalty weights and the QAOA settings one at a time, and \cref{sec:results-ibm} reports QAOA on hardware; \cref{sec:answers} collects the answers. We also report classical solvers as a reference.
+
+\subsection{Instances}\label{sec:instances}\label{sec:hardgen}
+
+The four benchmark sets of \cref{tab:design} form a size ladder from $m=3$ to $m=500$ facilities.
+
+\paragraph{Tiny instances.} These instances are generated to satisfy $nm+m\le20$, so that every model, the assignment QUBO included, fits within the $22$-qubit limit of our state-vector simulations; it is the only set on which all models can be compared under QAOA. We create eight instances, two each of size $3\times4$, $4\times4$, $3\times5$ and $5\times3$, in which every customer has two cheap facilities (service cost $0$ to $5$, otherwise $20$ to $39$) and fixed costs are $8$ to $19$. Among $4{,}000$ seeded candidates per size we keep those with a fractional relaxation, an LP gap of at least $5\%$ and at least two facilities left after NDGR with the upper bound set to the optimum, and select those with the largest LP gap. The selected instances have LP gaps of $13$ to $21\%$, and four of them have tied optima. Two of them, tinyA ($3\times4$) and tinyB ($4\times4$), also serve the hardware comparison of \cref{sec:results-tiny} (\cref{app:hardware}).
+
+\paragraph{Small hard instances.} The public benchmarks offer no instance that is both small enough for exact simulation of QAOA and hard enough that the preprocessing leaves work: the ORLIB family with $m=16$ is solved by the dual ascent alone (\cref{sec:results-orlib}), and every instance with a large integrality gap has at least $100$ facilities, too many to simulate. We therefore generate $40$ small instances with $m\in\{12,16\}$, five per family and size. Three families, gap-A, gap-B and gap-C, are small analogues of the Kochetov--Ivanenko classes: every customer has a few cheap facilities (service costs $0$ to $4$, all others $30{,}000$) and all fixed costs are $3{,}000$; in gap-A every customer has three cheap facilities ($n=2m$), in gap-B every facility is cheap for three customers ($n=m$), and in gap-C both hold ($n=m$). A fourth family, uniform, has service costs uniform on $[0,1000]$ ($n=2m$) and serves as a control. Among seeded candidates we keep those with an LP gap of at least $1\%$.
+
+\paragraph{ORLIB.} The instances cap71--cap74 ($m=16$), cap101--cap104 ($m=25$) and cap131--cap134 ($m=50$), all with $n=50$~\citep{beasley1990orlib}, in their uncapacitated reading, which is also that of the reference values of~\citep{ding2021logistic}; they are the standard benchmark of~\citep{li2026uflp}.
+
+\paragraph{Large integrality gap.} The first ten instances of each of the Kochetov--Ivanenko classes Gap-A, Gap-B and Gap-C ($100\times100$)~\citep{kochetov2005difficult}, and one instance of each cost class a, b, c of the asymmetric K\"orkel--Ghosh families with $250$ and $500$ facilities~\citep{korkel1989exact,ghosh2003neighborhood}: the hard cases for dual-based methods and for the hybrid solvers of~\citep{li2026uflp}.
+
+Optimal values are taken from the published files where they exist and otherwise computed with Gurobi on \eqref{eq:ip}. Comparisons with~\citep{li2026uflp,ding2021logistic} use the same instance files; since those works use different solvers, we quote their published gaps as context only.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Details of the benchmark data sets. Gurobi-Q and D-Wave SA take the QUBO models only; PB-SA and QAOA also take the HUBOs H and H-R. IP: Gurobi on the integer program \eqref{eq:ip}. *: only the models within $22$ qubits, the limit of exact simulation (all models on the tiny set). **: only the models that can be built: at $500$ facilities the assignment QUBO exceeds our size limit and Rosenberg's quadratization cannot be built.}
+\label{tab:design}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{1.30cm}>{\raggedright\arraybackslash}p{2.50cm}>{\raggedright\arraybackslash}p{2.8cm}@{}}
+\toprule
+Data set & Facilities $m$ & Compared with &  Solvers / Methods \\
+\midrule
+Tiny (8 inst.) & 3--5 & --- (common base for all models) & IP, Gurobi-Q, D-Wave SA, PB-SA, QAOA\\
+Small hard (40 inst.) & 12, 16 & --- (controlled testbed) & IP, Gurobi-Q, D-Wave SA, PB-SA, QAOA* \\
+ORLIB cap71--134 (12 inst.) & 16, 25, 50 & \citep{li2026uflp,ding2021logistic} (same files) & IP, Gurobi-Q, D-Wave SA, PB-SA, QAOA* \\
+Gap-A/B/C (30 inst.), K\"orkel--Ghosh (6 inst.) & 100, 250, 500 & \citep{li2026uflp} (same files) & IP, Gurobi-Q**, D-Wave SA**, PB-SA** \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Models, solvers and metrics}\label{sec:protocol}
+
+\paragraph{Models.} We construct six different formulations from each instance (\cref{fig:models}). We call the assignment formulation \eqref{eq:ip} of the UFLP UA; its QUBO \eqref{eq:HA}, the assignment QUBO UA-Q, uses the exact weights of \cref{thm:xy}; the effect of the penalty weights is isolated in \cref{sec:results-weights}, which compares it with the generic weight of~\citep{broesamle2026location} and the empirical rule $P=0.5\,\opt$ of~\citep{li2026uflp}. Next come two higher-order assignment-free models: the HUBO H \eqref{eq:F-lambda} on the full lists and the HUBO H-R \eqref{eq:FA} on the lists reduced by NDGR (\cref{sec:dual}). Three quadratic models serve the annealers and the exact QUBO solver: the quadratization of H by our chain construction (H-Q-Chain, \cref{thm:chain}); its quadratization by Rosenberg's greedy substitution (H-Q-Ros, \cref{sec:chain}), which is also the default quadratization in D-Wave's Python libraries; and the chain quadratization of H-R (H-R-Q). Throughout, the suffix -R denotes the facility lists reduced by NDGR. 
+
+\begin{figure}[tbp]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[>=Stealth,font=\scriptsize,
+  box/.style={rectangle,rounded corners=2pt,draw,align=center,inner sep=2.5pt,minimum height=8.5mm},
+  ilp/.style={box,fill=gray!12,draw=gray!70!black,text width=4.4cm},
+  qubo/.style={box,fill=orange!15,draw=orange!70!black},
+  hubo/.style={box,fill=blue!10,draw=blue!60!black},
+  lab/.style={font=\scriptsize\itshape},
+  frame/.style={dashed,thick,rounded corners=3pt},
+  framelab/.style={font=\tiny\bfseries,anchor=south west,inner sep=2pt}]
+  \node[ilp] (ilp) at (5.6,0) {\textbf{UA \eqref{eq:ip}: assignment formulation}\\ variables $x,y$; Gurobi reference};
+  % the two families: QUBO models on the left, HUBO models on the right
+  \draw[frame,draw=orange!70!black] (-0.75,-0.95) rectangle (4.05,-6.25);
+  \draw[frame,draw=blue!50!black] (4.35,-0.95) rectangle (11.45,-6.25);
+  \node[framelab,text=orange!70!black] at (-0.75,-6.25) {QUBO};
+  \node[framelab,text=blue!50!black] at (4.35,-6.25) {HUBO};
+  \node[qubo,text width=4.0cm,line width=0.9pt] (aq) at (1.65,-1.75) {\textbf{UA-Q: assignment QUBO \eqref{eq:HA}}\\ penalize the constraints,\\ exact weights (\cref{thm:xy})};
+  \node[hubo,text width=3.4cm] (h) at (6.4,-1.75) {\textbf{H: HUBO \eqref{eq:F-lambda}}\\ assignment-free, full lists};
+  \draw[->] (ilp.south) -- ++(0,-0.28) coordinate (j) -| (aq.north);
+  \draw[->] (j) -| (h.north);
+  % H: quadratize (to the left)
+  \node[qubo,text width=3.4cm,line width=0.9pt] (hqc) at (1.65,-3.25) {\textbf{H-Q-Chain}\\ quadratize (chain), ours};
+  \node[qubo,text width=3.4cm] (hqr) at (1.65,-4.25) {\textbf{H-Q-Ros}\\ quadratize (Rosenberg)};
+  \draw (h.south) -- (h.south |- hqr.east) coordinate (k);
+  \draw[->] (h.south |- hqc.east) -- (hqc.east);
+  \draw[->] (k) -- (hqr.east);
+  \node[lab,anchor=west] at ($(h.south)!0.45!(h.south |- hqc.east)$) {quadratize};
+  % H: reduce, then quadratize (to the left)
+  \node[hubo,text width=2.7cm] (hr) at (9.75,-3.25) {\textbf{H-R \eqref{eq:FA}}\\ reduce (NDGR)};
+  \draw[->] (h.east) -| (hr.north);
+  \node[lab,anchor=south] at ($(h.east)!0.5!(h.east -| hr.north)$) {reduce};
+  \node[qubo,text width=3.8cm] (hrl) at (1.65,-5.45) {\textbf{H-R-Q}\\ reduce (NDGR), then quadratize};
+  \draw[->] (hr.south) |- (hrl.east);
+  \node[lab,anchor=west] at ($(hr.south)!0.5!(hr.south |- hrl.east)$) {quadratize};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{The six models and how they derive from the integer program \eqref{eq:ip}. Orange: QUBO models, for annealers and exact QUBO solvers; blue: HUBO models, for gate-based solvers and polynomial annealing (PB-SA). The assignment QUBO \eqref{eq:HA} keeps the assignment variables; its weights are those of \cref{thm:xy} (two other rules in \cref{sec:results-weights}). The assignment-free models derive from the HUBO H by quadratizing it (our chain construction of \cref{thm:chain} or Rosenberg's substitution), by reducing its lists with NDGR (\cref{sec:dual}), or both. Heavy borders: our constructions.}
+\label{fig:models}
+\end{figure}
+
+
+\paragraph{Solvers.} All computations ran on a Windows~11 laptop (Intel Core~i7, 2.88~GHz, 16~GB RAM); times are wall-clock times, with Gurobi~12.0 at its default thread setting. Code, instances and raw results are at \url{https://github.com/guneye-academic/QuboUflp}. \emph{Exact:} Gurobi on the standard integer program~\eqref{eq:ip}, which supplies the reference optimum, and on every QUBO, linearized for a strong relaxation (\texttt{PreQLinearize}$=1$): in a pilot on five instances the four settings of this parameter gave identical results on the quadratized models, this one gave the best incumbents on the assignment QUBO, and under none of them did the assignment QUBO's bound become informative. \emph{Annealing:} Two simulated annealers with the same budgets, from random states: $500$ reads of $1{,}000$ sweeps on the tiny and small sets, $100$ reads of $1{,}000$ sweeps on ORLIB and the Gap classes and $20$ reads of $200$ sweeps on the K\"orkel--Ghosh instances, each read scored by its final state. D-Wave SA, the sampler of \texttt{dwave-samplers}, takes the QUBOs only. PB-SA, our simulated annealing on the pseudo-Boolean model itself, takes the QUBOs and the HUBOs alike: it flips one bit at a time, evaluates the change of a polynomial of any degree from counters of the false literals of each term, and follows the temperature schedule of \texttt{dwave-samplers}. On the QUBOs the two agree within sampling noise (on all $24$ model--instance pairs of a check on the tiny set, and in the family means of every set), so D-Wave SA serves as the cross-check and PB-SA extends the same sampler to the HUBOs. \emph{QAOA:} We run plain QAOA from the uniform state on every model (where it fits the $22$-qubit simulation limit) with depth $p\in\{1,2\}$. The angles are optimized on the exact expectation by Nelder--Mead~\citep{nelder1965simplex} from $8$ random starts and from the interpolated $(p-1)$-layer angles. \emph{Quantum hardware:} the angles found in simulation are executed unchanged on IBM's \texttt{ibm\_fez}, on EQE1 (Euro-Q-Exa), an IQM Radiance device at the Leibniz Supercomputing Centre, and on PIAST-Q, an AQT trapped-ion device at PCSS (\cref{sec:results-ibm}). All samplers are seeded.
+
+\paragraph{Use of generative AI.} A generative AI tool (Claude Opus~5.5, Anthropic) assisted with code implementation and data analysis and gave critical feedback on drafts. The author reviewed, tested and verified all such output and takes full responsibility for the code, the results and the text.
+
+\paragraph{Metrics.} To compare scalability we record the number of variables, or qubits, and of interaction terms (\cref{tab:sizes}), whether the model fits in $22$ qubits, and the transpiled two-qubit gate count and depth of one QAOA layer for each instance and model. For solution quality we compute the optimality gap of the best and of the average sample, the fraction of samples that yield a feasible solution, the probability of the optimum and of a solution within $1\%$ of it, the expected number of samples per optimal one, $1/P(\opt)$, and, for the exact solver, the gap of its best solution to the known optimum and its optimality gap against its own bound.
+
+\subsection{Scalability (RQ1)}\label{sec:results-rq1}
+
+\paragraph{Model sizes.} \Cref{tab:size-rq1} gives the size of every model without reduction. The assignment QUBO keeps the $nm+m$ variables of the integer program and adds $\Theta(nm^2)$ couplings, from $36$ on the tiny instances to $63$ million on the K\"orkel--Ghosh instances with $500$ facilities. The HUBO needs one qubit per facility, at the price of terms of higher degree, up to $195{,}745$ of them at $500$ facilities. The chain quadratization of the HUBO needs fewer variables than the assignment QUBO on every family, and $3$ to $202$ times fewer couplings. Because tied service costs contribute no terms, the assignment-free models stay far below the worst-case sizes of \cref{tab:sizes} on the gap-structured families: on the gap-A instances with $12$ facilities the chain model has $36$ variables, against the bound $m+n(m-3)=228$.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Model sizes without reduction, mean per family (number of instances in parentheses): variables and couplings of
+the assignment QUBO (UA-Q), the HUBO (H) and its chain quadratization (H-Q-Chain). For H, the couplings column counts its
+interaction terms, the distinct monomials of degree at least two. No model needs slack variables, so UA-Q has exactly the
+variables of the integer program \eqref{eq:ip}.}
+\label{tab:size-rq1}
+\begin{tabular}{@{}l rr rr rr@{}}
+\toprule
+ & \multicolumn{2}{c}{UA-Q} & \multicolumn{2}{c}{H} & \multicolumn{2}{c}{H-Q-Chain}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Family & var. & coupl. & var. & terms & var. & coupl.\\
+\midrule
+Tiny (8) & 18 & 36 & 4 & 5 & 7 & 12\\
+Small, gap (30) & 281 & 2{,}075 & 14 & 31 & 33 & 75\\
+Small, uniform (10) & 414 & 3{,}112 & 14 & 314 & 330 & 972\\
+ORLIB-16 (4) & 816 & 6{,}800 & 16 & 211 & 666 & 1{,}969\\
+ORLIB-25 (4) & 1{,}275 & 16{,}250 & 25 & 512 & 1{,}125 & 3{,}329\\
+ORLIB-50 (4) & 2{,}550 & 63{,}750 & 50 & 1{,}601 & 2{,}400 & 7{,}096\\
+Gap-A (10) & 10{,}100 & 505{,}000 & 100 & 417 & 900 & 2{,}499\\
+Gap-B (10) & 10{,}100 & 505{,}000 & 100 & 399 & 900 & 2{,}499\\
+Gap-C (10) & 10{,}100 & 505{,}000 & 100 & 418 & 900 & 2{,}499\\
+KG-250 (3) & 62{,}750 & 7{,}843{,}750 & 250 & 54{,}803 & 61{,}966 & 185{,}397\\
+KG-500 (3) & 250{,}500 & 62{,}625{,}000 & 500 & 195{,}745 & 248{,}874 & 745{,}620\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the reduction removes.}\label{sec:results-reduction}\label{sec:results-orlib}\label{sec:results-scale} \Cref{tab:size-reduction} shows how much NDGR removes from each model. On ORLIB it removes almost everything: at least $91\%$ of the variables of the assignment QUBO and $99\%$ of those of the chain model, and the HUBO keeps $8$ to $11$ facilities on average; NDGR moreover closes the window between the bounds on eleven of the twelve instances, so their optimality is certified by the reduction alone. On the Gap classes, whose lower bound from the ascent lies $48$ to $67\%$ below the optimum, the reduction removes $89\%$ of the variables of the assignment QUBO but nothing from the assignment-free models: the pairs it removes are those to the expensive facilities, whose equal costs contribute no terms to the polynomial in the first place. On the K\"orkel--Ghosh instances the integrality gap is small ($1.6$ to $1.9\%$), but the service costs are dense: the assignment QUBO and the chain model lose about $30\%$ of their variables and the HUBO $29\%$ of its terms. On the Gap classes, therefore, only the assignment QUBO benefits from the reduction, and even reduced it keeps about $1{,}100$ variables, more than the unreduced HUBO ($100$) and chain model ($900$).
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Decrease of the model sizes of \cref{tab:size-rq1} under NDGR (\cref{sec:dual}), in percent, computed per instance
+and averaged per family (number of instances in parentheses). For H, the couplings column counts its interaction terms.}
+\label{tab:size-reduction}
+\begin{tabular}{@{}l rr rr rr@{}}
+\toprule
+ & \multicolumn{2}{c}{UA-Q} & \multicolumn{2}{c}{H} & \multicolumn{2}{c}{H-Q-Chain}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Family & var. & coupl. & var. & terms & var. & coupl.\\
+\midrule
+Tiny (8) & 49 & 72 & 29 & 50 & 53 & 70\\
+Small, gap (30) & 75 & 94 & 6 & 8 & 11 & 13\\
+Small, uniform (10) & 25 & 40 & 17 & 28 & 27 & 27\\
+ORLIB-16 (4) & 91 & 99 & 53 & 98 & 99 & $>$99\\
+ORLIB-25 (4) & 94 & 99 & 57 & 99 & 99 & $>$99\\
+ORLIB-50 (4) & 97 & $>$99 & 78 & $>$99 & 99 & $>$99\\
+Gap-A (10) & 89 & 99 & 0 & 0 & 0 & 0\\
+Gap-B (10) & 89 & 99 & 0 & 0 & 0 & 0\\
+Gap-C (10) & 89 & 99 & 0 & 0 & 0 & 0\\
+KG-250 (3) & 29 & 33 & 0 & 29 & 29 & 29\\
+KG-500 (3) & 29 & 33 & 0 & 29 & 29 & 30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Solution quality (RQ2)}\label{sec:results-exact}
+
+\Cref{tab:gap} compares the models under the four methods by the gap of the best solution found and, as a second measure, by Gurobi's certified gap or the samplers' mean gap. On the tiny set, the only one on which every model fits QAOA, UA-Q is the only model whose best shot misses the optimum, by $5\%$, and its mean gap under QAOA is $137\%$, against $3$ to $26\%$ for the assignment-free models. The HUBOs, which only PB-SA and QAOA accept, are the best models under annealing on every set, within $0.04\%$ of the optimum at best even on the K\"orkel--Ghosh instances. On these instances Gurobi-Q ends further from the optimum on every QUBO than PB-SA on the HUBOs. Among the QUBOs, the assignment-free models give the smallest gaps under each method on every set but the K\"orkel--Ghosh instances, where UA-Q anneals to better solutions than the quadratized assignment-free models. On ORLIB Gurobi finds optimal solutions for UA-Q but certifies none of them, whereas it proves the assignment-free QUBOs optimal. The integer program, solved by Gurobi as the classical reference, is optimal on every instance except one of the Gap-C class and the K\"orkel--Ghosh instances, on which it ends within $0.1\%$ of the reference value. This agrees with the literature: the Gap classes were built with large integrality gaps to defeat branch-and-bound~\citep{kochetov2005difficult}, and several K\"orkel--Ghosh instances were solved to optimality only by a dedicated Benders decomposition~\citep{fischetti2017benders}, while others still have only best known values~\citep{karapetyan2018cmcs}.
+
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\caption{Gap to the optimum (\%), mean over the instances: of the best solution found (best), and for Gurobi-Q the certified gap of that solution against its own bound (cert.), for the samplers the mean gap of all feasible samples (mean). Data sets as row groups, number of instances in parentheses. --: the method cannot take the model (a HUBO on a quadratic solver). $\sim$: out of capacity, the model exceeds a memory or qubit limit (on the K\"orkel--Ghosh instances the assignment QUBOs under Gurobi and Rosenberg's quadratization at $500$ facilities; under QAOA every model beyond $22$ qubits). On the K\"orkel--Ghosh instances the annealing values of UA-Q cover the three instances with $250$ facilities, and an instance without a feasible sample does not enter the gap means. Gurobi-Q: $120$\,s on the small set, $300$\,s otherwise; annealing: $500$, $100$ and $20$ reads on the small set, on ORLIB and Gap, and on the K\"orkel--Ghosh instances; QAOA: $p=2$, exact simulation, $2{,}000$ shots for the best sample.}
+\label{tab:gap}
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+ & \multicolumn{2}{c}{Gurobi-Q} & \multicolumn{2}{c}{D-Wave SA} & \multicolumn{2}{c}{PB-SA} & \multicolumn{2}{c}{QAOA, $p=2$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Model & best & cert. & best & mean & best & mean & best & mean\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Tiny (8)}}\\
+UA-Q & 0.00 & 0.00 & 0.00 & 4.67 & 0.00 & 4.65 & 5.04 & 137\\
+H-Q-Chain & 0.00 & 0.00 & 0.00 & 1.76 & 0.00 & 1.63 & 0.00 & 26.19\\
+H-Q-Ros & 0.00 & 0.00 & 0.00 & 1.35 & 0.00 & 1.37 & 0.00 & 19.08\\
+H-R-Q & 0.00 & 0.00 & 0.00 & 1.15 & 0.00 & 1.22 & 0.00 & 2.67\\
+H & -- & -- & -- & -- & 0.00 & 0.70 & 0.00 & 11.39\\
+H-R & -- & -- & -- & -- & 0.00 & 0.41 & 0.00 & 2.76\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Small (40)}}\\
+UA-Q & 0.00 & 0.00 & 22.67 & 68.76 & 22.48 & 68.78 & $\sim$ & $\sim$\\
+H-Q-Chain & 0.00 & 0.00 & 0.94 & 13.94 & 0.95 & 13.94 & $\sim$ & $\sim$\\
+H-Q-Ros & 0.00 & 0.00 & 0.41 & 23.42 & 0.41 & 23.79 & 0.00 & 273\\
+H-R-Q & 0.00 & 0.00 & 0.82 & 12.96 & 1.55 & 12.97 & 0.00 & 87.66\\
+H & -- & -- & -- & -- & 0.00 & 4.61 & 3.54 & 70.71\\
+H-R & -- & -- & -- & -- & 0.00 & 4.05 & 4.09 & 64.12\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{ORLIB (12)}}\\
+UA-Q & 0.00 & $>$999 & 46.05 & 83.99 & 45.38 & 82.41 & $\sim$ & $\sim$\\
+H-Q-Chain & 0.00 & 0.00 & 3.73 & 6.73 & 3.54 & 6.61 & $\sim$ & $\sim$\\
+H-Q-Ros & 0.00 & 0.00 & 1.56 & 8.08 & 1.47 & 7.75 & $\sim$ & $\sim$\\
+H-R-Q & 0.00 & 0.00 & 0.00 & 0.09 & 0.00 & 0.09 & 0.00 & 2.71\\
+H & -- & -- & -- & -- & 0.00 & 0.06 & 0.07 & 5.36\\
+H-R & -- & -- & -- & -- & 0.00 & 0.01 & 0.00 & 2.11\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Gap (30)}}\\
+UA-Q & 18.95 & $>$999 & 300 & 363 & 299 & 363 & $\sim$ & $\sim$\\
+H-Q-Chain & 0.26 & 3.01 & 103 & 131 & 102 & 131 & $\sim$ & $\sim$\\
+H-Q-Ros & 0.00 & 2.20 & 109 & 289 & 105 & 289 & $\sim$ & $\sim$\\
+H-R-Q & 0.26 & 3.00 & 103 & 131 & 102 & 131 & $\sim$ & $\sim$\\
+H & -- & -- & -- & -- & 9.37 & 26.68 & $\sim$ & $\sim$\\
+H-R & -- & -- & -- & -- & 9.37 & 26.68 & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{K\"orkel--Ghosh (6)}}\\
+UA-Q & $\sim$ & $\sim$ & 29.94 & 32.69 & 30.96 & 32.94 & $\sim$ & $\sim$\\
+H-Q-Chain & 6.13 & $>$999 & 73.02 & 82.89 & 75.64 & 82.33 & $\sim$ & $\sim$\\
+H-Q-Ros & 93.54 & 513 & 49.60 & 66.77 & 47.51 & 63.99 & $\sim$ & $\sim$\\
+H-R-Q & 5.43 & $>$999 & 72.80 & 82.66 & 75.37 & 82.10 & $\sim$ & $\sim$\\
+H & -- & -- & -- & -- & 0.04 & 0.17 & $\sim$ & $\sim$\\
+H-R & -- & -- & -- & -- & 0.04 & 0.17 & $\sim$ & $\sim$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:pathways} isolates the effects of assignment elimination and of the reduction (NDGR). Assignment elimination accounts for the largest improvements along both pathways, particularly when the resulting HUBO is solved directly rather than quadratized. Under PB-SA, the best gap falls from $299\%$ to $9.37\%$ on the Gap classes and from $30.96\%$ to $0.02\%$ on the K\"orkel--Ghosh instances. By comparison, the reduction has a smaller and less systematic effect on solution quality, although it occasionally yields substantial improvements. Its principal benefit is the reduction in model dimension and circuit requirements, which determines which instances can be accommodated by QAOA
+(\cref{sec:results-rq1}).
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Best gap to the optimum (\%) along the two pathways from the assignment QUBO: through the chain quadratization (QUBO path) and through the HUBO itself (HUBO path). The first arrow drops the assignment variables, the second applies NDGR. Means over the instances on which all three models of a path have a result (on the K\"orkel--Ghosh instances two for the annealers), so they can differ from \cref{tab:gap}. --: the method cannot take the HUBOs. $\sim$: out of capacity, as in \cref{tab:gap}.}
+\label{tab:pathways}
+\begin{tabular}{@{}l l c c@{}}
+\toprule
+Method & Data set & QUBO path & HUBO path\\
+ & & UA-Q $\to$ H-Q-Chain $\to$ H-R-Q & UA-Q $\to$ H $\to$ H-R\\
+\midrule
+\multirow{5}{*}{Gurobi-Q} & Tiny (8) & 0.00 $\to$ 0.00 $\to$ 0.00 & --\\
+ & Small (40) & 0.00 $\to$ 0.00 $\to$ 0.00 & --\\
+ & ORLIB (12) & 0.00 $\to$ 0.00 $\to$ 0.00 & --\\
+ & Gap (30) & 18.95 $\to$ 0.26 $\to$ 0.26 & --\\
+ & K\"orkel--Ghosh (6) & $\sim$ $\to$ 6.13 $\to$ 5.43 & --\\
+\midrule
+\multirow{5}{*}{D-Wave SA} & Tiny (8) & 0.00 $\to$ 0.00 $\to$ 0.00 & --\\
+ & Small (40) & 22.67 $\to$ 0.94 $\to$ 0.82 & --\\
+ & ORLIB (12) & 46.05 $\to$ 3.73 $\to$ 0.00 & --\\
+ & Gap (30) & 300 $\to$ 103 $\to$ 103 & --\\
+ & K\"orkel--Ghosh (6) & 29.94 $\to$ 25.04 $\to$ 24.64 & --\\
+\midrule
+\multirow{5}{*}{PB-SA} & Tiny (8) & 0.00 $\to$ 0.00 $\to$ 0.00 & 0.00 $\to$ 0.00 $\to$ 0.00\\
+ & Small (40) & 22.48 $\to$ 0.95 $\to$ 1.55 & 22.48 $\to$ 0.00 $\to$ 0.00\\
+ & ORLIB (12) & 45.38 $\to$ 3.54 $\to$ 0.00 & 45.38 $\to$ 0.00 $\to$ 0.00\\
+ & Gap (30) & 299 $\to$ 102 $\to$ 102 & 299 $\to$ 9.37 $\to$ 9.37\\
+ & K\"orkel--Ghosh (6) & 30.96 $\to$ 23.94 $\to$ 23.36 & 30.96 $\to$ 0.02 $\to$ 0.03\\
+\midrule
+\multirow{5}{*}{QAOA, $p=2$} & Tiny (8) & 5.04 $\to$ 0.00 $\to$ 0.00 & 5.04 $\to$ 0.00 $\to$ 0.00\\
+ & Small (40) & $\sim$ $\to$ $\sim$ $\to$ 0.00 & $\sim$ $\to$ 3.54 $\to$ 4.09\\
+ & ORLIB (12) & $\sim$ $\to$ $\sim$ $\to$ 0.00 & $\sim$ $\to$ 0.07 $\to$ 0.00\\
+ & Gap (30) & $\sim$ & $\sim$\\
+ & K\"orkel--Ghosh (6) & $\sim$ & $\sim$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Probability of good samples (RQ2)}\label{sec:results-anneal}
+
+\Cref{tab:prob} shows that the improvements extend beyond the best solutions found to the probability of obtaining high-quality samples. Under annealing, the direct HUBO formulations generally provide the highest probabilities of optimal and near-optimal solutions, with H-R performing particularly well on the small and ORLIB instances. Under QAOA, the reduced formulations likewise achieve the strongest results among those that fit the simulator. Feasibility is nearly universal under annealing, whereas under QAOA the assignment-free models retain a clear advantage over UA-Q. The Gap classes remain difficult for all samplers, indicating that the formulation improvements do not eliminate the intrinsic difficulty of these instances.
+
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\caption{Probability per sample (annealing read or QAOA shot) of an optimal solution, of a solution within $1\%$ of the optimum and of a feasible solution, mean over the instances. Conventions as in \cref{tab:gap}.}
+\label{tab:prob}
+\begin{tabular}{@{}l r r r r r r r r r@{}}
+\toprule
+ & \multicolumn{3}{c}{D-Wave SA} & \multicolumn{3}{c}{PB-SA} & \multicolumn{3}{c}{QAOA, $p=2$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model & P(opt) & P($\le1\%$) & P(feas.) & P(opt) & P($\le1\%$) & P(feas.) & P(opt) & P($\le1\%$) & P(feas.)\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Tiny (8)}}\\
+UA-Q & 0.377 & 0.377 & 0.992 & 0.397 & 0.397 & 0.990 & 0.001 & 0.001 & 0.090\\
+H-Q-Chain & 0.645 & 0.645 & 1.000 & 0.661 & 0.661 & 1.000 & 0.202 & 0.202 & 0.987\\
+H-Q-Ros & 0.689 & 0.689 & 1.000 & 0.688 & 0.688 & 1.000 & 0.312 & 0.312 & 0.997\\
+H-R-Q & 0.809 & 0.809 & 1.000 & 0.809 & 0.809 & 1.000 & 0.769 & 0.769 & 0.999\\
+H & -- & -- & -- & 0.769 & 0.769 & 1.000 & 0.393 & 0.393 & 0.996\\
+H-R & -- & -- & -- & 0.878 & 0.878 & 1.000 & 0.753 & 0.753 & 0.999\\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Small (40)}}\\
+UA-Q & 0.001 & 0.003 & 0.966 & 0.001 & 0.004 & 0.967 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Chain & 0.071 & 0.361 & 1.000 & 0.071 & 0.360 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Ros & 0.020 & 0.139 & 0.992 & 0.019 & 0.136 & 0.991 & 0.001 & 0.021 & 1.000\\
+H-R-Q & 0.104 & 0.402 & 1.000 & 0.101 & 0.403 & 1.000 & 0.005 & 0.018 & 1.000\\
+H & -- & -- & -- & 0.236 & 0.661 & 1.000 & 0.006 & 0.011 & 0.998\\
+H-R & -- & -- & -- & 0.251 & 0.691 & 1.000 & 0.009 & 0.017 & 0.999\\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{ORLIB (12)}}\\
+UA-Q & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Chain & 0.026 & 0.144 & 1.000 & 0.017 & 0.157 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Ros & 0.025 & 0.138 & 1.000 & 0.028 & 0.156 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-R-Q & 0.752 & 0.998 & 1.000 & 0.760 & 0.998 & 1.000 & 0.146 & 0.478 & 1.000\\
+H & -- & -- & -- & 0.647 & 1.000 & 1.000 & 0.000 & 0.021 & 1.000\\
+H-R & -- & -- & -- & 0.930 & 1.000 & 1.000 & 0.155 & 0.500 & 1.000\\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Gap (30)}}\\
+UA-Q & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Chain & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Ros & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-R-Q & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H & -- & -- & -- & 0.000 & 0.001 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-R & -- & -- & -- & 0.000 & 0.001 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{K\"orkel--Ghosh (6)}}\\
+UA-Q & 0.000 & 0.000 & 0.667 & 0.000 & 0.000 & 0.667 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Chain & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Ros & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-R-Q & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H & -- & -- & -- & 0.025 & 0.983 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-R & -- & -- & -- & 0.025 & 0.983 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These probabilities determine how many samples (shots, on quantum hardware) a user has to draw. Under annealing the HUBOs need one to two reads per optimum on ORLIB, and their best read is optimal on every instance of the small and ORLIB sets, while UA-Q reaches the optimum on none of the ORLIB, Gap or K\"orkel--Ghosh instances. QAOA finds the optimum on half to three quarters of the small instances and on most ORLIB instances on which its models fit, at a median of $821$ to $2{,}818$ shots per optimal sample on the small set, but only $7$ and $17$ on the reduced models of ORLIB (H-R and H-R-Q). No sampler finds the optimum of a Gap instance within these budgets.
+
+
+\subsection{Sensitivity analysis}\label{sec:sensitivity}
+
+The comparisons of \cref{sec:results-exact,sec:results-anneal} hold the reduction, the penalty weights and the QAOA settings fixed and vary the model. This section varies these ingredients one at a time: the reduction applied to every representation (\cref{sec:results-reduction-effect}), the penalty weights of the assignment QUBO (\cref{sec:results-weights}), and, for QAOA, the circuit depth (\cref{sec:results-depth}).
+
+\subsubsection{Effects of reduction on different models}
+\label{sec:results-reduction-effect}
+
+\Cref{tab:gap,tab:prob} compare the full assignment QUBO with assignment-free formulations, some of which are reduced by NDGR. To isolate the effect of this reduction, \cref{tab:reduction-effect} applies it to each representation, including the assignment QUBO (UA-R-Q). The latter remains exact because, for fixed $y$, minimizing over the assignment variables gives a value no smaller than $F^{A}(y)$, as established in \cref{thm:sparse}.
+
+The reduction is particularly effective on ORLIB, where it decreases the mean annealing gap of the assignment QUBO from approximately $84\%$ to $2\%$ and enables Gurobi to certify optimality on all twelve instances, compared with none for the full formulation. Similar improvements occur for the assignment-free models. On the Gap classes, the reduction eliminates $89\%$ of the assignment QUBO variables and substantially strengthens Gurobi's bounds, although annealing quality does not improve. On the K\"orkel--Ghosh instances, the reduced assignment QUBO outperforms the reduced quadratization under annealing, but the direct HUBO remains markedly superior to both. Finally, on the tiny instances, reduction lowers the QAOA mean gap of the assignment QUBO from $137\%$ to $14\%$, while the reduced assignment-free formulations achieve gaps below $3\%$ with considerably smaller registers.
+
+These results show that reduction and assignment elimination provide complementary benefits. Reduction can substantially improve solution quality and solver bounds, while assignment elimination yields more compact formulations and, particularly in the direct HUBO representation, retains a decisive advantage on the hardest instances.
+
+NDGR can be run in near-linear time by dropping the linear program and keeping only the dual ascent's bounds and primal solution. Both variants give identical lists, hence identical models and results under every solver, on $44$ of the $96$ instances: the tiny set, the Gap classes and the K\"orkel--Ghosh instances. On the remaining $52$, the small and ORLIB instances, the near-linear variant keeps longer lists at almost the same solution quality: Gurobi proves the same instances optimal; annealing reaches a solution within $1\%$ of the optimum about as often ($55\%$ of the reads against $54\%$ with the linear program); on the $22$ small instances on which the two variants disagree, the gaps differ by $0.2\%$; and QAOA samples the optimum with the same probability on the eight ORLIB instances on which both variants fit. The cost is model size: on the ORLIB family with $25$ facilities the quadratized model has $32$ instead of $12$ variables on average, and three ORLIB and seven small instances no longer fit in $22$ qubits.
+
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\caption{Effect of the reduction (NDGR) on each representation: the assignment QUBO with exact weights (UA-Q), the chain quadratization (H-Q-Chain) and the HUBO (H), each without (full) and with the reduction (red.). Gurobi-Q: certified gap; samplers and QAOA: mean gap of the feasible samples (\%). Means over the instances on which both models have a result. Conventions as in \cref{tab:gap}.}
+\label{tab:reduction-effect}
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+ & \multicolumn{2}{c}{Gurobi-Q} & \multicolumn{2}{c}{D-Wave SA} & \multicolumn{2}{c}{PB-SA} & \multicolumn{2}{c}{QAOA, $p=2$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Models & full & red. & full & red. & full & red. & full & red.\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Tiny (8)}}\\
+UA-Q $\to$ UA-R-Q & 0.00 & 0.00 & 4.67 & 2.50 & 4.65 & 2.47 & 137 & 13.74\\
+H-Q-Chain $\to$ H-R-Q & 0.00 & 0.00 & 1.76 & 1.15 & 1.63 & 1.22 & 26.19 & 2.67\\
+H $\to$ H-R & -- & -- & -- & -- & 0.70 & 0.41 & 11.39 & 2.76\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Small (40)}}\\
+UA-Q $\to$ UA-R-Q & 0.00 & 0.00 & 68.76 & 65.12 & 68.78 & 65.05 & $\sim$ & $\sim$\\
+H-Q-Chain $\to$ H-R-Q & 0.00 & 0.00 & 13.94 & 12.96 & 13.94 & 12.97 & $\sim$ & $\sim$\\
+H $\to$ H-R & -- & -- & -- & -- & 4.61 & 4.05 & 70.71 & 64.12\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{ORLIB (12)}}\\
+UA-Q $\to$ UA-R-Q & $>$999 & 0.00 & 83.99 & 1.92 & 82.41 & 1.90 & $\sim$ & $\sim$\\
+H-Q-Chain $\to$ H-R-Q & 0.00 & 0.00 & 6.73 & 0.09 & 6.61 & 0.09 & $\sim$ & $\sim$\\
+H $\to$ H-R & -- & -- & -- & -- & 0.06 & 0.01 & 5.36 & 0.89\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Gap (30)}}\\
+UA-Q $\to$ UA-R-Q & $>$999 & 5.64 & 363 & 375 & 363 & 375 & $\sim$ & $\sim$\\
+H-Q-Chain $\to$ H-R-Q & 3.01 & 3.00 & 131 & 131 & 131 & 131 & $\sim$ & $\sim$\\
+H $\to$ H-R & -- & -- & -- & -- & 26.68 & 26.68 & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{K\"orkel--Ghosh (6)}}\\
+UA-Q $\to$ UA-R-Q & $\sim$ & $\sim$ & 32.69 & 24.71 & 32.94 & 24.96 & $\sim$ & $\sim$\\
+H-Q-Chain $\to$ H-R-Q & $>$999 & $>$999 & 82.89 & 82.66 & 82.33 & 82.10 & $\sim$ & $\sim$\\
+H $\to$ H-R & -- & -- & -- & -- & 0.17 & 0.17 & $\sim$ & $\sim$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Penalty weight comparison}\label{sec:results-weights}
+
+The comparisons so far use the assignment QUBO with the exact weights of \cref{thm:xy}. \Cref{tab:weights} compares the three penalty methods: UA-Q-Exact (ours), against the generic weight of~\citep{broesamle2026location} (UA-Q-Gen) and the rule $P=0.5\,\opt$ of~\citep{li2026uflp} (UA-Q-Opt). The generic weight is the worst choice under every sampler: it flattens the landscape so far that the annealers' mean gap reaches $127\%$ on the tiny set and $8{,}890\%$ on the Gap classes. Between the other two rules the choice depends on the solver and the set. The smaller weight of UA-Q-Opt gives Gurobi tighter bounds, the only usable certificate of the three on the Gap classes ($5.67\%$), and the better annealing and QAOA results on the tiny set and the Gap classes. The exact weights anneal better on the small, ORLIB and K\"orkel--Ghosh sets ($33$ against $285\%$ on the latter). But UA-Q-Opt needs the optimum, which a solver does not have, and it is not exact: on three of the eight tiny instances its minimum lies $1.2$ to $4.5\%$ below the optimum at an infeasible solution, and over the tiny set $27\%$ of its annealing samples are infeasible. Under any of the three rules, the assignment QUBO stays behind the assignment-free HUBOs of \cref{tab:gap} in the mean gap of its samples.
+
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\caption{The assignment QUBO with three penalty rules: the generic weight of~\citep{broesamle2026location} (UA-Q-Gen), the rule $P=0.5\,\opt$ of~\citep{li2026uflp} (UA-Q-Opt) and the exact weights of \cref{thm:xy} (UA-Q-Exact, the model UA-Q of \cref{tab:gap,tab:prob}). Conventions as in \cref{tab:gap}.}
+\label{tab:weights}
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+ & \multicolumn{2}{c}{Gurobi-Q} & \multicolumn{2}{c}{D-Wave SA} & \multicolumn{2}{c}{PB-SA} & \multicolumn{2}{c}{QAOA, $p=2$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Model & best & cert. & best & mean & best & mean & best & mean\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Tiny (8)}}\\
+UA-Q-Gen & 0.00 & 0.00 & 0.00 & 127 & 0.00 & 127 & 3.26 & 181\\
+UA-Q-Opt & 0.00 & 0.00 & 0.00 & 2.22 & 0.00 & 2.14 & 1.17 & 92.81\\
+UA-Q-Exact & 0.00 & 0.00 & 0.00 & 4.67 & 0.00 & 4.65 & 5.04 & 137\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Small (40)}}\\
+UA-Q-Gen & 0.00 & 0.00 & 1{,}332 & 2{,}123 & 1{,}295 & 2{,}123 & $\sim$ & $\sim$\\
+UA-Q-Opt & 0.00 & 0.00 & 34.21 & 87.35 & 33.68 & 87.24 & $\sim$ & $\sim$\\
+UA-Q-Exact & 0.00 & 0.00 & 22.67 & 68.76 & 22.48 & 68.78 & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{ORLIB (12)}}\\
+UA-Q-Gen & 0.00 & $>$999 & 120 & 212 & 129 & 206 & $\sim$ & $\sim$\\
+UA-Q-Opt & 0.00 & $>$999 & 80.96 & 117 & 82.89 & 117 & $\sim$ & $\sim$\\
+UA-Q-Exact & 0.00 & $>$999 & 46.05 & 83.99 & 45.38 & 82.41 & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Gap (30)}}\\
+UA-Q-Gen & 8.57 & $>$999 & 8{,}115 & 8{,}890 & 8{,}094 & 8{,}869 & $\sim$ & $\sim$\\
+UA-Q-Opt & 0.28 & 5.67 & 247 & 304 & 246 & 304 & $\sim$ & $\sim$\\
+UA-Q-Exact & 18.95 & $>$999 & 300 & 363 & 299 & 363 & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{K\"orkel--Ghosh (6)}}\\
+UA-Q-Gen & $\sim$ & $\sim$ & 354 & 366 & 349 & 367 & $\sim$ & $\sim$\\
+UA-Q-Opt & $\sim$ & $\sim$ & 272 & 285 & 264 & 287 & $\sim$ & $\sim$\\
+UA-Q-Exact & $\sim$ & $\sim$ & 29.94 & 32.69 & 30.96 & 32.94 & $\sim$ & $\sim$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How much penalty is needed for exactness.} To separate the effect of the weight on exactness from its effect on sampling, we scaled the weights of \cref{thm:xy,thm:chain} by $\lambda\in\{0.1,0.2,\dots,1.0,1.25\}$ and solved every scaled QUBO to optimality with Gurobi: both models on the twenty generated instances with $m=12$ and on the two hardware instances tinyA and tinyB of \cref{sec:results-tiny}, and the quadratized model on the twelve ORLIB instances, where the assignment QUBO does not close; all $616$ solves closed. A minimizer counts as infeasible when it violates an assignment or linking constraint (assignment QUBO), or when its energy falls below $\opt$, which proves a violated gadget (quadratized model). Exactness is monotone in $\lambda$, and both models are exact on every instance from $\lambda=0.9$ on (\cref{fig:lambda}). The five generated instances with uniform costs need $\lambda\ge0.8$ to $0.9$, as the worst-case tightness of the bounds predicts, whereas the gap-structured instances remain exact down to $\lambda=0.1$ to $0.2$ and ORLIB down to $0.1$ to $0.3$: the weights are conservative by up to a factor of ten where customers have a few clearly cheaper facilities, and no fixed fraction of them is safe on every family.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/lambda_scan.pdf}
+\caption{Exactness of the penalty weights: share of instances whose QUBO minimizer, computed to optimality by Gurobi, is infeasible for its model (an assignment or linking constraint violated, respectively a minimum below $\opt$, which proves a violated AND gadget), against the deviation of the weights from those of \cref{thm:xy} (assignment QUBO) and \cref{thm:chain} (quadratized model). Pooled over the $22$ instances on which both models were solved (the twenty generated instances with $m=12$, tinyA and tinyB); a deviation of $-90\%$ corresponds to $\lambda=0.1$; ORLIB, where only the quadratized model closes, is reported in the text.}
+\label{fig:lambda}
+\end{figure}
+
+\subsubsection{Effect of circuit depth}\label{sec:results-depth}
+
+\Cref{fig:depth} shows plain QAOA at depths $p=1$ to $6$ on the tiny set, pooled over the reduced assignment model and the five assignment-free models; the full assignment model (UA-Q) is left out, since its optimization beyond $p=2$ is too slow. Depth helps every model: the probability of an optimal sample rises with $p$ for all six, and the median expected gap falls from $19.4\%$ at $p=1$ to $1.2\%$ at $p=6$, most of it by $p=3$ ($3.2\%$). Depths beyond $p=3$ therefore add little.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/qaoa_depth.pdf}
+\caption{Plain QAOA against the depth $p$ on the tiny set: expected gap of the feasible samples to the optimum (\%). Each box pools UA-R-Q and the five assignment-free models over the eight instances ($48$ values); exact state-vector simulation, each depth started from the interpolated angles of the previous one.}
+\label{fig:depth}
+\end{figure}
+
+\subsection{QAOA on hardware}\label{sec:results-ibm}
+
+\paragraph{Platforms and protocol.} We ran the circuits on three gate-based processors with different connectivity and error characteristics (\cref{tab:hw-setup}): two superconducting devices and a trapped-ion device. The QAOA angles are optimized in exact simulation and transferred to the hardware unchanged. Each circuit is executed with $2{,}000$ shots on \texttt{ibm\_fez} and EQE1, and with $200$ shots on PIAST-Q, the largest number its interface accepts per job; on PIAST-Q the layout places the circuits on the ion pairs with the highest calibrated gate fidelity. The benchmark circuits used $44$\,s of QPU time on \texttt{ibm\_fez}, and the four jobs on EQE1, including the tiny comparison, about three minutes; the PIAST-Q runs are described in \cref{app:hardware}. 
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Details of the three quantum processors.}
+\label{tab:hw-setup}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+ & \texttt{ibm\_fez} & EQE1 (Euro-Q-Exa, LRZ) & PIAST-Q (PCSS)\\
+\midrule
+Processor & IBM Heron r2 & IQM Radiance & AQT trapped ions\\
+Qubits & $156$ & $53$ online of $54$ & $20$\\
+Connectivity & heavy-hex & square lattice & all-to-all\\
+Native two-qubit gate & CZ & CZ & M\o{}lmer--S\o{}rensen (RXX)\\
+Two-qubit gates (device report) & layered error $3.1\times10^{-3}$ & median CZ error $8.0\times10^{-3}$ & median MS error $4.1\times10^{-2}$\\
+Readout (device report) & median error $0.8\%$ & median error $3.4\%$ & SPAM error $\le0.37\%$\\
+Dynamical decoupling & yes & no & no\\
+Shots per circuit & $2{,}000$ & $2{,}000$ & $200$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Size of instances.} Under the assignment formulation only very small UFLP instances fit on current quantum hardware, because of both the number of qubits and the number of gates. Eliminating the assignment variables admits much larger instances. For example, the ORLIB instances cap101 and cap102 require $1{,}275$ qubits as assignment QUBOs, the reduced assignment-free models $16$ and $13$, and routing adds at most three physical qubits on \texttt{ibm\_fez} and EQE1. The binding limit is then the number of routed two-qubit gates rather than qubits. One layer of plain QAOA on the reduced HUBO (H-R) needs $124$ to $298$ two-qubit gates on average on the generated gap families with $m=12$, but $5{,}500$ to $50{,}000$ on the uniform family, whose sparsified models keep monomials of degree up to $11$. The square lattice of EQE1 needs $18\%$ fewer two-qubit gates than the heavy-hex lattice for the same circuits. Fewer gates on EQE1 do not, however, translate into better output distributions (\cref{tab:hw-gaps}). PIAST-Q connects all its ions and needs no routing, and its native gate implements a two-qubit $ZZ$ interaction with one gate where the superconducting devices need two: the $20$ circuits of the tiny comparison need $585$ two-qubit gates on PIAST-Q against $1{,}928$ on EQE1.
+
+\subsubsection{Comparison of quantum resource requirements}\label{sec:results-tiny}
+
+We first assess the hardware resources required by the alternative
+formulations under identical QAOA settings. Two small UFLP instances,
+tinyA and tinyB, are selected such that the conventional assignment
+QUBO remains executable on current hardware and the LP integrality
+gap persists after NDGR. We compare the assignment QUBO with generic
+penalties (UA-Q-Gen) and the exact penalties of \cref{thm:xy}
+(UA-Q-Exact) against three assignment-free formulations: the
+quadratized model (H-Q-Chain), the direct HUBO (H), and its
+NDGR-reduced counterpart (H-R). Both assignment QUBOs have identical
+circuit structures and therefore identical resource requirements.
+\Cref{tab:tiny-resources} reports the logical and physical qubits
+and the transpiled two-qubit-gate counts on the three hardware
+architectures.
+
+The resource savings are substantial. Eliminating assignment
+variables reduces the register from $16$--$20$ qubits to only
+$7$ for H-Q-Chain and $4$ for the direct HUBO. Incorporating
+NDGR reduces it further to $3$--$4$ qubits, an overall reduction
+of $80$--$81\%$. The savings in circuit complexity are even
+greater. On \texttt{ibm\_fez}, H-R requires $14$--$20$ times
+fewer routed two-qubit gates than the assignment QUBO,
+corresponding to reductions of $93$--$95\%$ across the two
+QAOA depths. Notably, the direct HUBO is also less expensive
+than its quadratic reformulation, demonstrating that
+quadratization can increase rather than reduce gate-model
+implementation costs.
+
+The advantage persists across hardware architectures.
+Although the square-lattice connectivity of EQE1 and the
+native $ZZ$ interactions of PIAST-Q reduce two-qubit-gate
+requirements, neither changes the relative ordering of the
+formulations. Even on PIAST-Q, where routing is unnecessary,
+H-R requires ten times fewer two-qubit gates than the
+assignment QUBO. Thus, the resource advantage arises
+primarily from the formulation and reduction methodology,
+rather than from hardware-specific compilation effects.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Hardware resources of the five models on the tiny instances: qubits and two-qubit gates of the QAOA circuit at depth $p$ after transpilation to each device, with routing on \texttt{ibm\_fez} and EQE1; PIAST-Q needs no routing. Logical: the register of the model, the same on every device. Physical: the device qubits the transpiled circuit uses, one number where all three devices agree, otherwise \texttt{ibm\_fez}/EQE1/PIAST-Q. The two assignment QUBOs differ only in their penalty weights and share one row.}
+\label{tab:tiny-resources}
+\begin{tabular}{@{}l c r r r r r@{}}
+\toprule
+ & & \multicolumn{2}{c}{Qubits} & \multicolumn{3}{c}{Two-qubit gates}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Model & $p$ & logical & physical & \texttt{ibm\_fez} & EQE1 & PIAST-Q\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{tinyA ($n=3$, $m=4$)}}\\
+UA-Q-Gen, UA-Q-Exact & 1 & 16 & 16/17/16 & 127 & 100 & 30\\
+ & 2 & 16 & 16 & 287 & 211 & 60\\
+H-Q-Chain & 1 & 7 & 7 & 34 & 31 & 12\\
+ & 2 & 7 & 7 & 81 & 65 & 24\\
+H & 1 & 4 & 4 & 24 & 24 & 11\\
+ & 2 & 4 & 4/6/4 & 51 & 49 & 22\\
+H-R & 1 & 3 & 3 & 9 & 9 & 3\\
+ & 2 & 3 & 3/4/3 & 18 & 18 & 6\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{tinyB ($n=4$, $m=4$)}}\\
+UA-Q-Gen, UA-Q-Exact & 1 & 20 & 23/20/20 & 180 & 139 & 40\\
+ & 2 & 20 & 20 & 434 & 312 & 80\\
+H-Q-Chain & 1 & 7 & 7 & 43 & 33 & 13\\
+ & 2 & 7 & 7 & 91 & 72 & 26\\
+H & 1 & 4 & 4 & 26 & 26 & 12\\
+ & 2 & 4 & 4 & 53 & 46 & 24\\
+H-R & 1 & 4 & 4 & 9 & 9 & 4\\
+ & 2 & 4 & 4/5/4 & 22 & 22 & 8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Comparison of solution quality}\label{sec:results-tiny-quality}
+\Cref{tab:tiny-quality} compares the solution quality of the alternative formulations in exact simulation and on the three quantum processors. The assignment-free formulations consistently outperform the conventional assignment QUBO in both feasibility and optimal-solution sampling. Only $5.9$--$26.5\%$ of the samples of the assignment QUBO are feasible even in noiseless simulation, and $0.1$--$15.0\%$ on hardware, against $88.7$--$100\%$ for the assignment-free models. More importantly, the latter sample optimal solutions with probabilities of $0.10$--$0.94$ per shot on hardware, whereas the assignment QUBO never exceeds $0.005$ and fails to find an optimum on tinyB on any of the three devices. The advantage already appears in the quadratized model H-Q-Chain, confirming that assignment elimination, rather than the use of higher-order interactions alone, is a principal source of improvement.
+
+Direct HUBO implementation and NDGR provide further gains. On tinyA, H-R at depth $p=2$ raises the hardware probability of an optimal sample to $0.83$--$0.94$, compared with $0.47$--$0.59$ for H and $0.20$--$0.38$ for H-Q-Chain. On tinyB, the benefits of reduction are less pronounced, although the direct HUBO formulations remain competitive with or superior to their quadratization. Across the three processors, the assignment-free circuits retain much of their noiseless solution quality, while the assignment QUBO continues to produce predominantly infeasible and high-cost samples. Together with the resource savings of \cref{tab:tiny-resources}, these results demonstrate that formulation and preprocessing improve both the implementability and the effectiveness of shallow QAOA circuits.
+
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Solution quality of plain QAOA on the tiny instances in exact simulation (Sim) and on \texttt{ibm\_fez} (IBM), EQE1 (EQE) and PIAST-Q (PIA), with $2{,}000$ shots on \texttt{ibm\_fez} and EQE1 and $200$ on PIAST-Q. P(opt): probability of an optimal sample per shot. Best gap: best feasible sample above the optimum; for the simulation, the best of $2{,}000$ samples drawn from the ideal distribution. Mean gap: expected objective of the feasible samples above the optimum.}
+\label{tab:tiny-quality}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}l c@{\hspace{5pt}}rrrr@{\hspace{5pt}}rrrr@{\hspace{5pt}}rrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{P(opt)} & \multicolumn{4}{c}{Best gap (\%)} & \multicolumn{4}{c}{Mean gap (\%)}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+Model & $p$ & Sim & IBM & EQE & PIA & Sim & IBM & EQE & PIA & Sim & IBM & EQE & PIA\\
+\midrule
+\multicolumn{14}{@{}l}{\emph{tinyA ($n=3$, $m=4$)}}\\
+UA-Q-Gen & 1 & 0.0019 & 0.0015 & 0.0010 & 0.0050 & 0 & 0 & 0 & 0 & 225 & 208 & 244 & 236\\
+ & 2 & 0.0031 & 0 & 0 & 0 & 0 & 7 & 45 & 48 & 226 & 216 & 252 & 191\\
+UA-Q-Exact & 1 & 0.0024 & 0.0010 & 0 & 0 & 0 & 0 & 48 & 28 & 203 & 208 & 236 & 220\\
+ & 2 & 0.0041 & 0.0015 & 0 & 0.0050 & 0 & 0 & 45 & 0 & 170 & 179 & 221 & 158\\
+H-Q-Chain & 1 & 0.219 & 0.188 & 0.219 & 0.170 & 0 & 0 & 0 & 0 & 63 & 73 & 65 & 78\\
+ & 2 & 0.383 & 0.335 & 0.202 & 0.375 & 0 & 0 & 0 & 0 & 38 & 44 & 67 & 36\\
+H & 1 & 0.384 & 0.404 & 0.321 & 0.420 & 0 & 0 & 0 & 0 & 37 & 37 & 46 & 38\\
+ & 2 & 0.748 & 0.585 & 0.468 & 0.555 & 0 & 0 & 0 & 0 & 14 & 26 & 38 & 29\\
+H-R & 1 & 0.718 & 0.698 & 0.656 & 0.690 & 0 & 0 & 0 & 0 & 14 & 15 & 18 & 14\\
+ & 2 & 0.998 & 0.911 & 0.827 & 0.940 & 0 & 0 & 0 & 0 & 0 & 5 & 9 & 4\\
+\midrule
+\multicolumn{14}{@{}l}{\emph{tinyB ($n=4$, $m=4$)}}\\
+UA-Q-Gen & 1 & 0.0002 & 0 & 0 & 0 & 0 & 56 & 23 & 93 & 175 & 175 & 135 & 190\\
+ & 2 & 0.0003 & 0 & 0 & 0 & 12 & 37 & 72 & 188 & 177 & 190 & 123 & 188\\
+UA-Q-Exact & 1 & 0.0002 & 0 & 0 & 0 & 12 & 19 & 51 & 88 & 158 & 164 & 129 & 148\\
+ & 2 & 0.0002 & 0 & 0 & 0 & 7 & 37 & 153 & 42 & 140 & 176 & 192 & 138\\
+H-Q-Chain & 1 & 0.177 & 0.160 & 0.102 & 0.190 & 0 & 0 & 0 & 0 & 37 & 42 & 43 & 42\\
+ & 2 & 0.183 & 0.164 & 0.133 & 0.110 & 0 & 0 & 0 & 0 & 24 & 32 & 43 & 28\\
+H & 1 & 0.234 & 0.222 & 0.213 & 0.195 & 0 & 0 & 0 & 0 & 18 & 23 & 26 & 18\\
+ & 2 & 0.329 & 0.341 & 0.204 & 0.280 & 0 & 0 & 0 & 0 & 12 & 19 & 30 & 21\\
+H-R & 1 & 0.251 & 0.244 & 0.203 & 0.200 & 0 & 0 & 0 & 0 & 18 & 20 & 24 & 19\\
+ & 2 & 0.307 & 0.321 & 0.226 & 0.280 & 0 & 0 & 0 & 0 & 13 & 16 & 23 & 15\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+
+\subsubsection{Hardware runs on larger instances}\label{sec:results-hw-large}
+
+The tiny comparison shows that H-R requires the fewest quantum resources and samples the optimum most reliably on tinyA and about as reliably as H on tinyB. We therefore run only H-R on larger instances: the ORLIB instances cap101 and cap102 ($n=50$, $m=25$) and six generated instances with $m=12$ and $16$, selected as described in \cref{app:hardware}. \Cref{tab:hw-resources} reports the resources of plain QAOA on these eight instances.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Hardware resources of plain QAOA on H-R for the eight benchmark instances at $p=1$ and $p=2$ on all three devices. Logical: the register of H-R, one qubit per facility retained by NDGR. Physical: the device qubits the transpiled circuit uses, the larger of the two depths, on IBM/EQE1/PIAST-Q. Two-qubit gates after transpilation, with routing on IBM and EQE1; PIAST-Q needs no routing.}
+\label{tab:hw-resources}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}l c c r r r r r r@{}}
+\toprule
+ & \multicolumn{2}{c}{Qubits} & \multicolumn{3}{c}{Two-qubit gates, $p=1$} & \multicolumn{3}{c}{Two-qubit gates, $p=2$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Instance & Logical & Physical & IBM & EQE1 & PIAST-Q & IBM & EQE1 & PIAST-Q\\
+\midrule
+cap101 & 16 & 16/17/16 & 67 & 64 & 33 & 132 & 132 & 67\\
+cap102 & 13 & 13/14/13 & 40 & 39 & 18 & 80 & 76 & 36\\
+gap-B, $m{=}12$, s1052 & 10 & 12/10/10 & 125 & 114 & 59 & 290 & 255 & 118\\
+gap-B, $m{=}12$, s1057 & 10 & 10/11/10 & 135 & 119 & 61 & 271 & 261 & 122\\
+gap-C, $m{=}12$, s1015 & 12 & 14/12/12 & 141 & 123 & 59 & 319 & 265 & 118\\
+gap-C, $m{=}12$, s1039 & 12 & 12/13/12 & 134 & 121 & 60 & 302 & 260 & 120\\
+gap-B, $m{=}16$, s1023 & 11 & 12/11/11 & 97 & 84 & 38 & 236 & 182 & 76\\
+gap-B, $m{=}16$, s1052 & 12 & 12/13/12 & 89 & 71 & 34 & 196 & 152 & 68\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+NDGR keeps the registers small: the $25$ facilities of cap101 and cap102 shrink to $16$ and $13$ qubits, and the generated instances run on $10$ to $12$ qubits, with at most two additional physical qubits on \texttt{ibm\_fez} and one on EQE1. The binding resource is therefore the number of two-qubit gates, which depends on the structure of the reduced lists rather than on the number of facilities: the gap-B instances with $m=16$ need fewer gates than those with $m=12$ ($89$ to $97$ against $125$ to $135$ per layer on \texttt{ibm\_fez}). A second layer multiplies the count by $1.9$ to $2.4$ on the superconducting devices and doubles it on PIAST-Q, which needs about a third to a half of their two-qubit gates at either depth.
+
+\paragraph{Optimality gaps on benchmark instances.}
+\Cref{tab:hw-gaps} reports the best and mean optimality gaps
+of feasible solutions obtained from plain QAOA on H-R.
+On the two ORLIB instances, all three processors return
+solutions within $1.1\%$ of the optimum at both depths.
+Moreover, the mean gaps on \texttt{ibm\_fez} and PIAST-Q
+remain between $3.8\%$ and $7.3\%$, compared with
+$2.4$--$7.1\%$ in exact simulation; EQE1 exhibits larger
+deviations ($8.4$--$16.8\%$). On the six generated instances,
+\texttt{ibm\_fez} and EQE1 recover an optimum in $23$ of
+$24$ runs, while PIAST-Q does so in $7$ of $12$ runs.
+Nevertheless, the mean gaps remain substantially larger
+than in simulation, particularly on EQE1. Thus, although
+shallow QAOA frequently identifies optimal solutions within
+the allocated sampling budgets, hardware noise considerably
+degrades the quality of a typical sample. Increasing the
+depth to $p=2$ improves mean solution quality on ORLIB
+for \texttt{ibm\_fez} and PIAST-Q, but yields no consistent
+benefit on the generated instances.
+
+\paragraph{Near-optimal sampling probabilities.}
+The sampling probabilities in \cref{tab:ibm} provide a complementary
+assessment relative to uniform sampling. On the two ORLIB
+instances, QAOA achieves a statistically significant
+improvement in the probability of obtaining a solution
+within $1\%$ of the optimum in $11$ of the $12$
+device--depth combinations. The improvement is less
+consistent on the generated instances, occurring in
+five of twelve comparisons on \texttt{ibm\_fez}, one
+on EQE1, and none on PIAST-Q at the prescribed
+significance threshold. These results also qualify
+the best-gap comparisons: with $2{,}000$ shots,
+even uniform sampling has a high probability of
+finding a near-optimal solution on the smaller
+generated instances. Sampling probabilities therefore
+provide a more discriminating measure of algorithmic
+performance than the best observed gap alone.
+
+\paragraph{Benchmark significance and limitations.}
+To the best of our knowledge, these experiments constitute
+the first direct gate-based quantum executions of the
+standard UFLP benchmark instances cap101 and cap102.
+Their original assignment formulations require $1{,}275$
+binary variables, whereas assignment elimination and
+NDGR reduce the corresponding quantum registers to
+$16$ and $13$ qubits without changing the optimal value.
+The experiments therefore establish a hardware benchmark
+for these classical OR instances across superconducting
+and trapped-ion architectures. They do not establish
+quantum computational advantage: preprocessing already
+certifies the optimal values, and classical solvers
+remain substantially faster. Rather, the results
+demonstrate that exact reformulation and reduction
+make substantially larger UFLP instances executable
+on current gate-based processors, while quantifying
+the effects of hardware noise on solution quality.
+
+
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Optimality gaps (\%) of plain QAOA on H-R for the circuits of \cref{tab:ibm}, in exact simulation (Sim) and on \texttt{ibm\_fez} (IBM), EQE1 (EQE) and PIAST-Q (PIA). Best gap: best feasible sample above the optimum; for the simulation, the best of $2{,}000$ samples drawn from the exact output distribution. Mean gap: expected cost of the feasible samples above the optimum, exact for the simulation. Shots and pooled runs as in \cref{tab:ibm}; instances in the order of \cref{tab:hw-resources}.}
+\label{tab:hw-gaps}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}l c@{\hspace{5pt}}rrrr@{\hspace{5pt}}rrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Best gap (\%)} & \multicolumn{4}{c}{Mean gap (\%)}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Instance & $p$ & Sim & IBM & EQE & PIA & Sim & IBM & EQE & PIA\\
+\midrule
+cap101 & 1 & 0.0 & 0.0 & 0.0 & 0.0 & 7.1 & 7.0 & 13.3 & 7.1\\
+ & 2 & 0.0 & 0.0 & 1.1 & 0.0 & 2.4 & 4.1 & 16.8 & 4.4\\
+cap102 & 1 & 0.0 & 0.0 & 0.0 & 0.1 & 6.0 & 7.3 & 9.8 & 6.1\\
+ & 2 & 0.0 & 0.1 & 0.0 & 0.2 & 3.0 & 3.8 & 8.4 & 4.6\\
+gap-B, $m{=}12$ & 1 & 0.0 & 0.0 & 0.0 & 0.0 & 122.8 & 191.1 & 404.6 & 265.6\\
+ & 2 & 0.0 & 0.0 & 0.0 & 20.0 & 74.0 & 189.7 & 402.6 & 378.9\\
+gap-B, $m{=}12$ & 1 & 0.0 & 0.0 & 0.0 & 0.0 & 147.8 & 215.4 & 548.6 & 242.1\\
+ & 2 & 0.0 & 0.0 & 0.0 & 20.0 & 86.4 & 195.3 & 531.0 & 537.7\\
+gap-C, $m{=}12$ & 1 & 0.0 & 0.0 & 0.0 & 0.0 & 81.5 & 139.3 & 262.6 & 241.0\\
+ & 2 & 0.0 & 0.0 & 0.0 & 20.0 & 60.0 & 149.4 & 338.5 & 281.2\\
+gap-C, $m{=}12$ & 1 & 0.0 & 0.0 & 0.0 & 0.0 & 82.4 & 127.5 & 248.5 & 185.7\\
+ & 2 & 0.0 & 0.0 & 0.0 & 0.0 & 59.3 & 136.5 & 296.6 & 257.0\\
+gap-B, $m{=}16$ & 1 & 0.0 & 0.0 & 0.0 & 0.0 & 106.6 & 168.6 & 315.1 & 222.4\\
+ & 2 & 0.0 & 0.0 & 0.0 & 0.0 & 60.1 & 195.4 & 495.8 & 326.0\\
+gap-B, $m{=}16$ & 1 & 0.0 & 16.6 & 0.0 & 16.6 & 136.8 & 201.1 & 383.7 & 207.4\\
+ & 2 & 0.0 & 0.0 & 0.0 & 16.6 & 83.3 & 170.0 & 439.1 & 239.2\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Plain QAOA on H-R on \texttt{ibm\_fez}, EQE1 and PIAST-Q ($2{,}000$, $2{,}000$ and $200$ shots per circuit; runs on November 10--11, November 21 and November 30 -- December 1, 2026): probability of a sample within $1\%$ of the optimum on hardware, and in parentheses in exact simulation of the same circuit, at depths $p=1$ and $p=2$. Uniform: the same probability under uniform sampling over the register. 2q: two-qubit gates after routing. $z$: one-sided exact binomial test (mid-$p$) of the hardware count against uniform sampling, expressed as a standard normal quantile; bold where $z\ge3$. $\dagger$: $10{,}000$ shots from two consistent runs. Qubits: physical qubits used after routing, the larger of the two depths. Instances in the order of \cref{tab:hw-resources}.}
+\label{tab:ibm}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{$p=1$} & \multicolumn{3}{c}{$p=2$}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Instance & Qubits & Uniform & 2q & hardware (ideal) & $z$ & 2q & hardware (ideal) & $z$\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{\texttt{ibm\_fez} (IBM Heron r2)}}\\
+cap101 & 16 & 0.001 & 67 & 0.050 (0.055) & $\mathbf{>10}$ & 132 & 0.179 (0.350) & $\mathbf{>10}$\\
+cap102 & 13 & 0.014 & 40 & 0.090 (0.136) & $\mathbf{>10}$ & 80 & 0.260 (0.344) & $\mathbf{>10}$\\
+gap-B, $m{=}12$ & 12 & 0.007 & 125 & 0.013 (0.014) & \textbf{3.2} & 290 & 0.024 (0.016) & \textbf{7.1}\\
+gap-B, $m{=}12$ & 10 & 0.004 & 135 & 0.009 (0.008) & 2.9 & 271 & 0.013 (0.011) & \textbf{5.4}\\
+gap-C, $m{=}12$ & 14 & 0.008 & 141 & 0.014$^\dagger$ (0.013) & \textbf{6.7} & 319 & 0.011 (0.012) & 1.9\\
+gap-C, $m{=}12$ & 12 & 0.009 & 134 & 0.009 (0.016) & $-0.1$ & 302 & 0.011 (0.015) & 0.8\\
+gap-B, $m{=}16$ & 12 & 0.002 & 97 & 0.007$^\dagger$ (0.008) & \textbf{8.8} & 236 & 0.004 (0.009) & 2.2\\
+gap-B, $m{=}16$ & 12 & 0.000 & 89 & 0.000 (0.001) & $-0.9$ & 196 & 0.001 (0.000) & 1.0\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{EQE1 (IQM Radiance, LRZ)}}\\
+cap101 & 17 & 0.001 & 64 & 0.007 (0.055) & \textbf{5.1} & 132 & 0.000 (0.350) & $-1.7$\\
+cap102 & 14 & 0.014 & 39 & 0.063 (0.136) & $\mathbf{>10}$ & 76 & 0.075 (0.344) & $\mathbf{>10}$\\
+gap-B, $m{=}12$ & 10 & 0.007 & 114 & 0.009 (0.014) & 1.1 & 255 & 0.011 (0.016) & 2.3\\
+gap-B, $m{=}12$ & 11 & 0.004 & 119 & 0.004 (0.008) & 0.1 & 261 & 0.006 (0.011) & 1.4\\
+gap-C, $m{=}12$ & 12 & 0.008 & 123 & 0.008$^\dagger$ (0.013) & 0.6 & 265 & 0.009 (0.012) & 1.0\\
+gap-C, $m{=}12$ & 13 & 0.009 & 121 & 0.011 (0.016) & 0.8 & 260 & 0.008 (0.015) & $-0.3$\\
+gap-B, $m{=}16$ & 11 & 0.002 & 84 & 0.005$^\dagger$ (0.008) & \textbf{5.3} & 182 & 0.003 (0.009) & 0.6\\
+gap-B, $m{=}16$ & 13 & 0.000 & 71 & 0.001$^\dagger$ (0.001) & 2.1 & 152 & 0.001 (0.000) & 1.0\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{PIAST-Q (AQT trapped ions, PCSS)}}\\
+cap101 & 16 & 0.001 & 33 & 0.065 (0.055) & \textbf{8.8} & 67 & 0.120 (0.350) & $\mathbf{>10}$\\
+cap102 & 13 & 0.014 & 18 & 0.140 (0.136) & \textbf{9.0} & 36 & 0.225 (0.344) & $\mathbf{>10}$\\
+gap-B, $m{=}12$ & 10 & 0.007 & 59 & 0.010 (0.014) & 0.6 & 118 & 0.000 (0.016) & $-1.1$\\
+gap-B, $m{=}12$ & 10 & 0.004 & 61 & 0.020 (0.008) & 2.6 & 122 & 0.000 (0.011) & $-0.7$\\
+gap-C, $m{=}12$ & 12 & 0.008 & 59 & 0.015 (0.013) & 1.1 & 118 & 0.000 (0.012) & $-1.2$\\
+gap-C, $m{=}12$ & 12 & 0.009 & 60 & 0.030 (0.016) & 2.5 & 120 & 0.015 (0.015) & 0.9\\
+gap-B, $m{=}16$ & 11 & 0.002 & 38 & 0.015 (0.008) & 2.6 & 76 & 0.005 (0.009) & 0.9\\
+gap-B, $m{=}16$ & 12 & 0.000 & 34 & 0.000 (0.001) & $-0.1$ & 68 & 0.000 (0.000) & $-0.1$\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+% ===========================================================================
+\subsection{Answers to the research questions}\label{sec:answers}
+
+\paragraph{RQ1 (Scalability).} Assignment elimination reduces the register from $nm+m$ to $m$ qubits, and NDGR reduces it further where the dual bound is strong: the ORLIB instances cap101 and cap102 need $1{,}275$ variables as assignment QUBOs but $16$ and $13$ qubits as H-R, and run on all three processors. The chain quadratization needs $3$ to $202$ times fewer couplings than the assignment QUBO, and on the tiny instances H-R needs $93$ to $95\%$ fewer routed two-qubit gates. The reduction removes $91$ to $97\%$ of the assignment QUBO's variables on ORLIB but nothing from the assignment-free models on the Gap classes: its reach is set by the integrality gap and the cost structure.
+
+\paragraph{RQ2 (Solution quality and sampling efficiency).} With one exception, an assignment-free model gives the best results under each method: PB-SA on the HUBOs ends within $0.04\%$ of the optimum on the K\"orkel--Ghosh instances against $31\%$ for the assignment QUBO, Gurobi proves the assignment-free QUBOs optimal on ORLIB but certifies none of the assignment QUBO solutions, and on hardware QAOA samples an optimum of tinyA with probability $0.83$ to $0.94$ per shot against at most $0.005$ for the assignment QUBO. The exception is D-Wave SA on the K\"orkel--Ghosh instances, where the assignment QUBO beats the quadratized models. Most of the gain comes from assignment elimination; the reduction adds smaller and less systematic gains in quality, and the Gap classes stay hard for every sampler.
+
+% ===========================================================================
+\section{Discussion}\label{sec:discussion}
+% ===========================================================================
+
+\paragraph{What the model buys and what it does not.} The assignment-free model removes infeasible samples and large penalties exactly rather than heuristically, but it does not remove the hardness of the problem. On the Kochetov--Ivanenko instances the integrality gap keeps the lists $A_i$ long, and on the K\"orkel--Ghosh classes b and c dense service costs keep them full under the reduction; on the latter the assignment QUBO even anneals to better solutions than the quadratized model. Nor does the structured quadratization alone make the model small: on the $50\times16$ family it cuts couplings by about seventy percent but variables by less than a fifth ($816$ to $666$). The substantial reductions come from sparsification.
+
+\paragraph{Future directions.} Equation \eqref{eq:coverage} shows that the UFLP is a weighted coverage problem with nested sets minus a modular cost, so constraint-preserving mixers developed for coverage objectives~\citep{cook2020maxkvc}, together with warm starts from the relaxation, apply to the assignment-free model; we study them in follow-up work. Exact reduction and compressed encodings are also complementary: Pauli-correlation encodings extend to polynomial objectives such as H-R~\citep{sciorilli2025pce}, and with quadratic compression the K\"orkel--Ghosh instances with $250$ and $500$ facilities would need about $14$ and $19$ qubits, at the price of exactness.
+
+% ===========================================================================
+\section{Conclusion}\label{sec:conclusion}
+% ===========================================================================
+
+We have replaced the assignment model of the UFLP, used in every quantum study so far, by an assignment-free polynomial in the facility variables, and we have shown that this change removes the assignment variables, the constraint penalties and the infeasible samples at once. The nested structure of the polynomial gives a cheap quadratization with local, tight penalty weights for annealers and a cheap phase separator for QAOA. The nested dual-guided reduction supplies bounds, exact fixing and an exact per-customer sparsification. For the assignment model itself we have given instance-dependent exact penalties that are attained in the worst case and are smaller than the existing bound by a factor of order $nm$.
+
+The experiments separate the effects. The representation alone decides the outcome on hard instances: under the same exact solver the quadratized model is proven optimal where the assignment QUBO is not closed at all, and under the same annealer it lowers the mean gap of the samples on every family but the densest. The reduction decides it where the dual is strong: it certifies most ORLIB instances outright and leaves registers of $5$ to $16$ qubits for a standard benchmark that the assignment model maps to hundreds or thousands. With these registers, cap101 and cap102, whose assignment QUBOs have $1{,}275$ variables, ran as single $16$- and $13$-qubit QAOA circuits on superconducting and trapped-ion processors, which to the best of our knowledge are the first gate-based quantum executions of these benchmark instances; every processor returned solutions within $1.1\%$ of the optimum. The limits are those of the classical structure itself: a large integrality gap leaves the lists long, and dense costs erode the advantage of the quadratized model in solution quality, though not that of the HUBO. Quantum hardware runs on the residual instances that the reduction leaves open, and initial states and mixers tailored to the assignment-free model, among them warm starts from the relaxation and cardinality-aware starts, are the natural next steps.
+
+\begin{acknowledgements}
+We acknowledge the use of IBM Quantum services for this work. The author gratefully acknowledges the use of the quantum system Euro-Q-Exa, co-funded by the EuroHPC JU, BMFTR (grant 13N16690), and the Bavarian State Ministry of Science and the Arts, operated by the Leibniz Supercomputing Centre (LRZ) in Garching, Germany, for providing the computational resources for this work. We acknowledge the EuroHPC Joint Undertaking for awarding this project access to the EuroHPC quantum computer PIAST-Q, hosted by the Pozna\'n Supercomputing and Networking Center (PCSS, Poland), through a EuroHPC Quantum Access Pilot call. The views expressed are those of the author, and do not reflect the official policy or position of IBM or the IBM Quantum team.
+\end{acknowledgements}
+
+\appendix
+\section{Hardware experiments in detail}\label{app:hardware}
+
+\paragraph{Tiny instances.} tinyA has $3$ customers and $4$ facilities, tinyB $4$ and $4$, with LP gaps of $20.7$ and $12.8\%$ (\cref{tab:tiny-data}). They were selected, not sampled: among $4{,}000$ random candidates of each size, in which every customer has two cheap facilities (service cost $0$ to $5$, otherwise $20$ to $39$, fixed costs $8$ to $19$), we kept those with a fractional relaxation, an LP gap of at least $5\%$ and at least two facilities left after reduction with the optimum as upper bound ($291$ and $272$ candidates), and took the one with the largest LP gap, for tinyB among those on which the reduction removes no facility. Both have tied optima, three optimal open sets on tinyA and two on tinyB, which raises every model's probability of an optimal sample in the same way. The reduced lists come from NDGR, so the reduced HUBO is the model H-R of the main experiments. Every model's diagonal is normalized by its own range, and all models share the same optimizer: Nelder--Mead on the exact expectation with six random starts at $p=1$ and, at $p=2$, the interpolated $p=1$ angles plus six random starts, at most $300$ iterations each. Before submission, the ideal output distribution of every circuit matched the exact simulation to within $10^{-14}$ in total variation distance. The assignment-free registers also help by their size alone: uniform sampling over our $4$-qubit registers hits an optimum with probability $0.13$ to $0.19$, over the assignment registers with less than $10^{-4}$.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{The two small instances of \cref{sec:results-tiny}: service costs $c_{ij}$ (customers $i$, facilities $j$), fixed costs $f_j$, the optimum and the optimal open sets.}
+\label{tab:tiny-data}
+\begin{tabular}[t]{@{}lrrrr@{}}
+\toprule
+tinyA & $j=1$ & $j=2$ & $j=3$ & $j=4$\\
+\midrule
+$i=1$ & 39 & 21 & 0 & 1\\
+$i=2$ & 34 & 1 & 1 & 39\\
+$i=3$ & 38 & 1 & 37 & 3\\
+$f_j$ & 13 & 14 & 13 & 12\\
+\midrule
+\multicolumn{5}{@{}l@{}}{$\opt=29$: $\{2,3\}$, $\{2,4\}$, $\{3,4\}$}\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}[t]{@{}lrrrr@{}}
+\toprule
+tinyB & $j=1$ & $j=2$ & $j=3$ & $j=4$\\
+\midrule
+$i=1$ & 1 & 36 & 2 & 21\\
+$i=2$ & 33 & 38 & 4 & 0\\
+$i=3$ & 2 & 0 & 35 & 33\\
+$i=4$ & 32 & 5 & 2 & 32\\
+$f_j$ & 15 & 16 & 19 & 9\\
+\midrule
+\multicolumn{5}{@{}l@{}}{$\opt=43$: $\{1,3\}$, $\{2,3\}$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Benchmark instances.} The eight benchmark instances of \cref{tab:ibm} are two ORLIB instances, four generated instances with $m=12$ and two with $m=16$: per family, the largest circuits whose estimated probability of running without a gate error is at least $0.1$ on \texttt{ibm\_fez} and EQE1. Instances repeated in a second run are pooled where the two runs agree ($\dagger$ in \cref{tab:ibm}). The threshold $z\ge3$ is stricter than a Bonferroni correction over the sixteen comparisons per device of \cref{tab:ibm} ($z\ge2.7$ at $5\%$). A Hadamard-only circuit per instance finds no nonuniform measurement bias (distance to uniform within $0.01$ of the shot-noise level, a weak test on $16$ qubits), but such a baseline cannot detect symmetric readout errors.
+
+\paragraph{PIAST-Q.} The interface of PIAST-Q accepts one circuit and at most $200$ shots per job, so every circuit ran as a job of its own, each depth with a bit-order check, between November~30 and December~1, 2026, with about half an hour of billed device time. The transpiler placed each circuit on the ions with the best calibrated gate fidelities, taken from the vendor characterization of November~17 (median M\o{}lmer--S\o{}rensen fidelity $95.9\%$ over the $190$ ion pairs, between $84.0$ and $98.6\%$); on the tiny instances the assignment-free circuits use only pairs with fidelities of at least $96.9\%$, while the assignment QUBO needs all $16$ to $20$ ions. Both bit-order checks (an X gate on the first of three qubits) read back in Qiskit's order, in $197$ and $200$ of $200$ shots, and on the tiny instances the uniform baselines show no readout bias: every bit reads one in $42$ to $59\%$ of the shots.
+
+\FloatBarrier
+
+\bibliographystyle{spmpsci}
+\bibliography{references}
+
+\section*{Statements and Declarations}
+
+\paragraph{Funding} This work is partially supported by the MEF University Scientific Research Projects (BAP) Grant (No: AP045).
+
+\paragraph{Competing interests} The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\paragraph{Author contributions} Evren G{\"u}ney: Conceptualization, Methodology, Software, Formal analysis, Validation, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing, Project administration.
+
+\paragraph{Ethics approval} Not applicable.
+
+\paragraph{Data and code availability} The C\# implementation, the Python scripts for the quantum simulations and the hardware runs, the instance files (including the generated instances and the two small instances of \cref{sec:results-tiny}) and the raw result files that produce every table and figure are available at \url{https://github.com/guneye-academic/QuboUflp}. The classical experiments are regenerated by the \texttt{pipeline} command of the C\# program, one launch profile per experiment, on the instance lists in \texttt{data/}; the quantum simulations by the Python scripts in \texttt{quantum/} from the same exported model files; and every table and figure of \cref{sec:experiments} by the scripts in \texttt{scripts/}. The file \texttt{REPRODUCE.md} in the repository lists every step with its command line, its output files and the tables and figures it produces. Instance files are downloaded from the OR-Library and the UflLib library of discrete location problems; the generated instances carry their optimum, and the K\"orkel--Ghosh instances the current literature values with their sources, in sidecar files. The hardware runs cannot be regenerated; their raw counts, job identifiers and, where recorded, the device calibration are included. All simulations and samplers are seeded. Software: .NET~8 and Gurobi~12.0 for the classical part; Python~3.12 with Qiskit~2.6.0, Qiskit Aer~0.18.0, qiskit-ibm-runtime~0.50.0, \texttt{dwave-samplers}~1.8.0, NumPy~2.5.4 and SciPy~1.18.1 for the quantum part; the PIAST-Q jobs were submitted with \texttt{pcss-qapi}~0.4.1 and \texttt{qiskit-aqt-provider}~2.0.0 under Qiskit~2.4.1. \TODO{Archive the repository release with a persistent identifier (e.g.\ a Zenodo DOI) and cite it here, as MPC requires for datasets.}
+
+\end{document}

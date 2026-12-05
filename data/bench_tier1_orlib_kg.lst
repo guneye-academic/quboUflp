@@ -1,0 +1,20 @@
+# Configuration B reruns: the tier-1 instances whose sparsified lists change under the LP reduction
+# (smoke test: ORLIB and Koerkel-Ghosh; the Gap classes keep identical models, as the limit result predicts).
+data/raw/orlib/cap71.txt
+data/raw/orlib/cap72.txt
+data/raw/orlib/cap73.txt
+data/raw/orlib/cap74.txt
+data/raw/orlib/cap101.txt
+data/raw/orlib/cap102.txt
+data/raw/orlib/cap103.txt
+data/raw/orlib/cap104.txt
+data/raw/orlib/cap131.txt
+data/raw/orlib/cap132.txt
+data/raw/orlib/cap133.txt
+data/raw/orlib/cap134.txt
+data/raw/ufllib/Korkel/250/a/ga250a-1
+data/raw/ufllib/Korkel/250/b/ga250b-1
+data/raw/ufllib/Korkel/250/c/ga250c-1
+data/raw/ufllib/Korkel/500/a/ga500a-1
+data/raw/ufllib/Korkel/500/b/ga500b-1
+data/raw/ufllib/Korkel/500/c/ga500c-1

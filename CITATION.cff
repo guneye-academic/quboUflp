@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or the generated instances, please cite the paper below."
+title: "QuboUflp: assignment-free formulations and exact problem reduction for quantum optimization of the UFLP"
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/guneye-academic/QuboUflp"
+authors:
+  - family-names: "Güney"
+    given-names: "Evren"
+    affiliation: "MEF University"
+keywords:
+  - facility location
+  - QUBO
+  - HUBO
+  - QAOA
+  - problem reduction
+preferred-citation:
+  type: article
+  title: "Assignment-free formulations and exact problem reduction for quantum optimization of the uncapacitated facility location problem"
+  authors:
+    - family-names: "Güney"
+      given-names: "Evren"
+      affiliation: "MEF University"
+  journal: "Mathematical Programming Computation"
+  notes: "Submitted"

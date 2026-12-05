@@ -1,0 +1,52 @@
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\caption{Probability per sample (annealing read or QAOA shot) of an optimal solution, of a solution within $1\%$ of the optimum and of a feasible solution, mean over the instances. Conventions as in \cref{tab:gap}.}
+\label{tab:prob}
+\begin{tabular}{@{}l r r r r r r r r r@{}}
+\toprule
+ & \multicolumn{3}{c}{D-Wave SA} & \multicolumn{3}{c}{PB-SA} & \multicolumn{3}{c}{QAOA, $p=2$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model & P(opt) & P($\le1\%$) & P(feas.) & P(opt) & P($\le1\%$) & P(feas.) & P(opt) & P($\le1\%$) & P(feas.)\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Tiny (8)}}\\
+UA-Q & 0.377 & 0.377 & 0.992 & 0.397 & 0.397 & 0.990 & 0.001 & 0.001 & 0.090\\
+H-Q-Chain & 0.645 & 0.645 & 1.000 & 0.661 & 0.661 & 1.000 & 0.202 & 0.202 & 0.987\\
+H-Q-Ros & 0.689 & 0.689 & 1.000 & 0.688 & 0.688 & 1.000 & 0.312 & 0.312 & 0.997\\
+H-R-Q & 0.809 & 0.809 & 1.000 & 0.809 & 0.809 & 1.000 & 0.769 & 0.769 & 0.999\\
+H & -- & -- & -- & 0.769 & 0.769 & 1.000 & 0.393 & 0.393 & 0.996\\
+H-R & -- & -- & -- & 0.878 & 0.878 & 1.000 & 0.753 & 0.753 & 0.999\\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Small (40)}}\\
+UA-Q & 0.001 & 0.003 & 0.966 & 0.001 & 0.004 & 0.967 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Chain & 0.071 & 0.361 & 1.000 & 0.071 & 0.360 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Ros & 0.020 & 0.139 & 0.992 & 0.019 & 0.136 & 0.991 & 0.001 & 0.021 & 1.000\\
+H-R-Q & 0.104 & 0.402 & 1.000 & 0.101 & 0.403 & 1.000 & 0.005 & 0.018 & 1.000\\
+H & -- & -- & -- & 0.236 & 0.661 & 1.000 & 0.006 & 0.011 & 0.998\\
+H-R & -- & -- & -- & 0.251 & 0.691 & 1.000 & 0.009 & 0.017 & 0.999\\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{ORLIB (12)}}\\
+UA-Q & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Chain & 0.026 & 0.144 & 1.000 & 0.017 & 0.157 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Ros & 0.025 & 0.138 & 1.000 & 0.028 & 0.156 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-R-Q & 0.752 & 0.998 & 1.000 & 0.760 & 0.998 & 1.000 & 0.146 & 0.478 & 1.000\\
+H & -- & -- & -- & 0.647 & 1.000 & 1.000 & 0.000 & 0.021 & 1.000\\
+H-R & -- & -- & -- & 0.930 & 1.000 & 1.000 & 0.155 & 0.500 & 1.000\\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Gap (30)}}\\
+UA-Q & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Chain & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Ros & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-R-Q & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H & -- & -- & -- & 0.000 & 0.001 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-R & -- & -- & -- & 0.000 & 0.001 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{K\"orkel--Ghosh (6)}}\\
+UA-Q & 0.000 & 0.000 & 0.667 & 0.000 & 0.000 & 0.667 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Chain & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-Q-Ros & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-R-Q & 0.000 & 0.000 & 1.000 & 0.000 & 0.000 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H & -- & -- & -- & 0.025 & 0.983 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+H-R & -- & -- & -- & 0.025 & 0.983 & 1.000 & $\sim$ & $\sim$ & $\sim$\\
+\bottomrule
+\end{tabular}
+\end{table}

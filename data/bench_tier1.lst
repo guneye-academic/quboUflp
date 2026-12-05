@@ -1,0 +1,53 @@
+# Tier 1 benchmark: the instance set shared with Li, Hennig, Kochenberger & Glover (2026).
+# ORLIB (uncapacitated reading), 12 instances
+data/raw/orlib/cap71.txt
+data/raw/orlib/cap72.txt
+data/raw/orlib/cap73.txt
+data/raw/orlib/cap74.txt
+data/raw/orlib/cap101.txt
+data/raw/orlib/cap102.txt
+data/raw/orlib/cap103.txt
+data/raw/orlib/cap104.txt
+data/raw/orlib/cap131.txt
+data/raw/orlib/cap132.txt
+data/raw/orlib/cap133.txt
+data/raw/orlib/cap134.txt
+# Kochetov-Ivanenko large duality gap, first 10 of each class (UflLib)
+data/raw/ufllib/CLSA/GapA/332GapAS.txt
+data/raw/ufllib/CLSA/GapA/432GapAS.txt
+data/raw/ufllib/CLSA/GapA/532GapAS.txt
+data/raw/ufllib/CLSA/GapA/632GapAS.txt
+data/raw/ufllib/CLSA/GapA/732GapAS.txt
+data/raw/ufllib/CLSA/GapA/832GapAS.txt
+data/raw/ufllib/CLSA/GapA/932GapAS.txt
+data/raw/ufllib/CLSA/GapA/1032GapAS.txt
+data/raw/ufllib/CLSA/GapA/1132GapAS.txt
+data/raw/ufllib/CLSA/GapA/1232GapAS.txt
+data/raw/ufllib/CLSB/GapB/331GapBS.txt
+data/raw/ufllib/CLSB/GapB/431GapBS.txt
+data/raw/ufllib/CLSB/GapB/531GapBS.txt
+data/raw/ufllib/CLSB/GapB/631GapBS.txt
+data/raw/ufllib/CLSB/GapB/731GapBS.txt
+data/raw/ufllib/CLSB/GapB/831GapBS.txt
+data/raw/ufllib/CLSB/GapB/931GapBS.txt
+data/raw/ufllib/CLSB/GapB/1031GapBS.txt
+data/raw/ufllib/CLSB/GapB/1131GapBS.txt
+data/raw/ufllib/CLSB/GapB/1231GapBS.txt
+data/raw/ufllib/CLSC/333GapCS.txt
+data/raw/ufllib/CLSC/433GapCS.txt
+data/raw/ufllib/CLSC/533GapCS.txt
+data/raw/ufllib/CLSC/633GapCS.txt
+data/raw/ufllib/CLSC/733GapCS.txt
+data/raw/ufllib/CLSC/833GapCS.txt
+data/raw/ufllib/CLSC/933GapCS.txt
+data/raw/ufllib/CLSC/1033GapCS.txt
+data/raw/ufllib/CLSC/1133GapCS.txt
+data/raw/ufllib/CLSC/1233GapCS.txt
+# Koerkel-Ghosh asymmetric (UflLib, simple format, no extension); one of each cost class a/b/c at 250 and 500.
+# The assignment and full-chain models are skipped for these by --maxvars; sparsified and truncated models run.
+data/raw/ufllib/Korkel/250/a/ga250a-1
+data/raw/ufllib/Korkel/250/b/ga250b-1
+data/raw/ufllib/Korkel/250/c/ga250c-1
+data/raw/ufllib/Korkel/500/a/ga500a-1
+data/raw/ufllib/Korkel/500/b/ga500b-1
+data/raw/ufllib/Korkel/500/c/ga500c-1

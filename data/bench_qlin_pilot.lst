@@ -1,0 +1,6 @@
+# PreQLinearize pilot: one instance per family (ORLIB 50x25 and 50x50, Gap-A and Gap-B 100x100, one small hard instance)
+data/raw/orlib/cap101.txt
+data/raw/orlib/cap131.txt
+data/raw/ufllib/CLSA/GapA/332GapAS.txt
+data/raw/ufllib/CLSB/GapB/531GapBS.txt
+data/raw/hard/gapC_n12_m12_k3_s1039.txt

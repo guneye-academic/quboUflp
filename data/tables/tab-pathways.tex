@@ -1,0 +1,35 @@
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Best gap to the optimum (\%) along the two pathways from the assignment QUBO: through the chain quadratization (QUBO path) and through the HUBO itself (HUBO path). The first arrow drops the assignment variables, the second applies the LP reduction. Means over the instances on which all three models of a path have a result (on the K\"orkel--Ghosh instances two for the annealers), so they can differ from \cref{tab:gap}. --: the method cannot take the HUBOs. $\sim$: out of capacity, as in \cref{tab:gap}.}
+\label{tab:pathways}
+\begin{tabular}{@{}l l c c@{}}
+\toprule
+Method & Data set & QUBO path & HUBO path\\
+ & & UA-Q $\to$ H-Q-Chain $\to$ H-R-Q & UA-Q $\to$ H $\to$ H-R\\
+\midrule
+\multirow{5}{*}{Gurobi-Q} & Tiny (8) & 0.00 $\to$ 0.00 $\to$ 0.00 & --\\
+ & Small (40) & 0.00 $\to$ 0.00 $\to$ 0.00 & --\\
+ & ORLIB (12) & 0.00 $\to$ 0.00 $\to$ 0.00 & --\\
+ & Gap (30) & 18.95 $\to$ 0.26 $\to$ 0.26 & --\\
+ & K\"orkel--Ghosh (6) & $\sim$ $\to$ 6.13 $\to$ 5.43 & --\\
+\midrule
+\multirow{5}{*}{D-Wave SA} & Tiny (8) & 0.00 $\to$ 0.00 $\to$ 0.00 & --\\
+ & Small (40) & 22.67 $\to$ 0.94 $\to$ 0.82 & --\\
+ & ORLIB (12) & 46.05 $\to$ 3.73 $\to$ 0.00 & --\\
+ & Gap (30) & 300 $\to$ 103 $\to$ 103 & --\\
+ & K\"orkel--Ghosh (6) & 29.94 $\to$ 25.04 $\to$ 24.64 & --\\
+\midrule
+\multirow{5}{*}{PB-SA} & Tiny (8) & 0.00 $\to$ 0.00 $\to$ 0.00 & 0.00 $\to$ 0.00 $\to$ 0.00\\
+ & Small (40) & 22.48 $\to$ 0.95 $\to$ 1.55 & 22.48 $\to$ 0.00 $\to$ 0.00\\
+ & ORLIB (12) & 45.38 $\to$ 3.54 $\to$ 0.00 & 45.38 $\to$ 0.00 $\to$ 0.00\\
+ & Gap (30) & 299 $\to$ 102 $\to$ 102 & 299 $\to$ 9.37 $\to$ 9.37\\
+ & K\"orkel--Ghosh (6) & 30.96 $\to$ 23.94 $\to$ 23.36 & 30.96 $\to$ 0.02 $\to$ 0.03\\
+\midrule
+\multirow{5}{*}{QAOA, $p=2$} & Tiny (8) & 5.04 $\to$ 0.00 $\to$ 0.00 & 5.04 $\to$ 0.00 $\to$ 0.00\\
+ & Small (40) & $\sim$ $\to$ $\sim$ $\to$ 0.00 & $\sim$ $\to$ 3.54 $\to$ 4.09\\
+ & ORLIB (12) & $\sim$ $\to$ $\sim$ $\to$ 0.00 & $\sim$ $\to$ 0.07 $\to$ 0.00\\
+ & Gap (30) & $\sim$ & $\sim$\\
+ & K\"orkel--Ghosh (6) & $\sim$ & $\sim$\\
+\bottomrule
+\end{tabular}
+\end{table}

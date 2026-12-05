@@ -1,0 +1,6 @@
+numpy>=1.24
+scipy>=1.10
+qiskit>=1.0
+dimod>=0.12
+dwave-samplers>=1.2
+# optional, for the QPU: dwave-system>=1.20

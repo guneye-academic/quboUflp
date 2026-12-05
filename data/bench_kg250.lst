@@ -1,0 +1,5 @@
+# Koerkel-Ghosh asymmetric, the three instances with 250 facilities (one per cost class): H-Q-Ros runs (C1b-6, C2-6, C4-4).
+# At 500 facilities the greedy Rosenberg reduction is out of capacity (its pair work grows about 16-fold).
+data/raw/ufllib/Korkel/250/a/ga250a-1
+data/raw/ufllib/Korkel/250/b/ga250b-1
+data/raw/ufllib/Korkel/250/c/ga250c-1

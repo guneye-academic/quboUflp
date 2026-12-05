@@ -1,0 +1,12 @@
+# QuboUflp binary quadratic model: 5 variables, 1 couplings, offset 227.84499999999997
+# var 0 y2
+# var 1 y3
+# var 2 y5
+# var 3 y6
+# var 4 y7
+0 0 -18.351
+1 1 -24.684
+2 2 -44.251
+3 3 -33.251
+4 4 -59.88800000000001
+2 4 24.244

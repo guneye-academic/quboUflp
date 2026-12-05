@@ -1,0 +1,13 @@
+# Separate environment for the PIAST-Q runs only (PCSS, AQT trapped ions). pcss-qapi and qiskit-aqt-provider need
+# Qiskit 2.4; everything else in the repository uses requirements.txt. Versions as used for the paper (Python 3.12):
+#   python -m venv .venv-piastq
+#   .venv-piastq\Scripts\python.exe -m pip install -r requirements-piastq.txt
+# and pass that interpreter to the PIAST-Q steps:  QuboUflp hardware piastq --part p1 --python .venv-piastq\Scripts\python.exe
+qiskit==2.4.1
+qiskit-aer==0.18.4
+qiskit-aqt-provider==2.0.0
+pcss-qapi==0.4.1
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+matplotlib==3.11.2

@@ -1,0 +1,7 @@
+# Tier 1, heuristics part: Koerkel-Ghosh asymmetric, one instance per cost class at 250 and 500 facilities.
+data/raw/ufllib/Korkel/250/a/ga250a-1
+data/raw/ufllib/Korkel/250/b/ga250b-1
+data/raw/ufllib/Korkel/250/c/ga250c-1
+data/raw/ufllib/Korkel/500/a/ga500a-1
+data/raw/ufllib/Korkel/500/b/ga500b-1
+data/raw/ufllib/Korkel/500/c/ga500c-1

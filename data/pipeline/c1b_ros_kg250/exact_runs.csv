@@ -1,0 +1,13 @@
+instance,n,m,model,kind,status,value,bound,true_cost_of_argmin,seconds,check_passed,value_matches_opt,published_optimum
+ga250a-1,250,250,ilp,reference,TIME_LIMIT,257957,257882.08850748214,257957,300.4213974,false,true,257957
+ga250a-1,250,250,dual_ascent,preprocessing,fixed=0;meanL=141.80;maxL=165,258011,257429,258011,0.7223097,true,false,257957
+ga250a-1,250,250,rosenberg_full,exact,TIME_LIMIT,3266946,-14937716.5,263407,300.5470269,false,false,257957
+ga250a-1,250,250,reduction_linear,preprocessing,facilities=250;meanL=31.32;maxL=45,258011,257429,258011,0.0072209,true,false,257957
+ga250b-1,250,250,ilp,reference,TIME_LIMIT,276690,273624,276690,300.3059611,false,true,276296
+ga250b-1,250,250,dual_ascent,preprocessing,fixed=0;meanL=250.00;maxL=250,276426,272486,276426,1.0042781,false,false,276296
+ga250b-1,250,250,rosenberg_full,exact,TIME_LIMIT,3246605,-14525967,342174,308.2617132,false,false,276296
+ga250b-1,250,250,reduction_linear,preprocessing,facilities=250;meanL=250.00;maxL=250,276426,272486,276426,0.0086805,false,false,276296
+ga250c-1,250,250,ilp,reference,TIME_LIMIT,334135,327465,334135,300.4080475,false,true,334135
+ga250c-1,250,250,dual_ascent,preprocessing,fixed=0;meanL=250.00;maxL=250,335713,320749,335713,1.4266997,true,false,334135
+ga250c-1,250,250,rosenberg_full,exact,TIME_LIMIT,3916833,-13067569,1185080,300.3624442,false,false,334135
+ga250c-1,250,250,reduction_linear,preprocessing,facilities=250;meanL=250.00;maxL=250,335713,320749,335713,0.0060686,true,false,334135

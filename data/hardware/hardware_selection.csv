@@ -1,0 +1,20 @@
+#,family,instance,bundle,qubits,routed_2q_p1_iqm,routed_2q_p1_ibm,worst_esp_p1_iqm,worst_esp_p1_ibm,status,note
+1,ORLIB-16,cap71,data/export/cap71,11,20,24,0.59,0.74,both,also runnable at p=2; solved by the reduction (configuration P)
+2,ORLIB-16,cap72,data/export/cap72,9,12,12,0.68,0.81,both,also runnable at p=2; solved by the reduction (configuration P)
+3,ORLIB-25,cap101,data/export/cap101,16,68,69,0.30,0.48,both,largest deployable instance on both platforms; solved by the reduction
+4,ORLIB-25,cap102,data/export/cap102,13,37,40,0.44,0.65,both,also runnable at p=2; solved by the reduction (configuration P)
+5,gapB-m12,gapB_n12_m12_k3_s1052,data/export/gapB_n12_m12_k3_s1052,10,133,141,0.22,0.42,both,
+6,gapB-m12,gapB_n12_m12_k3_s1057,data/export/gapB_n12_m12_k3_s1057,10,144,149,0.22,0.43,both,
+7,gapC-m12,gapC_n12_m12_k3_s1039,data/export/gapC_n12_m12_k3_s1039,12,146,157,0.20,0.43,both,
+8,gapC-m12,gapC_n12_m12_k3_s1015,data/export/gapC_n12_m12_k3_s1015,12,141,157,0.19,0.38,both,
+9,gapC-m16,gapC_n16_m16_k3_s1005,data/export/gapC_n16_m16_k3_s1005,16,203,239,0.09,0.27,IBM; IQM borderline,IQM just below the 0.10 threshold; kept as 16-qubit gap-C test
+10,gapC-m16,gapC_n16_m16_k3_s1002,data/export/gapC_n16_m16_k3_s1002,16,205,248,0.09,0.25,IBM; IQM borderline,IQM just below the 0.10 threshold; kept as 16-qubit gap-C test
+11,gapB-m16,gapB_n16_m16_k3_s1052,data/export/gapB_n16_m16_k3_s1052,12,89,97,0.28,0.50,both,
+12,gapB-m16,gapB_n16_m16_k3_s1023,data/export/gapB_n16_m16_k3_s1023,11,92,115,0.29,0.48,both,
+13,gapA-m16,gapA_n32_m16_k3_s1004,data/export/gapA_n32_m16_k3_s1004,16,439,538,0.01,0.07,stress test,below the threshold on both platforms; forced choice to test the hardest family
+# Selection rule: among instances runnable on both platforms at p=1 for plain QAOA and Dicke-C (worst-case ESP >= 0.10), the largest per family;
+# otherwise the best worst-case ESP. ESP = (1-eps2)^N2 (1-eps1)^N1 with assumed rates IQM 0.5%/0.1%, IBM Heron 0.3%/0.03%.
+# Routed counts: one layer, Qiskit optimization level 3, best of 3 layouts (scripts/gate_counts_compare.py, data/gate_counts_compare.csv).
+# Removed after review: gapA m=12 s1001 and s1002 (IBM only).
+# IBM scope (budget): cap71 and cap72 excluded on IBM (phase 1: 11 instances, phase 2: 8); kept here for IQM.
+# Dicke-C on cap71 / cap72 is degenerate (K_adm = {m'}: one-configuration class) and is excluded automatically on every platform.

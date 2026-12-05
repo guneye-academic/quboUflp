@@ -1,0 +1,619 @@
+{
+ "backend": "ibm:ibm_fez",
+ "shots": 2000,
+ "circuits": [
+  {
+   "circuit_name": "tinyA|assign_generic|qaoa|p1",
+   "instance": "tinyA",
+   "model": "assign_generic",
+   "variant": "qaoa",
+   "p": 1,
+   "qubits": 16,
+   "angles": [
+    13.435648588644238,
+    2.6773501021146027
+   ],
+   "K": null,
+   "two_qubit_gates": 127,
+   "depth": 106,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|assign_generic|qaoa|p2",
+   "instance": "tinyA",
+   "model": "assign_generic",
+   "variant": "qaoa",
+   "p": 2,
+   "qubits": 16,
+   "angles": [
+    9.914929770050414,
+    28.75947048748493,
+    -0.4900695362720471,
+    2.933596913251936
+   ],
+   "K": null,
+   "two_qubit_gates": 287,
+   "depth": 246,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|assign_exact|qaoa|p1",
+   "instance": "tinyA",
+   "model": "assign_exact",
+   "variant": "qaoa",
+   "p": 1,
+   "qubits": 16,
+   "angles": [
+    13.664859346654422,
+    2.633726247429883
+   ],
+   "K": null,
+   "two_qubit_gates": 127,
+   "depth": 107,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|assign_exact|qaoa|p2",
+   "instance": "tinyA",
+   "model": "assign_exact",
+   "variant": "qaoa",
+   "p": 2,
+   "qubits": 16,
+   "angles": [
+    9.006908631893069,
+    23.75440345239825,
+    -0.5342149900214165,
+    2.884015954108256
+   ],
+   "K": null,
+   "two_qubit_gates": 287,
+   "depth": 246,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|assign_onehot|qaoa_xy|p1",
+   "instance": "tinyA",
+   "model": "assign_onehot",
+   "variant": "qaoa_xy",
+   "p": 1,
+   "qubits": 16,
+   "angles": [
+    -47.260731138615846,
+    0.39617512472443406
+   ],
+   "K": null,
+   "two_qubit_gates": 233,
+   "depth": 259,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|assign_onehot|qaoa_xy|p2",
+   "instance": "tinyA",
+   "model": "assign_onehot",
+   "variant": "qaoa_xy",
+   "p": 2,
+   "qubits": 16,
+   "angles": [
+    -35.7267172106677,
+    -63.00218059652863,
+    0.5328579830133426,
+    0.3057016033210628
+   ],
+   "K": null,
+   "two_qubit_gates": 445,
+   "depth": 415,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|hubo_full|qaoa|p1",
+   "instance": "tinyA",
+   "model": "hubo_full",
+   "variant": "qaoa",
+   "p": 1,
+   "qubits": 4,
+   "angles": [
+    2.0536200060053122,
+    2.7460356909001558
+   ],
+   "K": null,
+   "two_qubit_gates": 24,
+   "depth": 83,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|hubo_full|qaoa|p2",
+   "instance": "tinyA",
+   "model": "hubo_full",
+   "variant": "qaoa",
+   "p": 2,
+   "qubits": 4,
+   "angles": [
+    8.65340006039473,
+    5.380940463699985,
+    2.2781349362326386,
+    2.7028353084807444
+   ],
+   "K": null,
+   "two_qubit_gates": 51,
+   "depth": 166,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|hubo_full|dicke_c|p1",
+   "instance": "tinyA",
+   "model": "hubo_full",
+   "variant": "dicke_c",
+   "p": 1,
+   "qubits": 4,
+   "angles": [
+    4.840143546762647,
+    2.551808337757849
+   ],
+   "K": [
+    2
+   ],
+   "two_qubit_gates": 38,
+   "depth": 125,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|hubo_full|dicke_c|p2",
+   "instance": "tinyA",
+   "model": "hubo_full",
+   "variant": "dicke_c",
+   "p": 2,
+   "qubits": 4,
+   "angles": [
+    -1.480291516972284,
+    4.932553719978509,
+    1.6381279376134272,
+    0.5955318361276396
+   ],
+   "K": [
+    2
+   ],
+   "two_qubit_gates": 76,
+   "depth": 244,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|hubo_sparse|qaoa|p1",
+   "instance": "tinyA",
+   "model": "hubo_sparse",
+   "variant": "qaoa",
+   "p": 1,
+   "qubits": 3,
+   "angles": [
+    2.2132371405331894,
+    2.738073714687277
+   ],
+   "K": null,
+   "two_qubit_gates": 9,
+   "depth": 37,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|hubo_sparse|qaoa|p2",
+   "instance": "tinyA",
+   "model": "hubo_sparse",
+   "variant": "qaoa",
+   "p": 2,
+   "qubits": 3,
+   "angles": [
+    2.011833195716206,
+    7.166465184086356,
+    1.1883193443103215,
+    1.7898987966090891
+   ],
+   "K": null,
+   "two_qubit_gates": 18,
+   "depth": 71,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|quad_full|qaoa|p1",
+   "instance": "tinyA",
+   "model": "quad_full",
+   "variant": "qaoa",
+   "p": 1,
+   "qubits": 7,
+   "angles": [
+    5.755647999249242,
+    2.720674502416612
+   ],
+   "K": null,
+   "two_qubit_gates": 34,
+   "depth": 80,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|quad_full|qaoa|p2",
+   "instance": "tinyA",
+   "model": "quad_full",
+   "variant": "qaoa",
+   "p": 2,
+   "qubits": 7,
+   "angles": [
+    4.414238878852757,
+    8.35674423398187,
+    2.5172885148628295,
+    2.7653232913608674
+   ],
+   "K": null,
+   "two_qubit_gates": 81,
+   "depth": 187,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|assign_generic|qaoa|p1",
+   "instance": "tinyB",
+   "model": "assign_generic",
+   "variant": "qaoa",
+   "p": 1,
+   "qubits": 20,
+   "angles": [
+    17.751080903732017,
+    2.6781362408530134
+   ],
+   "K": null,
+   "two_qubit_gates": 180,
+   "depth": 177,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|assign_generic|qaoa|p2",
+   "instance": "tinyB",
+   "model": "assign_generic",
+   "variant": "qaoa",
+   "p": 2,
+   "qubits": 20,
+   "angles": [
+    12.960678582070383,
+    37.664322293453345,
+    -0.4939285701419149,
+    2.9357570731502625
+   ],
+   "K": null,
+   "two_qubit_gates": 434,
+   "depth": 380,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|assign_exact|qaoa|p1",
+   "instance": "tinyB",
+   "model": "assign_exact",
+   "variant": "qaoa",
+   "p": 1,
+   "qubits": 20,
+   "angles": [
+    18.06176595335959,
+    2.632383128168518
+   ],
+   "K": null,
+   "two_qubit_gates": 180,
+   "depth": 177,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|assign_exact|qaoa|p2",
+   "instance": "tinyB",
+   "model": "assign_exact",
+   "variant": "qaoa",
+   "p": 2,
+   "qubits": 20,
+   "angles": [
+    14.565480578325563,
+    -9.021344909996376,
+    5.164756158075317,
+    0.534558121465637
+   ],
+   "K": null,
+   "two_qubit_gates": 434,
+   "depth": 373,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|assign_onehot|qaoa_xy|p1",
+   "instance": "tinyB",
+   "model": "assign_onehot",
+   "variant": "qaoa_xy",
+   "p": 1,
+   "qubits": 20,
+   "angles": [
+    60.73876502359958,
+    2.721750914128787
+   ],
+   "K": null,
+   "two_qubit_gates": 327,
+   "depth": 310,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|assign_onehot|qaoa_xy|p2",
+   "instance": "tinyB",
+   "model": "assign_onehot",
+   "variant": "qaoa_xy",
+   "p": 2,
+   "qubits": 20,
+   "angles": [
+    43.86497296883502,
+    76.65267564262723,
+    -0.5489744607273053,
+    2.820678472141639
+   ],
+   "K": null,
+   "two_qubit_gates": 638,
+   "depth": 599,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|hubo_full|qaoa|p1",
+   "instance": "tinyB",
+   "model": "hubo_full",
+   "variant": "qaoa",
+   "p": 1,
+   "qubits": 4,
+   "angles": [
+    2.732217309438917,
+    2.7514524896809727
+   ],
+   "K": null,
+   "two_qubit_gates": 26,
+   "depth": 89,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|hubo_full|qaoa|p2",
+   "instance": "tinyB",
+   "model": "hubo_full",
+   "variant": "qaoa",
+   "p": 2,
+   "qubits": 4,
+   "angles": [
+    2.8707123822286844,
+    10.402059797364647,
+    2.753787193157695,
+    -0.17343903354459372
+   ],
+   "K": null,
+   "two_qubit_gates": 53,
+   "depth": 177,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|hubo_full|dicke_c|p1",
+   "instance": "tinyB",
+   "model": "hubo_full",
+   "variant": "dicke_c",
+   "p": 1,
+   "qubits": 4,
+   "angles": [
+    5.074215851112044,
+    2.7510041187119736
+   ],
+   "K": [
+    2
+   ],
+   "two_qubit_gates": 40,
+   "depth": 132,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|hubo_full|dicke_c|p2",
+   "instance": "tinyB",
+   "model": "hubo_full",
+   "variant": "dicke_c",
+   "p": 2,
+   "qubits": 4,
+   "angles": [
+    5.128890770761652,
+    12.23992568305053,
+    2.522619662488427,
+    2.6218183230950243
+   ],
+   "K": [
+    2
+   ],
+   "two_qubit_gates": 80,
+   "depth": 256,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|hubo_sparse|qaoa|p1",
+   "instance": "tinyB",
+   "model": "hubo_sparse",
+   "variant": "qaoa",
+   "p": 1,
+   "qubits": 4,
+   "angles": [
+    2.8103304938777733,
+    2.7257679756935635
+   ],
+   "K": null,
+   "two_qubit_gates": 9,
+   "depth": 41,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|hubo_sparse|qaoa|p2",
+   "instance": "tinyB",
+   "model": "hubo_sparse",
+   "variant": "qaoa",
+   "p": 2,
+   "qubits": 4,
+   "angles": [
+    2.3680998878685147,
+    6.066536581271393,
+    2.6965176691725166,
+    2.958418157150482
+   ],
+   "K": null,
+   "two_qubit_gates": 22,
+   "depth": 84,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|hubo_sparse|dicke_c|p1",
+   "instance": "tinyB",
+   "model": "hubo_sparse",
+   "variant": "dicke_c",
+   "p": 1,
+   "qubits": 4,
+   "angles": [
+    -4.804013667349501,
+    0.44152788031201146
+   ],
+   "K": [
+    2
+   ],
+   "two_qubit_gates": 24,
+   "depth": 67,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|hubo_sparse|dicke_c|p2",
+   "instance": "tinyB",
+   "model": "hubo_sparse",
+   "variant": "dicke_c",
+   "p": 2,
+   "qubits": 4,
+   "angles": [
+    -1.791339573429398,
+    -9.226567508877094,
+    0.659041168452479,
+    0.4634566931731553
+   ],
+   "K": [
+    2
+   ],
+   "two_qubit_gates": 46,
+   "depth": 161,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|quad_full|qaoa|p1",
+   "instance": "tinyB",
+   "model": "quad_full",
+   "variant": "qaoa",
+   "p": 1,
+   "qubits": 7,
+   "angles": [
+    5.8109707308230405,
+    2.7239443363494638
+   ],
+   "K": null,
+   "two_qubit_gates": 43,
+   "depth": 90,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|quad_full|qaoa|p2",
+   "instance": "tinyB",
+   "model": "quad_full",
+   "variant": "qaoa",
+   "p": 2,
+   "qubits": 7,
+   "angles": [
+    4.459916203427497,
+    8.312082095632357,
+    2.519812527040074,
+    -0.37101217326235186
+   ],
+   "K": null,
+   "two_qubit_gates": 91,
+   "depth": 177,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|uniform3|uniform|p0",
+   "instance": "tinyA",
+   "model": "uniform3",
+   "variant": "uniform",
+   "p": 0,
+   "qubits": 3,
+   "angles": [],
+   "K": null,
+   "two_qubit_gates": 0,
+   "depth": 4,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|uniform4|uniform|p0",
+   "instance": "tinyA",
+   "model": "uniform4",
+   "variant": "uniform",
+   "p": 0,
+   "qubits": 4,
+   "angles": [],
+   "K": null,
+   "two_qubit_gates": 0,
+   "depth": 4,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|uniform7|uniform|p0",
+   "instance": "tinyA",
+   "model": "uniform7",
+   "variant": "uniform",
+   "p": 0,
+   "qubits": 7,
+   "angles": [],
+   "K": null,
+   "two_qubit_gates": 0,
+   "depth": 4,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyA|uniform16|uniform|p0",
+   "instance": "tinyA",
+   "model": "uniform16",
+   "variant": "uniform",
+   "p": 0,
+   "qubits": 16,
+   "angles": [],
+   "K": null,
+   "two_qubit_gates": 0,
+   "depth": 4,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|uniform4|uniform|p0",
+   "instance": "tinyB",
+   "model": "uniform4",
+   "variant": "uniform",
+   "p": 0,
+   "qubits": 4,
+   "angles": [],
+   "K": null,
+   "two_qubit_gates": 0,
+   "depth": 4,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|uniform7|uniform|p0",
+   "instance": "tinyB",
+   "model": "uniform7",
+   "variant": "uniform",
+   "p": 0,
+   "qubits": 7,
+   "angles": [],
+   "K": null,
+   "two_qubit_gates": 0,
+   "depth": 4,
+   "shots": 2000
+  },
+  {
+   "circuit_name": "tinyB|uniform20|uniform|p0",
+   "instance": "tinyB",
+   "model": "uniform20",
+   "variant": "uniform",
+   "p": 0,
+   "qubits": 20,
+   "angles": [],
+   "K": null,
+   "two_qubit_gates": 0,
+   "depth": 4,
+   "shots": 2000
+  }
+ ]
+}

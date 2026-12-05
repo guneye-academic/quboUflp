@@ -1,0 +1,6 @@
+instance,model,vars,couplings,range,reads,decoded,best_cost,reference,reference_kind,gap_rel
+euclid_n15_m8_s1,assignment_exact,128,540,1788.7518512499487,10,10,73.579,71.664,OPTIMAL,0.026721924536726838
+euclid_n15_m8_s1,chain_full,83,234,559.218487394959,10,10,71.664,71.664,OPTIMAL,0
+euclid_n15_m8_s1,chain_sparsified,5,1,3.263473380197265,10,10,71.664,71.664,OPTIMAL,0
+euclid_n15_m8_s1,lower_K3_native,8,9,14.78762886597937,10,10,71.664,71.664,OPTIMAL,0
+euclid_n15_m8_s1,upper_K2_native,8,9,10.934439697666775,10,10,72.855,71.664,OPTIMAL,0.01661922304085737

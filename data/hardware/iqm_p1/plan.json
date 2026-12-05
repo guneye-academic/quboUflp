@@ -1,0 +1,581 @@
+{
+ "backend": "module:quantum/backend_lrz.py",
+ "shots": 2000,
+ "circuits": [
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\cap101",
+   "instance": "cap101",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    1.7691007174475865e-06,
+    2.528560223591697
+   ],
+   "expectation": 944440.7343315328,
+   "p_opt": 0.10089033101222186,
+   "shells": [
+    15
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 130,
+   "depth": 188,
+   "circuit_name": "cap101|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\cap101",
+   "instance": "cap101",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    -1.6549944860449795e-06,
+    0.774555460743019
+   ],
+   "expectation": 1666697.3904691692,
+   "p_opt": 0.002260385801699796,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 64,
+   "depth": 147,
+   "circuit_name": "cap101|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\cap101",
+   "instance": "cap101",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "cap101|uniform|p0",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\cap102",
+   "instance": "cap102",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    1.1326472198974376e-06,
+    2.6569290606142677
+   ],
+   "expectation": 1134033.948730634,
+   "p_opt": 0.020962535464051715,
+   "shells": [
+    11
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 77,
+   "depth": 98,
+   "circuit_name": "cap102|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\cap102",
+   "instance": "cap102",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    1.2999029698628302e-06,
+    2.3927482321062215
+   ],
+   "expectation": 1507816.9818478376,
+   "p_opt": 0.0024379424621385746,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 39,
+   "depth": 61,
+   "circuit_name": "cap102|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\cap102",
+   "instance": "cap102",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "cap102|uniform|p0",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapA_n32_m16_k3_s1004",
+   "instance": "gapA_n32_m16_k3_s1004",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    -1.3799581326189895e-05,
+    0.39652708448385066
+   ],
+   "expectation": 180378.16143627136,
+   "p_opt": 0.0006374855282315051,
+   "shells": [
+    5,
+    6
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 441,
+   "depth": 603,
+   "circuit_name": "gapA_n32_m16_k3_s1004|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapA_n32_m16_k3_s1004",
+   "instance": "gapA_n32_m16_k3_s1004",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    -1.2232741248049336e-05,
+    0.4124068715227771
+   ],
+   "expectation": 47519.749097851025,
+   "p_opt": 2.3411808398145093e-05,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 365,
+   "depth": 515,
+   "circuit_name": "gapA_n32_m16_k3_s1004|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapA_n32_m16_k3_s1004",
+   "instance": "gapA_n32_m16_k3_s1004",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "gapA_n32_m16_k3_s1004|uniform|p0",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n12_m12_k3_s1052",
+   "instance": "gapB_n12_m12_k3_s1052",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    -3.066981220232035e-05,
+    0.3586939431322563
+   ],
+   "expectation": 53050.245852170134,
+   "p_opt": 0.034105934886591104,
+   "shells": [
+    5
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 152,
+   "depth": 241,
+   "circuit_name": "gapB_n12_m12_k3_s1052|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n12_m12_k3_s1052",
+   "instance": "gapB_n12_m12_k3_s1052",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    2.3757547326432254e-05,
+    2.6400808540378806
+   ],
+   "expectation": 33708.52626146711,
+   "p_opt": 0.0018749625735637616,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 114,
+   "depth": 221,
+   "circuit_name": "gapB_n12_m12_k3_s1052|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n12_m12_k3_s1052",
+   "instance": "gapB_n12_m12_k3_s1052",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "gapB_n12_m12_k3_s1052|uniform|p0",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n12_m12_k3_s1057",
+   "instance": "gapB_n12_m12_k3_s1057",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    -2.448307381563781e-05,
+    0.40106151334504475
+   ],
+   "expectation": 59453.96374983272,
+   "p_opt": 0.027690374683390962,
+   "shells": [
+    5
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 147,
+   "depth": 247,
+   "circuit_name": "gapB_n12_m12_k3_s1057|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n12_m12_k3_s1057",
+   "instance": "gapB_n12_m12_k3_s1057",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    2.2053715854086017e-05,
+    -0.5802180426773618
+   ],
+   "expectation": 37383.52439236498,
+   "p_opt": 0.0015817362134625307,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 119,
+   "depth": 225,
+   "circuit_name": "gapB_n12_m12_k3_s1057|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n12_m12_k3_s1057",
+   "instance": "gapB_n12_m12_k3_s1057",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "gapB_n12_m12_k3_s1057|uniform|p0",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n16_m16_k3_s1023",
+   "instance": "gapB_n16_m16_k3_s1023",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    2.5529549270342563e-05,
+    1.377027714322158
+   ],
+   "expectation": 81792.62355746157,
+   "p_opt": 0.0016744631369110564,
+   "shells": [
+    7
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 114,
+   "depth": 157,
+   "circuit_name": "gapB_n16_m16_k3_s1023|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n16_m16_k3_s1023",
+   "instance": "gapB_n16_m16_k3_s1023",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    -2.3553254000109695e-05,
+    0.5562210620759083
+   ],
+   "expectation": 43414.3026301117,
+   "p_opt": 0.002424369512147885,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 84,
+   "depth": 144,
+   "circuit_name": "gapB_n16_m16_k3_s1023|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n16_m16_k3_s1023",
+   "instance": "gapB_n16_m16_k3_s1023",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "gapB_n16_m16_k3_s1023|uniform|p0",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n16_m16_k3_s1052",
+   "instance": "gapB_n16_m16_k3_s1052",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    -2.6931545756752572e-05,
+    0.3428375882705794
+   ],
+   "expectation": 90062.96227680623,
+   "p_opt": 0.01746728103727409,
+   "shells": [
+    6
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 124,
+   "depth": 181,
+   "circuit_name": "gapB_n16_m16_k3_s1052|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n16_m16_k3_s1052",
+   "instance": "gapB_n16_m16_k3_s1052",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    2.232928539929119e-05,
+    2.612253066636846
+   ],
+   "expectation": 42893.76861130131,
+   "p_opt": 0.00042000535348660646,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 71,
+   "depth": 117,
+   "circuit_name": "gapB_n16_m16_k3_s1052|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapB_n16_m16_k3_s1052",
+   "instance": "gapB_n16_m16_k3_s1052",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "gapB_n16_m16_k3_s1052|uniform|p0",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n12_m12_k3_s1015",
+   "instance": "gapC_n12_m12_k3_s1015",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    -2.78847769390379e-05,
+    0.26321797622861487
+   ],
+   "expectation": 66897.860092008,
+   "p_opt": 0.0026149396776155905,
+   "shells": [
+    4,
+    5
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 170,
+   "depth": 281,
+   "circuit_name": "gapC_n12_m12_k3_s1015|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n12_m12_k3_s1015",
+   "instance": "gapC_n12_m12_k3_s1015",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    2.399275734459151e-05,
+    2.796037894437226
+   ],
+   "expectation": 27240.892007041526,
+   "p_opt": 0.00043152039461983536,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 123,
+   "depth": 221,
+   "circuit_name": "gapC_n12_m12_k3_s1015|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n12_m12_k3_s1015",
+   "instance": "gapC_n12_m12_k3_s1015",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "gapC_n12_m12_k3_s1015|uniform|p0",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n12_m12_k3_s1039",
+   "instance": "gapC_n12_m12_k3_s1039",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    -3.049320881611386e-05,
+    0.33444203940964173
+   ],
+   "expectation": 64848.95954082638,
+   "p_opt": 0.0018279608647101717,
+   "shells": [
+    4,
+    5
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 158,
+   "depth": 175,
+   "circuit_name": "gapC_n12_m12_k3_s1039|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n12_m12_k3_s1039",
+   "instance": "gapC_n12_m12_k3_s1039",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    2.3043628525283664e-05,
+    2.794207808979546
+   ],
+   "expectation": 27386.919745039395,
+   "p_opt": 0.0004292203617247699,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 121,
+   "depth": 142,
+   "circuit_name": "gapC_n12_m12_k3_s1039|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n12_m12_k3_s1039",
+   "instance": "gapC_n12_m12_k3_s1039",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "gapC_n12_m12_k3_s1039|uniform|p0",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n16_m16_k3_s1002",
+   "instance": "gapC_n16_m16_k3_s1002",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    2.9928024595197395e-05,
+    -0.3195368804542579
+   ],
+   "expectation": 86941.95853064708,
+   "p_opt": 0.0013255353265954233,
+   "shells": [
+    6
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 244,
+   "depth": 305,
+   "circuit_name": "gapC_n16_m16_k3_s1002|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n16_m16_k3_s1002",
+   "instance": "gapC_n16_m16_k3_s1002",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    -2.4502495962326953e-05,
+    0.3501247013341166
+   ],
+   "expectation": 35695.21813889341,
+   "p_opt": 2.6454903408975965e-05,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 179,
+   "depth": 278,
+   "circuit_name": "gapC_n16_m16_k3_s1002|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n16_m16_k3_s1002",
+   "instance": "gapC_n16_m16_k3_s1002",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "gapC_n16_m16_k3_s1002|uniform|p0",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n16_m16_k3_s1005",
+   "instance": "gapC_n16_m16_k3_s1005",
+   "model": "sparsified",
+   "variant": "dicke_cert",
+   "p": 1,
+   "angles": [
+    3.188718823567538e-05,
+    2.8236859197664925
+   ],
+   "expectation": 89801.37228318823,
+   "p_opt": 0.0017701872807449677,
+   "shells": [
+    6
+   ],
+   "warm_c": null,
+   "two_qubit_gates": 248,
+   "depth": 280,
+   "circuit_name": "gapC_n16_m16_k3_s1005|dicke_cert|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n16_m16_k3_s1005",
+   "instance": "gapC_n16_m16_k3_s1005",
+   "model": "sparsified",
+   "variant": "qaoa",
+   "p": 1,
+   "angles": [
+    -2.4864458377419823e-05,
+    0.35213900619951033
+   ],
+   "expectation": 35697.804445260015,
+   "p_opt": 2.5227491508204177e-05,
+   "shells": null,
+   "warm_c": null,
+   "two_qubit_gates": 175,
+   "depth": 192,
+   "circuit_name": "gapC_n16_m16_k3_s1005|qaoa|p1",
+   "shots": 2000
+  },
+  {
+   "bundle": "C:\\Users\\guneye\\source\\repos\\quboUflp\\data\\export\\gapC_n16_m16_k3_s1005",
+   "instance": "gapC_n16_m16_k3_s1005",
+   "variant": "uniform",
+   "p": 0,
+   "angles": [],
+   "shells": null,
+   "two_qubit_gates": 0,
+   "depth": 3,
+   "circuit_name": "gapC_n16_m16_k3_s1005|uniform|p0",
+   "shots": 2000
+  }
+ ]
+}

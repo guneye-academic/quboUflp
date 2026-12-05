@@ -1,0 +1,4 @@
+instance,model,sampler,warm,vars,couplings,reference,reference_kind,reads,sweeps,feasible_rate,p_opt,p_within_1pct,mean_gap,best_cost,best_gap,seconds
+ga250a-1,rosenberg_full,psa,false,208132,678117,257957,published,20,200,1,0,0,0.018608140116375984,261912,0.01533201269979105,238.0130768
+ga250b-1,rosenberg_full,psa,false,208132,678117,276296,published,20,200,1,0,0,0.22888134464487359,330300,0.19545704606653733,243.927148
+ga250c-1,rosenberg_full,psa,false,208132,678117,334135,published,20,200,1,0,0,1.6722281413201252,739906,1.2143923863109223,252.6050725

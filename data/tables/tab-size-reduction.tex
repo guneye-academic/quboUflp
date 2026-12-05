@@ -1,0 +1,25 @@
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Decrease of the model sizes of \cref{tab:size-rq1} under NDGR (\cref{sec:dual}), in percent, computed per instance
+and averaged per family (number of instances in parentheses). For H, the couplings column counts its interaction terms.}
+\label{tab:size-reduction}
+\begin{tabular}{@{}l rr rr rr@{}}
+\toprule
+ & \multicolumn{2}{c}{UA-Q} & \multicolumn{2}{c}{H} & \multicolumn{2}{c}{H-Q-Chain}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Family & var. & coupl. & var. & terms & var. & coupl.\\
+\midrule
+Tiny (8) & 49 & 72 & 29 & 50 & 53 & 70\\
+Small, gap (30) & 75 & 94 & 6 & 8 & 11 & 13\\
+Small, uniform (10) & 25 & 40 & 17 & 28 & 27 & 27\\
+ORLIB-16 (4) & 91 & 99 & 53 & 98 & 99 & $>$99\\
+ORLIB-25 (4) & 94 & 99 & 57 & 99 & 99 & $>$99\\
+ORLIB-50 (4) & 97 & $>$99 & 78 & $>$99 & 99 & $>$99\\
+Gap-A (10) & 89 & 99 & 0 & 0 & 0 & 0\\
+Gap-B (10) & 89 & 99 & 0 & 0 & 0 & 0\\
+Gap-C (10) & 89 & 99 & 0 & 0 & 0 & 0\\
+KG-250 (3) & 29 & 33 & 0 & 29 & 29 & 29\\
+KG-500 (3) & 29 & 33 & 0 & 29 & 29 & 30\\
+\bottomrule
+\end{tabular}
+\end{table}

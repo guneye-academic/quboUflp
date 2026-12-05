@@ -1,0 +1,52 @@
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\caption{Gap to the optimum (\%), mean over the instances: of the best solution found (best), and for Gurobi-Q the certified gap of that solution against its own bound (cert.), for the samplers the mean gap of all feasible samples (mean). Datasets as row groups, number of instances in parentheses. --: the method cannot take the model (a HUBO on a quadratic solver). $\sim$: out of capacity, the model exceeds a memory or qubit limit (on the K\"orkel--Ghosh instances the assignment QUBOs under Gurobi and Rosenberg's quadratization at $500$ facilities; under QAOA every model beyond $22$ qubits). Gurobi-Q: $120$\,s on the small set, $300$\,s otherwise; annealing: $500$, $100$ and $20$ reads on the small set, on ORLIB and Gap, and on the K\"orkel--Ghosh instances; QAOA: $p=2$, exact simulation, $2{,}000$ shots for the best sample.}
+\label{tab:gap}
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+ & \multicolumn{2}{c}{Gurobi-Q} & \multicolumn{2}{c}{D-Wave SA} & \multicolumn{2}{c}{PB-SA} & \multicolumn{2}{c}{QAOA, $p=2$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Model & best & cert. & best & mean & best & mean & best & mean\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Tiny (8)}}\\
+UA-Q & 0.00 & 0.00 & 0.00 & 4.67 & 0.00 & 4.65 & 5.04 & 137\\
+H-Q-Chain & 0.00 & 0.00 & 0.00 & 1.76 & 0.00 & 1.63 & 0.00 & 26.19\\
+H-Q-Ros & 0.00 & 0.00 & 0.00 & 1.35 & 0.00 & 1.37 & 0.00 & 19.08\\
+H-R-Q & 0.00 & 0.00 & 0.00 & 1.15 & 0.00 & 1.22 & 0.00 & 2.67\\
+H & -- & -- & -- & -- & 0.00 & 0.70 & 0.00 & 11.39\\
+H-R & -- & -- & -- & -- & 0.00 & 0.41 & 0.00 & 2.76\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Small (40)}}\\
+UA-Q & 0.00 & 0.00 & 22.67 & 68.76 & 22.48 & 68.78 & $\sim$ & $\sim$\\
+H-Q-Chain & 0.00 & 0.00 & 0.94 & 13.94 & 0.95 & 13.94 & $\sim$ & $\sim$\\
+H-Q-Ros & 0.00 & 0.00 & 0.41 & 23.42 & 0.41 & 23.79 & 0.00 & 273\\
+H-R-Q & 0.00 & 0.00 & 0.82 & 12.96 & 1.55 & 12.97 & 0.00 & 87.66\\
+H & -- & -- & -- & -- & 0.00 & 4.61 & 3.54 & 70.71\\
+H-R & -- & -- & -- & -- & 0.00 & 4.05 & 4.09 & 64.12\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{ORLIB (12)}}\\
+UA-Q & 0.00 & $>$999 & 46.05 & 83.99 & 45.38 & 82.41 & $\sim$ & $\sim$\\
+H-Q-Chain & 0.00 & 0.00 & 3.73 & 6.73 & 3.54 & 6.61 & $\sim$ & $\sim$\\
+H-Q-Ros & 0.00 & 0.00 & 1.56 & 8.08 & 1.47 & 7.75 & $\sim$ & $\sim$\\
+H-R-Q & 0.00 & 0.00 & 0.00 & 0.09 & 0.00 & 0.09 & 0.00 & 2.71\\
+H & -- & -- & -- & -- & 0.00 & 0.06 & 0.07 & 5.36\\
+H-R & -- & -- & -- & -- & 0.00 & 0.01 & 0.00 & 2.11\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Gap (30)}}\\
+UA-Q & 18.95 & $>$999 & 300 & 363 & 299 & 363 & $\sim$ & $\sim$\\
+H-Q-Chain & 0.26 & 3.01 & 103 & 131 & 102 & 131 & $\sim$ & $\sim$\\
+H-Q-Ros & 0.00 & 2.20 & 109 & 289 & 105 & 289 & $\sim$ & $\sim$\\
+H-R-Q & 0.26 & 3.00 & 103 & 131 & 102 & 131 & $\sim$ & $\sim$\\
+H & -- & -- & -- & -- & 9.37 & 26.68 & $\sim$ & $\sim$\\
+H-R & -- & -- & -- & -- & 9.37 & 26.68 & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{K\"orkel--Ghosh (6)}}\\
+UA-Q & $\sim$ & $\sim$ & 29.94 & 32.69 & 30.96 & 32.94 & $\sim$ & $\sim$\\
+H-Q-Chain & 6.13 & $>$999 & 73.02 & 82.89 & 75.64 & 82.33 & $\sim$ & $\sim$\\
+H-Q-Ros & 93.54 & 513 & 49.60 & 66.77 & 47.51 & 63.99 & $\sim$ & $\sim$\\
+H-R-Q & 5.43 & $>$999 & 72.80 & 82.66 & 75.37 & 82.10 & $\sim$ & $\sim$\\
+H & -- & -- & -- & -- & 0.04 & 0.17 & $\sim$ & $\sim$\\
+H-R & -- & -- & -- & -- & 0.04 & 0.17 & $\sim$ & $\sim$\\
+\bottomrule
+\end{tabular}
+\end{table}

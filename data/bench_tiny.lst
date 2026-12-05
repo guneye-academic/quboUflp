@@ -1,0 +1,11 @@
+# The tiny instances: every model of the paper, the assignment QUBO included, fits in 22 qubits (n m + m <= 20).
+# tinyA and tinyB are the two instances of the earlier version; tinyC-tinyH come from the generator (profile TINYGEN,
+# `QuboUflp tinygen --candidates 4000 --seed 2026`), whose candidate log is data/tiny/tinygen_candidates.csv.
+data/tiny/tinyA.txt
+data/tiny/tinyB.txt
+data/tiny/tinyC.txt
+data/tiny/tinyD.txt
+data/tiny/tinyE.txt
+data/tiny/tinyF.txt
+data/tiny/tinyG.txt
+data/tiny/tinyH.txt

@@ -1,0 +1,16 @@
+{
+ "name": "tinyA",
+ "n": 3,
+ "m": 4,
+ "f": [13.0, 14.0, 13.0, 12.0],
+ "c": [
+  [39.0, 21.0, 0.0, 1.0],
+  [34.0, 1.0, 1.0, 39.0],
+  [38.0, 1.0, 37.0, 3.0]
+ ],
+ "opt": 29.0,
+ "opt_set": [1, 2],
+ "lp_bound": 23.0,
+ "integrality_gap_pct": 20.7,
+ "source": "random gap-structured instance (2 cheap facilities per customer, costs 20-39 elsewhere, cheap 0-5, fixed 8-19), search seed 7, candidate index 3202; kept because the integrality gap stays open after the strongest reduction"
+}

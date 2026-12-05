@@ -1,0 +1,982 @@
+[
+ {
+  "job_id": "afa126a9-8633-4bf7-a9d6-7495fdd2074f",
+  "backend": "PIAST-Q",
+  "circuit": "cap102|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:16:20",
+  "plan": "data\\hardware\\piastq_smoke",
+  "calibration_day": null
+ },
+ {
+  "job_id": "cff4ae3f-ca76-4fa3-a0d2-5f31c21bbbc5",
+  "backend": "PIAST-Q",
+  "circuit": "cap102|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:16:20",
+  "plan": "data\\hardware\\piastq_smoke",
+  "calibration_day": null
+ },
+ {
+  "job_id": "4e353bc5-de05-4df3-a989-513a823d0fce",
+  "backend": "PIAST-Q",
+  "circuit": "cap102|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:16:20",
+  "plan": "data\\hardware\\piastq_smoke",
+  "calibration_day": null
+ },
+ {
+  "job_id": "b5cb0503-ac88-4686-a2bc-dc74d7316bed",
+  "backend": "PIAST-Q",
+  "circuit": "check|bitorder",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:16:20",
+  "plan": "data\\hardware\\piastq_smoke",
+  "calibration_day": null
+ },
+ {
+  "job_id": "bffcf65d-0e1a-445a-bb41-20787837952c",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|assign_generic|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:35:17",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "53d9f97c-e3f4-4355-beb1-d79b3db0e8f9",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|assign_generic|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:35:17",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "cd87a33c-d9b3-49a0-a42e-334d2aee7ea2",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|assign_exact|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:35:17",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "a4645839-67d0-4626-9028-d5632c138548",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|assign_exact|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:35:17",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "808d3880-4886-48f6-a686-513b93229eba",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|assign_onehot|qaoa_xy|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:35:17",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "2e4ef0e6-20d4-477e-a1c3-1300b4a48e9c",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|assign_onehot|qaoa_xy|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:35:18",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "28b27e4f-67f1-433f-8e8c-93d9ceeccb08",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|hubo_full|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:35:18",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "266e6570-25d6-4c83-b734-ec6fb50c63d5",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|hubo_full|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:35:18",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "acff3531-9eb0-4a86-8a0b-c7cfddcdd4ae",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|hubo_full|dicke_c|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:44:59",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "da80d77d-7438-4bc6-83d8-e27b118bc49f",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|hubo_full|dicke_c|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:44:59",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "ad3f84cc-5bdb-4b4f-a577-b4598e3fb68e",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|hubo_sparse|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:44:59",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "24fde0a8-4782-4c63-ba76-e19a1326a8e0",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|hubo_sparse|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:44:59",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "96296bd0-d637-4199-aaa6-7e539a04b9b0",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|quad_full|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:44:59",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "4cf5550b-063e-4335-a21d-e843f999f690",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|quad_full|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:44:59",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "f4f0153b-75a6-49c4-b30e-0445b1c65377",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|assign_generic|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:44:59",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "189c93dd-ab40-4fc9-8832-19008e012b9f",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|assign_generic|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:44:59",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "e751aaca-2fd9-4de7-bf89-3dec685898cf",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|assign_exact|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:55:53",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "c2d21450-7f8e-41f1-829f-dfb9ad4a39d5",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|assign_exact|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:55:53",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "e80b1a6c-cf2b-47bd-9b89-7493b611f154",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|assign_onehot|qaoa_xy|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:55:53",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "a98caf5b-8cae-40b3-913f-ac2ab003e165",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|assign_onehot|qaoa_xy|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:55:53",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "0c1881fc-4c6f-400d-92b2-fafbb7c9e12a",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|hubo_full|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:55:53",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "eba25feb-1b40-4dc5-bd3a-0082aa4c229c",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|hubo_full|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:55:53",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "f476cba3-a9bb-43c5-8836-2acd46c5ccb7",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|hubo_full|dicke_c|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:55:53",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "b0a2959c-a355-4eee-b511-3335f0740741",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|hubo_full|dicke_c|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-11-30 16:55:54",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "433ca6e0-aaa9-4764-9eb8-85ea69a1d66e",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|hubo_sparse|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:13:56",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "92703017-4850-4fb4-80a1-b3288dd399ff",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|hubo_sparse|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:13:57",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "b1e35441-4b73-4720-864a-c1c524489a26",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|hubo_sparse|dicke_c|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:13:57",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "24d8657f-0ae0-4623-b848-bc1bab1b2f1a",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|hubo_sparse|dicke_c|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:13:57",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "38902999-1cca-416a-bbb1-73fe09ba5357",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|quad_full|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:13:57",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "c9745797-ef05-46ea-9c15-9f8fe689ef2b",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|quad_full|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:13:57",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "52bbc4b3-8e9b-489c-92b8-7051cfa0e174",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|uniform3|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:13:57",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "7844245e-771d-436b-a2a3-3753a0dffaca",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|uniform4|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:13:57",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "897fbe26-f357-4680-a15a-b194e0f2da88",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|uniform7|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:23:38",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "266e9afe-8f86-4ce0-8e1b-798cb80d4fd5",
+  "backend": "PIAST-Q",
+  "circuit": "tinyA|uniform16|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:23:38",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "e92fd53e-605a-47c9-9fc7-039d62647a98",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|uniform4|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:23:38",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "cbb58de1-fc2c-452f-9cd7-a43c2a896416",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|uniform7|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:23:38",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "9c0248ed-2617-4e1c-b4ca-34d8c2a1e225",
+  "backend": "PIAST-Q",
+  "circuit": "tinyB|uniform20|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:23:39",
+  "plan": "data\\tiny\\tiny_piastq",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "67ba8d85-8bcb-4fd1-88f8-25203b739ae7",
+  "backend": "PIAST-Q",
+  "circuit": "cap101|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:36:37",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "572ec82c-2841-488c-b4fb-1f0135e201b2",
+  "backend": "PIAST-Q",
+  "circuit": "cap101|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:36:37",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "6f27ec24-21d0-4be3-a8b3-80cccf4b53d1",
+  "backend": "PIAST-Q",
+  "circuit": "cap101|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:36:37",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "c17efa68-2e63-49dd-9ac2-53e5890aa41b",
+  "backend": "PIAST-Q",
+  "circuit": "cap102|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:36:37",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "a826e5cb-e41e-4822-893a-a577d27e80d1",
+  "backend": "PIAST-Q",
+  "circuit": "cap102|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:36:37",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "9fcf9d39-a541-40f3-b2d5-716060340d5e",
+  "backend": "PIAST-Q",
+  "circuit": "cap102|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:36:37",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "2df6fe81-67b0-4ed3-a826-6554c0c9571c",
+  "backend": "PIAST-Q",
+  "circuit": "gapA_n32_m16_k3_s1004|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:36:38",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "2d1f2fd6-892e-4ed5-a369-473e134cf839",
+  "backend": "PIAST-Q",
+  "circuit": "gapA_n32_m16_k3_s1004|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:36:38",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "7f931de1-a1e8-4b63-8b53-9084a19c8330",
+  "backend": "PIAST-Q",
+  "circuit": "gapA_n32_m16_k3_s1004|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:49:39",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "f4916041-c91d-486a-804e-dcb5d00b2311",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n12_m12_k3_s1052|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:49:39",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "b2273993-b79f-4fcd-8252-63372e2e24fb",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n12_m12_k3_s1052|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:49:39",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "3a7a22bc-dc46-4a04-98e1-a28ec454f09a",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n12_m12_k3_s1052|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:49:39",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "a752bf06-f5c8-43f1-9f0a-77e9401bf3f3",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n12_m12_k3_s1057|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:49:39",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "69e26961-7974-4dc2-8198-ba13d3a1eb22",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n12_m12_k3_s1057|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:49:39",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "cad0da8e-265d-42a6-b2ab-dabcb5f180c9",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n12_m12_k3_s1057|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:49:40",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "5e1b724a-19c4-469c-84d4-056e95adb95d",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n16_m16_k3_s1023|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 10:49:40",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "67055b8b-5257-47f7-8e3c-98772831af0d",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n16_m16_k3_s1023|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:21:40",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "3e8ba299-eff6-44b4-a5e1-3f6008b9e7a4",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n16_m16_k3_s1023|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:21:40",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "348b4059-01e9-460f-a48c-d9bbe5335e03",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n16_m16_k3_s1052|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:21:40",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "562afaf3-a026-4bb7-bde8-e17bbbc3f591",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n16_m16_k3_s1052|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:21:41",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "dfeab72d-070f-40ee-a771-66eed05bf840",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n16_m16_k3_s1052|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:21:41",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "a50ff4a7-4e70-4542-8c02-9b127afa4ca7",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n12_m12_k3_s1015|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:21:41",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "c35996e6-2d59-45fb-8566-b84820aa544e",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n12_m12_k3_s1015|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:21:41",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "a00b036c-884f-4c22-81d8-8611455f4aaf",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n12_m12_k3_s1015|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:21:41",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "7bb9f43d-7fcc-486b-bdf6-cc04f64d36e3",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n12_m12_k3_s1039|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:31:52",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "69757551-51bd-455f-b463-0e2a472d9ca5",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n12_m12_k3_s1039|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:31:52",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "5ad70971-bfc2-4df6-90a0-8882fdcd09cd",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n12_m12_k3_s1039|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:31:52",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "41fc4fb2-5d55-4af4-9f21-26922bd41a67",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n16_m16_k3_s1002|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:31:52",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "29f2609e-db1b-4598-abdf-ef9b28adac7d",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n16_m16_k3_s1002|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:31:52",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "05e45048-3a07-487c-9ea5-09b65ec233f7",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n16_m16_k3_s1002|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:31:52",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "5553420a-2e13-444e-ba90-5965f476d5a3",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n16_m16_k3_s1005|dicke_cert|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:31:53",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "768982ce-fe31-477b-8918-e201f7a2cdce",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n16_m16_k3_s1005|qaoa|p1",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:31:53",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "87584cc0-0b48-4b37-ba96-110fa311cf84",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n16_m16_k3_s1005|uniform|p0",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:42:38",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "c4608295-61ad-472b-b780-02644c28bf61",
+  "backend": "PIAST-Q",
+  "circuit": "check|bitorder",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 11:42:38",
+  "plan": "data\\hardware\\piastq_p1",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "81a11d78-5cba-4ae1-8402-25c6d9b1f82d",
+  "backend": "PIAST-Q",
+  "circuit": "cap101|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:20:26",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "80a72d14-c2ee-4a3d-8d1c-fe5e58d49def",
+  "backend": "PIAST-Q",
+  "circuit": "cap101|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:20:26",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "707d0955-925d-458a-a39b-0205d1289ccb",
+  "backend": "PIAST-Q",
+  "circuit": "cap102|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:20:26",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "16bb7ce2-4496-452e-a3a9-f37f7e80e0b1",
+  "backend": "PIAST-Q",
+  "circuit": "cap102|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:20:26",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "d0bc7cd9-79cc-4992-8940-ba76f000d0d4",
+  "backend": "PIAST-Q",
+  "circuit": "gapA_n32_m16_k3_s1004|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:20:27",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "8bc84999-53a6-4ed5-bc33-f0a8b84f7905",
+  "backend": "PIAST-Q",
+  "circuit": "gapA_n32_m16_k3_s1004|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:20:27",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "6c427f01-8d09-4b93-b95c-ebf40824db99",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n12_m12_k3_s1052|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:20:27",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "3844082a-6d5d-4c60-86d6-aeaad3757689",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n12_m12_k3_s1052|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:20:27",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "14d9f951-754f-4cb6-b2ed-028f50f661c3",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n12_m12_k3_s1057|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:34:58",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "3bf8f381-74b8-433d-802f-74141a0a26a1",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n12_m12_k3_s1057|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:34:58",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "28e8ace0-b3bf-416c-9dfc-f226168dd161",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n16_m16_k3_s1023|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:34:59",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "6c31efa2-6732-409c-bbe0-ad65d030142c",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n16_m16_k3_s1023|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:34:59",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "2e97c757-4499-423f-9cc7-9c8d6bb10740",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n16_m16_k3_s1052|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:34:59",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "32e2de40-92e0-4c9a-8b43-32051e317dc5",
+  "backend": "PIAST-Q",
+  "circuit": "gapB_n16_m16_k3_s1052|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:34:59",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "ca6e04ea-deb6-4a24-b574-536f2077fe86",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n12_m12_k3_s1015|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:34:59",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "78dff090-5b11-41ec-8b03-6cd7b403d968",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n12_m12_k3_s1015|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:34:59",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "5e646d8b-e292-4598-a2ad-d2a8f2103b13",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n12_m12_k3_s1039|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:46:08",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "c41b5f64-bd5b-4706-9252-92d6bd68ba80",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n12_m12_k3_s1039|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:46:08",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "aff1a134-9b92-4e8d-a510-e4df63243ea2",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n16_m16_k3_s1002|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:46:09",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "bc23cf74-34c1-497e-9ed7-59d227f56837",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n16_m16_k3_s1002|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:46:09",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "b808fd6d-bc06-4307-b4b5-8ae49ccd94c9",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n16_m16_k3_s1005|dicke_cert|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:46:09",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "191a2dec-687b-43e7-a410-59ebba009a1d",
+  "backend": "PIAST-Q",
+  "circuit": "gapC_n16_m16_k3_s1005|qaoa|p2",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:46:09",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ },
+ {
+  "job_id": "84c6410e-4180-4e1a-9871-8f8a8fc1a068",
+  "backend": "PIAST-Q",
+  "circuit": "check|bitorder",
+  "chunk": 0,
+  "shots": 200,
+  "submitted": "2026-12-01 12:46:09",
+  "plan": "data\\hardware\\piastq_p2",
+  "calibration_day": "2026-11-17"
+ }
+]

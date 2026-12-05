@@ -1,0 +1,5 @@
+instance,model,sampler,warm,vars,couplings,reference,reference_kind,reads,sweeps,feasible_rate,p_opt,p_within_1pct,mean_gap,best_cost,best_gap,seconds
+ga250a-1,assignment_exact_reduced,psa,false,8081,130207,257957,published,20,200,1,0,0,0.11089716503138121,285088,0.10517644413603817,8.2123653
+ga250b-1,assignment_exact_reduced,psa,false,62750,7843750,276296,published,20,200,1,0,0,0.3882799606219417,375228,0.358065263340765,869.2727508
+ga250c-1,assignment_exact_reduced,psa,false,62750,7843750,334135,published,20,200,0,0,0,NaN,Infinity,Infinity,863.9984659
+ga500a-1,assignment_exact_reduced,psa,false,29846,893662,511383,best_known,20,200,1,0,0,0.11479683524872748,567700,0.11012685208542325,77.1026514

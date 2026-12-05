@@ -1,0 +1,11 @@
+# Python packages used for the paper (Python 3.12). Install with:  python -m pip install -r requirements.txt
+numpy==2.5.4
+scipy==1.18.1
+qiskit==2.6.0
+qiskit-aer==0.18.0
+qiskit-ibm-runtime==0.50.0   # IBM hardware steps only
+dwave-samplers==1.8.0        # simulated annealing (classical)
+dimod>=0.12
+pandas>=2.0                  # tables and hardware analysis
+matplotlib>=3.8              # figures
+openpyxl>=3.1                # summary workbook written by scripts/summary_tables.py

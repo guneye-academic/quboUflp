@@ -1,0 +1,9 @@
+instance,model,sampler,warm,vars,couplings,reference,reference_kind,reads,sweeps,feasible_rate,p_opt,p_within_1pct,mean_gap,best_cost,best_gap,seconds
+tinyA,chain_sparsified,sa,False,3,3,29,published,500,1000,1.0,0.994,0.994,0.002206896551724138,29.0,0.0,0.024872599984519184
+tinyB,chain_sparsified,sa,False,4,4,43,published,500,1000,1.0,0.748,0.748,0.023813953488372088,43.0,0.0,0.03498320002108812
+tinyC,chain_sparsified,sa,False,3,3,41,published,500,1000,1.0,0.748,0.748,0.007804878048780488,41.0,0.0,0.021647299989126623
+tinyD,chain_sparsified,sa,False,2,1,42,published,500,1000,1.0,0.618,0.618,0.01819047619047619,42.0,0.0,0.0168666000245139
+tinyE,chain_sparsified,sa,False,2,1,33,published,500,1000,1.0,0.97,0.97,0.003636363636363636,33.0,0.0,0.016862699994817376
+tinyF,chain_sparsified,sa,False,3,3,42,published,500,1000,1.0,0.992,0.992,0.002952380952380952,42.0,0.0,0.02377700002398342
+tinyG,chain_sparsified,sa,False,3,3,43,published,500,1000,1.0,0.43,0.43,0.014651162790697673,43.0,0.0,0.02362689998699352
+tinyH,chain_sparsified,sa,False,2,1,36,published,500,1000,1.0,0.976,0.976,0.018444444444444447,36.0,0.0,0.017197499983012676

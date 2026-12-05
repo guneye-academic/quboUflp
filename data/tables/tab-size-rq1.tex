@@ -1,0 +1,27 @@
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Model sizes without reduction, mean per family (number of instances in parentheses): variables and couplings of
+the assignment QUBO (UA-Q), the HUBO (H) and its chain quadratization (H-Q-Chain). For H, the couplings column counts its
+interaction terms, the distinct monomials of degree at least two. No model needs slack variables, so UA-Q has exactly the
+variables of the integer program \eqref{eq:ip}.}
+\label{tab:size-rq1}
+\begin{tabular}{@{}l rr rr rr@{}}
+\toprule
+ & \multicolumn{2}{c}{UA-Q} & \multicolumn{2}{c}{H} & \multicolumn{2}{c}{H-Q-Chain}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Family & var. & coupl. & var. & terms & var. & coupl.\\
+\midrule
+Tiny (8) & 18 & 36 & 4 & 5 & 7 & 12\\
+Small, gap (30) & 281 & 2{,}075 & 14 & 31 & 33 & 75\\
+Small, uniform (10) & 414 & 3{,}112 & 14 & 314 & 330 & 972\\
+ORLIB-16 (4) & 816 & 6{,}800 & 16 & 211 & 666 & 1{,}969\\
+ORLIB-25 (4) & 1{,}275 & 16{,}250 & 25 & 512 & 1{,}125 & 3{,}329\\
+ORLIB-50 (4) & 2{,}550 & 63{,}750 & 50 & 1{,}601 & 2{,}400 & 7{,}096\\
+Gap-A (10) & 10{,}100 & 505{,}000 & 100 & 417 & 900 & 2{,}499\\
+Gap-B (10) & 10{,}100 & 505{,}000 & 100 & 399 & 900 & 2{,}499\\
+Gap-C (10) & 10{,}100 & 505{,}000 & 100 & 418 & 900 & 2{,}499\\
+KG-250 (3) & 62{,}750 & 7{,}843{,}750 & 250 & 54{,}803 & 61{,}966 & 185{,}397\\
+KG-500 (3) & 250{,}500 & 62{,}625{,}000 & 500 & 195{,}745 & 248{,}874 & 745{,}620\\
+\bottomrule
+\end{tabular}
+\end{table}

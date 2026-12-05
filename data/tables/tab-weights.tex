@@ -1,0 +1,37 @@
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\caption{The assignment QUBO with three penalty rules: the generic weight of~\citep{broesamle2026location} (UA-Q-Gen), the rule $P=0.5\,\opt$ of~\citep{li2026uflp} (UA-Q-Opt) and the exact weights of \cref{thm:xy} (UA-Q-Exact, the model UA-Q of \cref{tab:gap,tab:prob}). Conventions as in \cref{tab:gap}.}
+\label{tab:weights}
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+ & \multicolumn{2}{c}{Gurobi-Q} & \multicolumn{2}{c}{D-Wave SA} & \multicolumn{2}{c}{PB-SA} & \multicolumn{2}{c}{QAOA, $p=2$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Model & best & cert. & best & mean & best & mean & best & mean\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Tiny (8)}}\\
+UA-Q-Gen & 0.00 & 0.00 & 0.00 & 127 & 0.00 & 127 & 3.26 & 181\\
+UA-Q-Opt & 0.00 & 0.00 & 0.00 & 2.22 & 0.00 & 2.14 & 1.17 & 92.81\\
+UA-Q-Exact & 0.00 & 0.00 & 0.00 & 4.67 & 0.00 & 4.65 & 5.04 & 137\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Small (40)}}\\
+UA-Q-Gen & 0.00 & 0.00 & 1{,}332 & 2{,}123 & 1{,}295 & 2{,}123 & $\sim$ & $\sim$\\
+UA-Q-Opt & 0.00 & 0.00 & 34.21 & 87.35 & 33.68 & 87.24 & $\sim$ & $\sim$\\
+UA-Q-Exact & 0.00 & 0.00 & 22.67 & 68.76 & 22.48 & 68.78 & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{ORLIB (12)}}\\
+UA-Q-Gen & 0.00 & $>$999 & 120 & 212 & 129 & 206 & $\sim$ & $\sim$\\
+UA-Q-Opt & 0.00 & $>$999 & 80.96 & 117 & 82.89 & 117 & $\sim$ & $\sim$\\
+UA-Q-Exact & 0.00 & $>$999 & 46.05 & 83.99 & 45.38 & 82.41 & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Gap (30)}}\\
+UA-Q-Gen & 8.57 & $>$999 & 8{,}115 & 8{,}890 & 8{,}094 & 8{,}869 & $\sim$ & $\sim$\\
+UA-Q-Opt & 0.28 & 5.67 & 247 & 304 & 246 & 304 & $\sim$ & $\sim$\\
+UA-Q-Exact & 18.95 & $>$999 & 300 & 363 & 299 & 363 & $\sim$ & $\sim$\\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{K\"orkel--Ghosh (6)}}\\
+UA-Q-Gen & $\sim$ & $\sim$ & 354 & 366 & 349 & 367 & $\sim$ & $\sim$\\
+UA-Q-Opt & $\sim$ & $\sim$ & 272 & 285 & 264 & 287 & $\sim$ & $\sim$\\
+UA-Q-Exact & $\sim$ & $\sim$ & 29.94 & 32.69 & 30.96 & 32.94 & $\sim$ & $\sim$\\
+\bottomrule
+\end{tabular}
+\end{table}
