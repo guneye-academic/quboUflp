@@ -65,8 +65,9 @@ QuboUflp/
 
 ## Requirements
 
-Level A: Python 3.12 and `requirements.txt` (Qiskit >= 2.4 to read the archived circuit files). Level B, in addition:
-.NET 8 SDK and Gurobi 12.0 with a licence (`GUROBI_HOME` set). Level C: accounts on the quantum devices
+Level A: Python 3.12 and `requirements.txt` (Qiskit >= 2.4 to read the archived circuit files); about 0.6 GB of disk
+with the Python environment. Level B, in addition: .NET 8 SDK and Gurobi 12.0 with a licence (`GUROBI_HOME` set), and
+3.2 GB for the exported models. Level C: accounts on the quantum devices
 (REPRODUCE.md, Section 5). Every random draw takes an explicit seed; CSV files are written in the invariant culture.
 
 ## Licence and citation

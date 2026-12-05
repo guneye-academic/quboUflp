@@ -29,6 +29,19 @@ Windows 11 laptop (Intel Core i7, 2.88 GHz, 16 GB RAM) with Gurobi at its defaul
 | .NET SDK | 8 | Level B (the C# program: instances, models, reduction, Gurobi, PB-SA, exports) |
 | Gurobi | 12.0 with a licence, `GUROBI_HOME` set (the installer sets it) | Level B |
 
+Disk space, measured on a fresh clone (Windows, December 2026):
+
+| Part | Size |
+|---|---|
+| repository (clone, including the git history, after `level-a`) | about 40 MB |
+| Python environment `.venv` from `requirements.txt` | 0.53 GB |
+| instances fetched by `reproduce.py fetch` (`data/raw/`, including the cached archives) | 24 MB |
+| **Level A in total** (clone, `.venv`, fetched instances) | **0.59 GB** |
+| Level B, in addition: model bundles exported by the pipeline (`data/export/`) | 3.2 GB |
+
+Level B also needs the .NET 8 SDK and Gurobi, installed outside the repository; the PIAST-Q runs need a second Python environment
+(`requirements-piastq.txt`).
+
 ```bat
 :: Python environment (once)
 python -m venv .venv
