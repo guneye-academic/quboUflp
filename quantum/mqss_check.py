@@ -1,7 +1,8 @@
 """Check the access to the IQM devices at LRZ through the MQSS Qiskit adapter (pip install mqss-qiskit).
 
 The token comes from the Munich Quantum Portal (https://portal.quantum.lrz.de) and is read, as by backend_lrz.py, from
-<repos>/_secrets/iqm.json ({"token": "..."}, outside the repository), else from the environment variable MQSS_TOKEN;
+<repos>/_secrets/iqm_quantum.json (or iqm.json; field "apikey" or "token", outside the repository), else from the
+environment variable MQSS_TOKEN;
 never from a file in the repository or from the command line:
 
     python quantum/mqss_check.py                             list the backends -> data/hardware/iqm_backends.json
@@ -46,7 +47,7 @@ def main():
     a = ap.parse_args()
 
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from backend_lrz import adapter as make_adapter          # the token from _secrets/iqm.json or MQSS_TOKEN
+    from backend_lrz import adapter as make_adapter          # the token from _secrets/iqm_quantum.json or MQSS_TOKEN
     adapter = make_adapter()
 
     online = {b.name for b in adapter.backends(online=True)}
