@@ -35,19 +35,20 @@ def main():
     # no theorem numbers in the figure: the caption names the theorems, so renumbering cannot make it stale
     style = {"assignment": ("Assignment QUBO, exact weights", "#606060", "o"),
              "quadratized": ("Quadratized model, exact weights", "#2c7fb8", "s")}
-    fig, ax = plt.subplots(figsize=(7.0, 3.8))
+    fig, ax = plt.subplots(figsize=(3.4, 3.0))     # half the text width, beside coef_range.py's panel (b)
     for model, (lab, col, mk) in style.items():
         agg = c[c.model == model].groupby("dev").infeasible.mean() * 100
-        ax.plot(agg.index, agg.values, marker=mk, color=col, lw=1.8, ms=6, label=lab)
+        ax.plot(agg.index, agg.values, marker=mk, color=col, lw=1.5, ms=5, label=lab)
         print(f"[lambda-chart] {model:12s} % infeasible by lambda: " +
               ", ".join(f"{1 + x / 100:.2f}:{v:.1f}" for x, v in agg.items()))
     ax.axvline(0, color="black", lw=0.8, ls=":")
-    ax.text(1.5, 30, "theorem's\nweight", fontsize=8, va="center")
-    ax.set_xlabel("deviation of the penalty weights from the theorem's value (%)")
-    ax.set_ylabel("instances with an infeasible\nQUBO minimizer (%)")
+    ax.text(2.5, 12, "theorem's\nweight", fontsize=8, va="center")
+    ax.set_xlabel("deviation from the theorem's weights (%)", fontsize=9)
+    ax.set_ylabel("instances with an infeasible\nQUBO minimizer (%)", fontsize=9)
     ax.set_ylim(-2, 50)
-    ax.legend(fontsize=8, loc="upper right", frameon=False, title=f"{len(common)} instances, each solved to optimality",
-              title_fontsize=7.5)
+    ax.tick_params(labelsize=8)
+    ax.legend(fontsize=7.5, loc="upper right", frameon=False, title=f"{len(common)} instances, each solved to optimality",
+              title_fontsize=7, labels=["Assignment QUBO", "Quadratized model"])
     fig.tight_layout()
     out = os.path.join(ROOT, "figures", "lambda_scan.pdf")
     os.makedirs(os.path.dirname(out), exist_ok=True)

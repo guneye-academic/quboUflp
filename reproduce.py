@@ -19,7 +19,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 TABLES = [
     ("scripts/size_table.py", "model sizes without and with reduction (tab:size-rq1, tab:size-reduction)"),
     ("scripts/summary_tables.py", "solution quality (tab:gap, tab:prob, tab:pathways, tab:reduction-effect, tab:weights)"),
-    ("scripts/lambda_chart.py", "penalty scan (fig:lambda)"),
+    ("scripts/lambda_chart.py", "penalty scan (fig:lambda, panel a)"),
+    ("scripts/coef_range.py", "coefficient ranges of the QUBO models (fig:lambda, panel b)"),
     ("scripts/depth_plot.py", "QAOA depth (fig:depth)"),
     ("scripts/hardware_results.py", "consolidated hardware results (data/hardware/hardware_results.csv)"),
     ("scripts/hardware_tables.py", "hardware tables (tab:tiny-resources, tab:tiny-quality, tab:hw-resources, tab:ibm)"),

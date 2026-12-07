@@ -106,7 +106,8 @@ run the two halves.
 |---|---|---|
 | `scripts/size_table.py` | tab:size-rq1, tab:size-reduction | `data/size_table.csv` |
 | `scripts/summary_tables.py` | tab:gap, tab:prob, tab:pathways, tab:reduction-effect, tab:weights (and the workbook `summary_by_dataset.xlsx`) | `data/pipeline/*`, `data/qaoa_models_runs.csv` |
-| `scripts/lambda_chart.py` | fig:lambda | `data/lambda_scan.csv` |
+| `scripts/lambda_chart.py` | fig:lambda, panel (a) | `data/lambda_scan.csv` |
+| `scripts/coef_range.py` | fig:lambda, panel (b), and the coefficient ranges quoted in Section 5.6.2 | `precision_ratio` in `data/pipeline/*/model_sizes.csv` |
 | `scripts/depth_plot.py` | fig:depth | `data/qaoa_depth_p6.csv` |
 | `scripts/hardware_results.py` | `data/hardware/hardware_results.csv` | the analyses of every hardware run in `data/hardware/` |
 | `scripts/hardware_tables.py` | tab:tiny-resources, tab:tiny-quality, tab:hw-resources, tab:ibm | `hardware_results.csv`, `data/tiny/tiny_*/` |

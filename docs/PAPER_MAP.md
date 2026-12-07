@@ -15,7 +15,8 @@ REPRODUCE.md (Level B, Section 4; hardware, Section 5).
 | tab:design | data sets x methods | by hand | - | - |
 | tab:size-rq1, tab:size-reduction | model sizes, reduction (%) | `scripts/size_table.py` | `data/size_table.csv` | verified |
 | tab:gap, tab:prob, tab:pathways, tab:reduction-effect, tab:weights | solution quality | `scripts/summary_tables.py` | `data/pipeline/{c1a_ilp, c1b_*, c2_dsa_*, c4_psa_*, final_heur_*, final_small_*}`, `data/qaoa_models_runs.csv` | verified |
-| fig:lambda | penalty scan | `scripts/lambda_chart.py` | `data/lambda_scan.csv` | redrawn |
+| fig:lambda (a) | penalty scan | `scripts/lambda_chart.py` | `data/lambda_scan.csv` | redrawn |
+| fig:lambda (b) | coefficient range log2(rho) per set and QUBO model | `scripts/coef_range.py` | `precision_ratio` in `data/pipeline/*/model_sizes.csv` | redrawn |
 | fig:depth | QAOA depth | `scripts/depth_plot.py` | `data/qaoa_depth_p6.csv` | redrawn |
 | tab:hw-setup | the three devices | by hand from the calibration snapshots | `data/hardware/calibration/`, plans | - |
 | tab:tiny-resources, tab:tiny-quality | tiny comparison | `scripts/hardware_tables.py` | `data/tiny/{tiny_sim.csv, tiny_ibm, tiny_iqm, tiny_piastq}` | verified |
@@ -33,6 +34,7 @@ REPRODUCE.md (Level B, Section 4; hardware, Section 5).
 | Section 5.1, Instances | small instances, tiny instances | `data/raw/hard/README.md`, `data/tiny/README.md`, candidate logs |
 | Section 5.6.1 | NDGR-fast against NDGR: identical lists on 44 of 96 instances; 55 % against 54 % of the reads within 1 %; 32 against 12 variables | `data/size_table.csv`; `data/pipeline/final_small_{L,P}`, `final_heur_{L,P}`, `final_exact_{L,P}` |
 | Section 5.6.2 | weights scaled by 0.1 to 1.25, 616 solves | `data/lambda_scan.csv` |
+| Section 5.6.2, Coefficient range | medians and differences of log2(rho) per set and model | printed by `scripts/coef_range.py`; per instance in `data/tables/coef-range.csv` |
 | Section 5.7, protocol | 44 s of QPU time on ibm_fez, about three minutes on EQE1 | `data/hardware/ibm_jobs.json`, `iqm_jobs.json` |
 | Section 5.7 | two-qubit gates of the tiny comparison per device | `data/tiny/tiny_*/plan.json` |
 | Appendix | choice of the hardware instances (estimated probability of no gate error >= 0.1) | `scripts/gate_counts_compare.py`, `data/gate_counts_compare.csv` |
@@ -63,7 +65,7 @@ REPRODUCE.md (Level B, Section 4; hardware, Section 5).
 |---|---|
 | `reproduce.py` | entry point: fetch, tables, verify, level-a |
 | `scripts/fetch_instances.py` | download and SHA-256 check of the published instances |
-| `scripts/size_table.py`, `summary_tables.py`, `lambda_chart.py`, `depth_plot.py`, `hardware_results.py`, `hardware_tables.py`, `hw_gaps.py` | Level A tables and figures |
+| `scripts/size_table.py`, `summary_tables.py`, `lambda_chart.py`, `coef_range.py`, `depth_plot.py`, `hardware_results.py`, `hardware_tables.py`, `hw_gaps.py` | Level A tables and figures |
 | `scripts/verify_tables.py` | comparison with the manuscript |
 | `scripts/qlin_pilot.py`, `gate_counts_compare.py` | PreQLinearize pilot, choice of the hardware instances |
 | `quantum/common.py`, `anneal_qubo.py`, `qaoa_models.py`, `qaoa_hubo.py` | model loading, D-Wave SA, QAOA simulation (`qaoa_hubo.py` also computed the hardware angles) |

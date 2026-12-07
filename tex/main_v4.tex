@@ -34,7 +34,6 @@
 \renewcommand{\floatpagefraction}{0.7}\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,fit}
-\usepackage[ruled,linesnumbered,vlined]{algorithm2e}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
 \usepackage{hyperref}
@@ -91,21 +90,22 @@
 
 \begin{abstract}
 Quantum optimization approaches to the uncapacitated facility
-location problem (UFLP) commonly use assignment-based QUBO
-formulations with $nm+m$ variables and costly constraint penalties.
+location problem (UFLP) commonly use assignment-based quadratic
+unconstrained binary optimization (QUBO) formulations, with one variable per customer--facility pair and costly constraint penalties.
 We investigate an assignment-free alternative based on the classical
 Hammer--Beresnev pseudo-Boolean formulation, representing the
 objective through nested noncoverage terms in facility-opening
-variables alone. Every nonzero facility vector is feasible.
+variables alone.
 We derive customer-specific, worst-case tight sufficient penalty
 bounds for the assignment QUBO and an exact structured quadratization
 of the higher-order model with linearly many auxiliary variables
 and interactions and local penalty bounds. A nested dual-guided
 reduction (NDGR) combines bound-free elimination, dual ascent
-and LP-based tests to sparsify customer--facility lists while
+and tests based on the linear relaxation to sparsify customer--facility lists while
 preserving optimality. Experiments on ORLIB, Kochetov--Ivanenko
 and K\"orkel--Ghosh benchmarks compare exact optimization,
-simulated annealing and QAOA. Direct higher-order formulations
+simulated annealing and the quantum approximate optimization
+algorithm (QAOA). Direct higher-order formulations
 provide strong sampling performance on difficult instances,
 while NDGR further reduces model dimensions where dual-based
 elimination is effective. On two ORLIB instances with $50$
@@ -127,9 +127,9 @@ formulation and optimality-preserving preprocessing.
 \section{Introduction}\label{sec:intro}
 % ===========================================================================
 
-The uncapacitated facility location problem (UFLP), also called the simple plant location problem, asks which facilities to open, each at a fixed cost, so that the sum of fixed costs and of the costs of serving every customer from its cheapest open facility is minimal. It is NP-hard, it is one of the most studied models in location science~\citep{cornuejols1990uflp,laporte2019location}, and it is at the same time well understood classically: the strong linear relaxation is often integral in practice, Erlenkotter's dual-based procedure~\citep{erlenkotter1978dual} and its refinements~\citep{korkel1989exact} solve instances with hundreds of facilities to optimality, and the benchmark families that remain difficult for exact methods are mainly those with a large integrality gap~\citep{kochetov2005difficult} or with cost structures that limit dual-based preprocessing. This combination of practical relevance, a rich polyhedral theory and a known hardness landscape is what makes the UFLP attractive as a benchmark for quantum optimization: it is a problem where one can tell apart what the quantum solver contributes from what the classical theory already provides. Benchmarks of this kind are a recognized need of the field~\citep{abbas2024challenges}, and recent benchmark libraries for quantum optimization deliberately collect problem classes that are hard for state-of-the-art classical solvers, together with classical baseline results~\citep{koch2025qoblib}.
+The uncapacitated facility location problem (UFLP), also called the simple plant location problem, asks which facilities to open, each at a fixed cost, so that the sum of fixed costs and of the costs of serving every customer from its cheapest open facility is minimal. It is NP-hard, it is one of the most studied models in location science~\citep{cornuejols1990uflp,laporte2019location}, and it is at the same time well understood classically: the strong linear relaxation is often integral in practice, Erlenkotter's dual-based procedure~\citep{erlenkotter1978dual} and its refinements~\citep{korkel1989exact} solve instances with hundreds of facilities to optimality, and the benchmark families that remain difficult for exact methods are mainly those with a large integrality gap~\citep{kochetov2005difficult} or with cost structures that limit dual-based preprocessing. This combination of practical relevance, a rich polyhedral theory and a known hardness landscape is what makes the UFLP attractive as a benchmark for quantum optimization: it is a problem where one can tell apart what the quantum solver contributes from what the classical optimization theory already provides. Benchmarks of this kind are a recognized need of the field~\citep{abbas2024challenges}, and recent benchmark libraries for quantum optimization deliberately collect problem classes that are hard for state-of-the-art classical solvers, together with classical baseline results~\citep{koch2025qoblib}.
 
-A common way to solve combinatorial problems on quantum annealers and with the quantum approximate optimization algorithm (QAOA)~\citep{farhi2014qaoa} is to write them as an unconstrained objective over binary variables: a quadratic unconstrained binary optimization (QUBO) model for annealers, which need quadratic interactions, and a quadratic or higher-order one for gate-based QAOA. The standard route to such a model goes through the integer program: constraints are moved into the objective as quadratic penalties, inequalities receive slack variables, and a penalty weight is chosen that is large enough to make every infeasible configuration more expensive than the optimum~\citep{lucas2014ising,glover2022tutorial}. The quantum studies of the UFLP in the literature follow this route, with one variation: Wang et al.~\citep{wang2024vqapfs} keep the one-hot assignment constraints feasible through the mixer of a variational ansatz and penalize only the linking constraints. Li, Hennig, Kochenberger and Glover~\citep{li2026uflp} penalize the assignment and linking constraints of the classical model and solve the resulting QUBO with Gurobi, D-Wave's hybrid solver and a proprietary solver on instances with up to $250{,}000$ variables; the penalty is chosen empirically as a percentage of the optimal value. Broesamle and Nickel~\citep{broesamle2026location} give QUBO models for $p$-median, $p$-center, capacitated fixed-charge location and related problems with a generic penalty bound equal to the sum of all cost coefficients, and run QAOA on a noise-free simulator for instances with three or four sites. Ding et al.~\citep{ding2021logistic} wrap a quantum-annealed assignment subproblem in a classical simulated-annealing search over facility sets. Ciacco et al.~\citep{ciacco2024twolevel} treat a two-level variant with a heuristic network reduction.
+A common way to solve combinatorial problems on quantum annealers and with the quantum approximate optimization algorithm (QAOA)~\citep{farhi2014qaoa} is to write them as an unconstrained objective over binary variables: a quadratic unconstrained binary optimization (QUBO) model for annealers, which need quadratic interactions, and a quadratic or higher-order one for gate-based QAOA. The standard route to such a model goes through the integer program: constraints are moved into the objective as quadratic penalties, inequalities receive slack variables, and a penalty weight is chosen that is large enough to make every infeasible configuration more expensive than the optimum~\citep{lucas2014ising,glover2022tutorial}. The quantum studies of the UFLP in the literature follow this route, with one variation: Wang et al.~\citep{wang2024vqapfs} keep the one-hot assignment constraints feasible through the mixer of a variational ansatz and penalize only the linking constraints. Li et al.~\citep{li2026uflp} penalize the assignment and linking constraints of the classical model and solve the resulting QUBO with Gurobi, D-Wave's hybrid solver and a proprietary solver on instances with up to $250{,}000$ variables; the penalty is chosen empirically as a percentage of the optimal value. Broesamle and Nickel~\citep{broesamle2026location} give QUBO models for $p$-median, $p$-center, capacitated fixed-charge location and related problems with a generic penalty bound equal to the sum of all cost coefficients, and run QAOA on a noise-free simulator for instances with three or four sites. Ding et al.~\citep{ding2021logistic} wrap a quantum-annealed assignment subproblem in a classical simulated-annealing search over facility sets. Ciacco et al.~\citep{ciacco2024twolevel} treat a two-level variant with a heuristic network reduction.
 
 Three gaps are visible in this body of work.
 \begin{itemize}
@@ -145,7 +145,7 @@ Two research questions guide the study. The effects of formulation and preproces
 To what extent can alternative formulations and preprocessing extend the size of UFLP instances that can be handled within limited quantum hardware resources? We assess reductions in logical qubits, interactions, gate counts, and circuit depth, and the resulting increase in instance sizes that fit a given hardware budget.
 
 \paragraph{RQ2 (Solution quality and sampling efficiency).}
-How do alternative formulations and preprocessing improve solution quality under a fixed computational or sampling budget? We compare feasibility rates, optimality gaps, probabilities of obtaining optimal or near-optimal solutions, and the computational effort or number of samples required to reach a target solution quality.
+How do alternative formulations and preprocessing improve solution quality under a fixed computational or sampling budget? We compare feasibility rates, optimality gaps, probabilities of obtaining optimal or near-optimal solutions.
 
 Our contributions are the following:
 \begin{enumerate}
@@ -187,11 +187,11 @@ The rest of the paper is organized as follows. \Cref{sec:related} reviews the cl
 % ===========================================================================
 
 \subsection{Classical models and algorithms for the UFLP}
+Let $\I=\{1,\dots,n\}$ be the customers and $\J=\{1,\dots,m\}$ the candidate facilities.
+The textbook model of the UFLP uses location variables $y_j$ and assignment variables $x_{ij}$ with assignment equalities and the linking constraints $x_{ij}\le y_j$~\citep{cornuejols1990uflp}. Its linear relaxation, the \emph{strong} relaxation, is remarkably tight on most instance families, which is why dual-based methods dominate the exact literature. Erlenkotter's DUALOC~\citep{erlenkotter1978dual} computes a near-optimal dual solution of the strong relaxation by a greedy ascent followed by an adjustment phase, derives a primal solution by complementary slackness, and embeds both in a branch-and-bound scheme; K\"orkel~\citep{korkel1989exact} improved the ascent and adjustment steps, introduced the dual-based tests that fix facilities and remove customer--facility pairs without losing an optimal solution, and solved instances with several hundred facilities. Beasley~\citep{beasley1993lagrangian} give Lagrangian counterparts of these tests. Letchford and Miller~\citep{letchford2012fast,letchford2014aggressive} give fast ascent variants, two bound-free elimination rules and LP-based versions of the tests, combined in an ``aggressive reduction'' scheme that solves very large Euclidean instances, and Fischetti et al.~\citep{fischetti2017benders} solve many previously open benchmark instances by Benders decomposition on the facility variables. Large integrality gaps are an important source of difficulty for these methods; Kochetov and Ivanenko~\citep{kochetov2005difficult} designe such instances which remain the standard hard benchmark. Other characteristics, such as dense service costs, can also limit the effectiveness of reduction and exact optimization. On the approximation side, the UFLP objective function is supermodular in the set of open facilities, so the profit version admits greedy guarantees~\citep{cornuejols1977float}, and the metric case has an LP-rounding algorithm with approximation ratio $1.488$~\citep{li2013approx}.
 
-The textbook model of the UFLP uses location variables $y_j$ and assignment variables $x_{ij}$ with assignment equalities and the linking constraints $x_{ij}\le y_j$~\citep{cornuejols1990uflp}. Its linear relaxation, the \emph{strong} relaxation, is remarkably tight on most instance families, which is why dual-based methods dominate the exact literature. Erlenkotter's DUALOC~\citep{erlenkotter1978dual} computes a near-optimal dual solution of the strong relaxation by a greedy ascent followed by an adjustment phase, derives a primal solution by complementary slackness, and embeds both in a branch-and-bound scheme; K\"orkel~\citep{korkel1989exact} improved the ascent and adjustment steps, introduced the dual-based tests that fix facilities and remove customer--facility pairs without losing an optimal solution, and solved instances with several hundred facilities. Beasley~\citep{beasley1993lagrangian} gave Lagrangian counterparts of these tests. Letchford and Miller~\citep{letchford2012fast,letchford2014aggressive} gave fast ascent variants, two bound-free elimination rules and LP-based versions of the tests, combined in an ``aggressive reduction'' scheme that solves very large Euclidean instances, and Fischetti, Ljubi\'c and Sinnl~\citep{fischetti2017benders} solved many previously open benchmark instances by Benders decomposition on the facility variables. Large integrality gaps are an important source of difficulty for these methods; Kochetov and Ivanenko~\citep{kochetov2005difficult} designed such instances deliberately, and they remain the standard hard benchmark. Other characteristics, such as dense service costs, can also limit the effectiveness of reduction and exact optimization. On the approximation side, the UFLP cost is supermodular in the set of open facilities, so the profit version admits greedy guarantees~\citep{cornuejols1977float}, and the metric case has an LP-rounding algorithm with approximation ratio $1.488$~\citep{li2013approx}.
 
-
-The model we build on is older than all of these. Hammer~\citep{hammer1968plant} observed that the UFLP is the minimization of a pseudo-Boolean polynomial in the location variables alone, and Beresnev~\citep{beresnev1973} gave the explicit form that we use in \cref{sec:pb-model}; Beresnev et al. have continued to use it for local search~\citep{beresnev2012local}.
+The model we build on is older than all of these. Hammer~\citep{hammer1968plant} observed that the UFLP is the minimization of a pseudo-Boolean polynomial in the location variables alone, and Beresnev~\citep{beresnev1973} give the explicit form that we use in \cref{sec:pb-model}; Beresnev et al. have continued to use it for local search~\citep{beresnev2012local}.
 Goldengorin et al. used the same polynomial, which they call the Hammer--Beresnev function, in branch-and-peg and data-correcting algorithms~\citep{goldengorin2003branch,goldengorin2003data} and showed that many benchmark instances are equivalent to instances with far fewer nonzero coefficients~\citep{albdaiwi2009equivalent}. For the $p$-median problem, AlBdaiwi et al.~\citep{albdaiwi2011data} and Goldengorin and Krushinsky~\citep{goldengorin2011complexity} truncate the polynomial to degree $m-p$ and merge similar monomials; the truncation is exact there, because with exactly $p$ open facilities every customer finds an open one among its $m-p+1$ cheapest. In the UFLP the number of open facilities is free, so no truncation degree is exact in general. Our sparsification results in \cref{sec:dual} are in the same spirit but are motivated by the number of variables, interaction terms and the polynomial degree that a quantum solver must represent, rather than by the number of nonzero costs. A related classical idea is the radius formulation of $p$-center and $p$-median problems~\citep{elloumi2004pcenter,garcia2011radius}, in which a variable records whether a customer is served at a distance of at least the $k$-th sorted value; the auxiliary variables of our structured quadratization in \cref{sec:chain} have exactly this meaning.
 
 \subsection{QUBO models and penalty weights}
@@ -234,7 +234,7 @@ quadratization.
 
 \subsection{The UFLP and sorted-cost notation}\label{sec:notation}
 
-Let $\I=\{1,\dots,n\}$ be the customers and $\J=\{1,\dots,m\}$ the candidate facilities. Opening facility $j$ costs $f_j\ge 0$; serving customer $i$ from facility $j$ costs $c_{ij}\ge 0$. A solution is a nonempty set $S\subseteq\J$ of open facilities, with cost
+Given the set of customers $\mathcal{I}$ and candidate facilities $\mathcal{J}$, opening facility $j$ costs $f_j\ge 0$; serving customer $i$ from facility $j$ costs $c_{ij}\ge 0$. A solution is a nonempty set $S\subseteq\J$ of open facilities, with cost
 \begin{equation}\label{eq:uflp-set}
 F(S)=\sum_{j\in S}f_j+\sum_{i\in\I}\min_{j\in S}c_{ij},
 \end{equation}
@@ -514,8 +514,8 @@ rather than a measure of the physical precision
 required by an annealer. In particular, coefficient
 cancellations, hardware noise, and embedding
 can affect the resolution of energy differences.
-The computational comparisons are presented in
-\cref{sec:results-orlib,sec:results-scale}.
+\Cref{sec:results-weights} reports it for the
+models of the experiments.
 
 
 
@@ -525,7 +525,8 @@ The computational comparisons are presented in
 \section{Solution framework}\label{sec:framework}
 % ===========================================================================
 
-The models of \cref{sec:models} are exact but their cost on a quantum device is governed by the list lengths $L_i$ and the penalty weights. The list lengths are obtained from the problem reduction of \cref{sec:dual}, which we run once per instance and whose output feeds every later step; the penalty weights are not automatically reduced by it (\cref{sec:chain}), so their effect is measured rather than assumed. \Cref{fig:pipeline} shows the pipeline and \cref{alg:pipeline} lists it.
+This section presents a unified solution framework that combines the formulations of \cref{sec:models} with optimality-preserving problem reduction and quantum optimization. The framework begins with nested dual-guided reduction (NDGR), which exploits classical bounds and elimination tests to fix facilities and shorten the customer-facility lists without changing the optimal objective value. The resulting reduced formulations, alongside their unreduced counterparts, are then implemented
+using gate-based QAOA, simulated annealing, or exact optimization, as appropriate. Solutions returned by these methods are evaluated using the original UFLP objective, with dual bounds providing certificates of solution quality. \Cref{fig:pipeline} summarizes the framework and a numerical example illustrates its main steps.
 
 \begin{figure}[H]
 \centering
@@ -647,9 +648,9 @@ $e^{-i\gamma\theta_{ik}}$ when the customer's $k$
 least-cost facilities are all closed.
 
 The nested structure permits an ancilla-assisted implementation
-that reuses partial products across successive terms.
+that reuses partial products across successive terms~\citep{hadfield2021representation}.
 For each customer, these products are computed recursively
-using Toffoli gates, the corresponding phases are applied,
+using Toffoli gates~\citep{nielsen2010quantum}, the corresponding phases are applied,
 and the ancillas are uncomputed. This requires
 $2\max(T_i-2,0)$ Toffoli gates and $T_i$ phase gates
 per customer and layer. Reusing ancillas across customers
@@ -729,27 +730,6 @@ a QUBO model on three variables with three couplings, no auxiliary and no penalt
 \paragraph{Certified gap.} If a solver now returns $\hat y=y^*$, \eqref{eq:cert} certifies $F(\hat y)-\opt\le16-\lb=16-15.5$, i.e.\ a relative gap of at most $0.5/16$, without knowing the optimum.
 
 
-\begin{algorithm}[t]
-\caption{Assignment-free quantum optimization of the UFLP}
-\label{alg:pipeline}
-\KwIn{fixed costs $f\in\R^m_{\ge0}$, service costs $c\in\R^{n\times m}_{\ge0}$, solver type}
-\KwOut{feasible $y$, its cost $F(y)$, certified bounds}
-sort each row of $c$: $\sigma_i$, $\cs{i}{k}$, $\dd{i}{k}$\;
-NDGR: bound-free reduction (\cref{lem:boundfree}; terms with zero increments removed)\;
-NDGR: dual vectors $V=\{v_{\mathrm{asc}},v_{\mathrm{LP}}\}$ of the reduced relaxation (dual ascent and LP dual), $\lb=\max_{v\in V}\lb(v)$, slacks $s_j(v)$; primal solution $y^{\ub}$, the better of the ascent's solution and a primal heuristic, $\ub=F(y^{\ub})$\;
-\If{$\ub=\lb$}{\Return $y^{\ub}$ (optimal; disabled in the experiments of \cref{sec:experiments})\;}
-NDGR: apply \cref{prop:fix} for every $v\in V$: build $A_i$ by \eqref{eq:allowed}, remove facilities in no list; set $L_i=|A_i|$ (for the models on the full lists, $A_i$ is the whole sorted row and $L_i=m$)\;
-\uIf{solver is gate-based}{
-  build $H_C$ from \eqref{eq:FA} (and the zero-exclusion term if $\ub_1>\sum_i\cs{i}{m}$); run QAOA from the uniform start with the phase separator of \cref{sec:gate}\;
-}\uElseIf{solver accepts higher-order terms}{
-  sample $F^A$ \eqref{eq:FA} directly (in our experiments the polynomial annealer PB-SA, \cref{sec:protocol})\;
-}\Else{
-  build $Q_P$ by \eqref{eq:Q} with $P_i$ from \cref{thm:chain}; sample it with a quadratic annealer or solve it with an exact QUBO solver (in our experiments simulated annealing and Gurobi, \cref{sec:protocol})\;
-}
-for every sample keep the facility bits $y\ne0$, evaluate $F(y)$ by the nearest-open rule, keep the best $\hat y$\;
-\Return $\hat y$, $F(\hat y)$, and the certified gap $F(\hat y)-\lb$ \eqref{eq:cert}\;
-\end{algorithm}
-
 % ===========================================================================
 \section{Experiments}\label{sec:experiments}
 % ===========================================================================
@@ -790,7 +770,7 @@ Gap-A/B/C (30 inst.), K\"orkel--Ghosh (6 inst.) & 100, 250, 500 & \citep{li2026u
 
 \subsection{Models, solvers and metrics}\label{sec:protocol}
 
-\paragraph{Models.} We construct six different formulations from each instance (\cref{fig:models}). We call the assignment formulation \eqref{eq:ip} of the UFLP UA; its QUBO \eqref{eq:HA}, the assignment QUBO UA-Q, uses the exact weights of \cref{thm:xy}; the effect of the penalty weights is isolated in \cref{sec:results-weights}, which compares it with the generic weight of~\citep{broesamle2026location} and the empirical rule $P=0.5\,\opt$ of~\citep{li2026uflp}. Next come two higher-order assignment-free models: the HUBO H \eqref{eq:F-lambda} on the full lists and the HUBO H-R \eqref{eq:FA} on the lists reduced by NDGR (\cref{sec:dual}). Three quadratic models serve the annealers and the exact QUBO solver: the quadratization of H by our chain construction (H-Q-Chain, \cref{thm:chain}); its quadratization by Rosenberg's greedy substitution (H-Q-Ros, \cref{sec:chain}), which is also the default quadratization in D-Wave's Python libraries; and the chain quadratization of H-R (H-R-Q). Throughout, the suffix -R denotes the facility lists reduced by NDGR. 
+\paragraph{Models.} We construct six different formulations from each instance (\cref{fig:models}). We call the assignment formulation \eqref{eq:ip} of the UFLP as UA and its  assignment QUBO \eqref{eq:HA} as UA-Q. We use the exact weights of \cref{thm:xy} and the effect of using different penalty weights is analzyed in \cref{sec:results-weights}, which compares it with the generic weight of~\citep{broesamle2026location} and the empirical rule $P=0.5\,\opt$ of~\citep{li2026uflp}. Next come two higher-order assignment-free models: the HUBO abbreviated H-Ras H \eqref{eq:F-lambda} on the full lists and the  HUBO  \eqref{eq:FA} whose lists are reduced by NDGR (\cref{sec:dual}) is H-R. Three quadratic models serve the annealers and the exact QUBO solver: the quadratization of H by our chain construction (H-Q-Chain, \cref{thm:chain}); its quadratization by Rosenberg's greedy substitution (H-Q-Ros, \cref{sec:chain}), which is also the default quadratization in D-Wave's Python libraries; and the chain quadratization of the reduced HUBO (H-R-Q). Throughout, the suffix -R denotes the facility lists reduced by NDGR. 
 
 \begin{figure}[tbp]
 \centering
@@ -834,11 +814,9 @@ Gap-A/B/C (30 inst.), K\"orkel--Ghosh (6 inst.) & 100, 250, 500 & \citep{li2026u
 \end{figure}
 
 
-\paragraph{Solvers.} All computations ran on a Windows~11 laptop (Intel Core~i7, 2.88~GHz, 16~GB RAM); times are wall-clock times, with Gurobi~12.0 at its default thread setting. Code, instances and raw results are at \url{https://github.com/guneye-academic/QuboUflp}. \emph{Exact:} Gurobi on the standard integer program~\eqref{eq:ip}, which supplies the reference optimum, and on every QUBO, linearized for a strong relaxation (\texttt{PreQLinearize}$=1$): in a pilot on five instances the four settings of this parameter gave identical results on the quadratized models, this one gave the best incumbents on the assignment QUBO, and under none of them did the assignment QUBO's bound become informative. \emph{Annealing:} Two simulated annealers with the same budgets, from random states: $500$ reads of $1{,}000$ sweeps on the tiny and small sets, $100$ reads of $1{,}000$ sweeps on ORLIB and the Gap classes and $20$ reads of $200$ sweeps on the K\"orkel--Ghosh instances, each read scored by its final state. D-Wave SA, the sampler of \texttt{dwave-samplers}, takes the QUBOs only. PB-SA, our simulated annealing on the pseudo-Boolean model itself, takes the QUBOs and the HUBOs alike: it flips one bit at a time, evaluates the change of a polynomial of any degree from counters of the false literals of each term, and follows the temperature schedule of \texttt{dwave-samplers}. On the QUBOs the two agree within sampling noise (on all $24$ model--instance pairs of a check on the tiny set, and in the family means of every set), so D-Wave SA serves as the cross-check and PB-SA extends the same sampler to the HUBOs. \emph{QAOA:} We run plain QAOA from the uniform state on every model (where it fits the $22$-qubit simulation limit) with depth $p\in\{1,2\}$. The angles are optimized on the exact expectation by Nelder--Mead~\citep{nelder1965simplex} from $8$ random starts and from the interpolated $(p-1)$-layer angles. \emph{Quantum hardware:} the angles found in simulation are executed unchanged on IBM's \texttt{ibm\_fez}, on EQE1 (Euro-Q-Exa), an IQM Radiance device at the Leibniz Supercomputing Centre, and on PIAST-Q, an AQT trapped-ion device at PCSS (\cref{sec:results-ibm}). All samplers are seeded.
+\paragraph{Solvers.} All computations ran on a Windows~11 laptop (Intel Core~i7, 2.88~GHz, 16~GB RAM); times are wall-clock times, with Gurobi~12.0 at its default thread setting. Code, instances and raw results are at \url{https://github.com/guneye-academic/QuboUflp}. \emph{Exact:} Gurobi on the standard integer program~\eqref{eq:ip}, which supplies the reference optimum, and on every QUBO, linearized for a strong relaxation (\texttt{PreQLinearize}$=1$): in a pilot on five instances the four settings of this parameter give identical results on the quadratized models, this one give the best incumbents on the assignment QUBO, and under none of them did the assignment QUBO's bound become informative. \emph{Annealing:} Two simulated annealers with the same budgets, from random states: $500$ reads of $1{,}000$ sweeps on the tiny and small sets, $100$ reads of $1{,}000$ sweeps on ORLIB and the Gap classes and $20$ reads of $200$ sweeps on the K\"orkel--Ghosh instances, each read scored by its final state. D-Wave SA, the sampler of \texttt{dwave-samplers}, takes the QUBOs only. PB-SA, our simulated annealing on the pseudo-Boolean model itself, takes the QUBOs and the HUBOs alike: it flips one bit at a time, evaluates the change of a polynomial of any degree from counters of the false literals of each term, and follows the temperature schedule of \texttt{dwave-samplers}. On the QUBOs the two agree within sampling noise (on all $24$ model--instance pairs of a check on the tiny set, and in the family means of every set), so D-Wave SA serves as the cross-check and PB-SA extends the same sampler to the HUBOs. \emph{QAOA:} We run plain QAOA from the uniform state on every model (where it fits the $22$-qubit simulation limit) with depth $p\in\{1,2\}$. The angles are optimized on the exact expectation by Nelder--Mead~\citep{nelder1965simplex} from $8$ random starts and from the interpolated $(p-1)$-layer angles. \emph{Quantum hardware:} the angles found in simulation are executed unchanged on IBM's \texttt{ibm\_fez}, on EQE1 (Euro-Q-Exa), an IQM Radiance device at the Leibniz Supercomputing Centre, and on PIAST-Q, an AQT trapped-ion device at PCSS (\cref{sec:results-ibm}). All samplers are seeded.
 
-\paragraph{Use of generative AI.} A generative AI tool (Claude Opus~5.5, Anthropic) assisted with code implementation and data analysis and gave critical feedback on drafts. The author reviewed, tested and verified all such output and takes full responsibility for the code, the results and the text.
-
-\paragraph{Metrics.} To compare scalability we record the number of variables, or qubits, and of interaction terms (\cref{tab:sizes}), whether the model fits in $22$ qubits, and the transpiled two-qubit gate count and depth of one QAOA layer for each instance and model. For solution quality we compute the optimality gap of the best and of the average sample, the fraction of samples that yield a feasible solution, the probability of the optimum and of a solution within $1\%$ of it, the expected number of samples per optimal one, $1/P(\opt)$, and, for the exact solver, the gap of its best solution to the known optimum and its optimality gap against its own bound.
+\paragraph{Metrics.} To compare scalability we record the number of variables, or qubits, and of interaction terms (\cref{tab:sizes}), whether the model fits in $22$ qubits, and the transpiled two-qubit gate count and depth of one QAOA layer for each instance and model. For solution quality we compute the optimality gap of the best and of the average sample, the fraction of samples that yield a feasible solution, the probability of the optimum and of a solution within $1\%$ of it. For the exact solver we collect the gap of its best solution to the known optimum and its optimality gap against its own bound.
 
 \subsection{Scalability (RQ1)}\label{sec:results-rq1}
 
@@ -1070,7 +1048,7 @@ The reduction is particularly effective on ORLIB, where it decreases the mean an
 
 These results show that reduction and assignment elimination provide complementary benefits. Reduction can substantially improve solution quality and solver bounds, while assignment elimination yields more compact formulations and, particularly in the direct HUBO representation, retains a decisive advantage on the hardest instances.
 
-NDGR can be run in near-linear time by dropping the linear program and keeping only the dual ascent's bounds and primal solution. Both variants give identical lists, hence identical models and results under every solver, on $44$ of the $96$ instances: the tiny set, the Gap classes and the K\"orkel--Ghosh instances. On the remaining $52$, the small and ORLIB instances, the near-linear variant keeps longer lists at almost the same solution quality: Gurobi proves the same instances optimal; annealing reaches a solution within $1\%$ of the optimum about as often ($55\%$ of the reads against $54\%$ with the linear program); on the $22$ small instances on which the two variants disagree, the gaps differ by $0.2\%$; and QAOA samples the optimum with the same probability on the eight ORLIB instances on which both variants fit. The cost is model size: on the ORLIB family with $25$ facilities the quadratized model has $32$ instead of $12$ variables on average, and three ORLIB and seven small instances no longer fit in $22$ qubits.
+NDGR can be run in near-linear time by dropping the linear program and keeping only the dual ascent's bounds and primal solution. Both variants give identical lists, hence identical models and results under every solver, on $44$ of the $96$ instances: the tiny set, the Gap classes and the K\"orkel--Ghosh instances. On the remaining $52$, the small and ORLIB instances, the near-linear variant keeps longer lists at almost the same solution quality with a gap difference of $0.2\%$. The QAOA produces the optimum with the same probability on the eight ORLIB instances on which both variants fit. The only significant difference is model size: on the ORLIB family with $25$ facilities the quadratized model has $32$ instead of $12$ variables on average, and three ORLIB and seven small instances can no longer fit in $22$ qubits if LP component is removed.
 
 \begin{table}[tbp]
 \centering\scriptsize\setlength{\tabcolsep}{2.6pt}
@@ -1152,14 +1130,23 @@ UA-Q-Exact & $\sim$ & $\sim$ & 29.94 & 32.69 & 30.96 & 32.94 & $\sim$ & $\sim$\\
 \end{tabular}
 \end{table}
 
-\paragraph{How much penalty is needed for exactness.} To separate the effect of the weight on exactness from its effect on sampling, we scaled the weights of \cref{thm:xy,thm:chain} by $\lambda\in\{0.1,0.2,\dots,1.0,1.25\}$ and solved every scaled QUBO to optimality with Gurobi: both models on the twenty generated instances with $m=12$ and on the two hardware instances tinyA and tinyB of \cref{sec:results-tiny}, and the quadratized model on the twelve ORLIB instances, where the assignment QUBO does not close; all $616$ solves closed. A minimizer counts as infeasible when it violates an assignment or linking constraint (assignment QUBO), or when its energy falls below $\opt$, which proves a violated gadget (quadratized model). Exactness is monotone in $\lambda$, and both models are exact on every instance from $\lambda=0.9$ on (\cref{fig:lambda}). The five generated instances with uniform costs need $\lambda\ge0.8$ to $0.9$, as the worst-case tightness of the bounds predicts, whereas the gap-structured instances remain exact down to $\lambda=0.1$ to $0.2$ and ORLIB down to $0.1$ to $0.3$: the weights are conservative by up to a factor of ten where customers have a few clearly cheaper facilities, and no fixed fraction of them is safe on every family.
+\paragraph{How much penalty is needed for exactness.} To separate the effect of the weight on exactness from its effect on sampling, we scaled the weights of \cref{thm:xy,thm:chain} by $\lambda\in\{0.1,0.2,\dots,1.0,1.25\}$ and solved every scaled QUBO to optimality with Gurobi: both models on the twenty generated instances with $m=12$ and on the two hardware instances tinyA and tinyB of \cref{sec:results-tiny}, and the quadratized model on the twelve ORLIB instances, where the assignment QUBO does not close; all $616$ solves closed. A minimizer counts as infeasible when it violates an assignment or linking constraint (assignment QUBO), or when its energy falls below $\opt$, which proves a violated gadget (quadratized model). Exactness is monotone in $\lambda$, and both models are exact on every instance from $\lambda=0.9$ on (\cref{fig:lambda}a). The five generated instances with uniform costs need $\lambda\ge0.8$ to $0.9$, as the worst-case tightness of the bounds predicts, whereas the gap-structured instances remain exact down to $\lambda=0.1$ to $0.2$ and ORLIB down to $0.1$ to $0.3$: the weights are conservative by up to a factor of ten where customers have a few clearly cheaper facilities, and no fixed fraction of them is safe on every family.
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\textwidth]{figures/lambda_scan.pdf}
-\caption{Exactness of the penalty weights: share of instances whose QUBO minimizer, computed to optimality by Gurobi, is infeasible for its model (an assignment or linking constraint violated, respectively a minimum below $\opt$, which proves a violated AND gadget), against the deviation of the weights from those of \cref{thm:xy} (assignment QUBO) and \cref{thm:chain} (quadratized model). Pooled over the $22$ instances on which both models were solved (the twenty generated instances with $m=12$, tinyA and tinyB); a deviation of $-90\%$ corresponds to $\lambda=0.1$; ORLIB, where only the quadratized model closes, is reported in the text.}
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/lambda_scan.pdf}\\[-2pt]
+{\footnotesize (a) Exactness of the penalty weights}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/coef_range.pdf}\\[-2pt]
+{\footnotesize (b) Coefficient range}
+\end{minipage}
+\caption{Penalty weights. (a) Exactness: share of instances whose QUBO minimizer, computed to optimality by Gurobi, is infeasible for its model (an assignment or linking constraint violated, respectively a minimum below $\opt$, which proves a violated AND gadget), against the deviation of the weights from those of \cref{thm:xy} (assignment QUBO) and \cref{thm:chain} (quadratized model). Pooled over the $22$ instances on which both models were solved (the twenty generated instances with $m=12$, tinyA and tinyB); a deviation of $-90\%$ corresponds to $\lambda=0.1$; ORLIB, where only the quadratized model closes, is reported in the text. (b) Coefficient range $\log_2\rho$ of the QUBO models (\cref{sec:chain}) per instance set: median (marker), minimum to maximum over the instances (line) and the distance from H-Q-Chain to UA-Q-Exact (grey band). KG: the three K\"orkel--Ghosh instances with $250$ facilities, the only ones on which the assignment QUBOs were built. UA-Q-Opt is built with the upper bound of NDGR in place of $\opt$.}
 \label{fig:lambda}
 \end{figure}
+
+\paragraph{Coefficient range.} The weights also set the normalized coefficient range $\log_2\rho$ of \cref{sec:chain} (\cref{fig:lambda}b). In every assignment QUBO the largest Ising coefficient is a linear term, where the penalties of the assignment and linking constraints accumulate. The median $\log_2\rho$ of UA-Q-Exact is $6.0$ on the tiny set, $17.4$ on the small set, $24.8$ on ORLIB, $20.5$ on the Gap classes and $17.9$ on the three K\"orkel--Ghosh instances with $250$ facilities, the only ones on which the assignment QUBO could be built and therefore the set on which all models are compared. In the median per set, the generic weight adds $2.6$ to $15.5$ bits to the range, a factor of up to about $47{,}000$, and the rule $P=0.5\,\opt$ stays within $1.5$ bits of the exact weights, except on K\"orkel--Ghosh, where it adds $6.1$ bits. The chain quadratization, whose weights $P_i$ are bounded by one customer's cost range (\cref{thm:chain}), has a smaller range than all three assignment QUBOs on every instance, in the median $2.0$, $2.7$, $5.8$, $5.4$ and $8.0$ bits below UA-Q-Exact on the five sets. NDGR changes the median range by less than $0.1$ bits, except on ORLIB, where it adds $1.0$ to $1.8$ bits because the largest coefficient becomes a linear term of one of the few remaining facility variables. The range alone does not decide the sampling quality. It agrees with the generic weight being the worst choice under every sampler and with the poor annealing of UA-Q-Opt on K\"orkel--Ghosh, but on ORLIB the exact weights anneal better than UA-Q-Opt despite their larger range. The ranges of UA-Q-Opt are computed with the upper bound of NDGR in place of $\opt$, which overstates them by at most $0.65$ bits.
 
 \subsubsection{Effect of circuit depth}\label{sec:results-depth}
 
@@ -1388,11 +1375,9 @@ performance than the best observed gap alone.
 \paragraph{Benchmark significance and limitations.}
 To the best of our knowledge, these experiments constitute
 the first direct gate-based quantum executions of the
-standard UFLP benchmark instances cap101 and cap102.
-Their original assignment formulations require $1{,}275$
-binary variables, whereas assignment elimination and
-NDGR reduce the corresponding quantum registers to
-$16$ and $13$ qubits without changing the optimal value.
+standard UFLP benchmark instances cap101 and cap102,
+with registers reduced by assignment elimination and
+NDGR without changing the optimal value.
 The experiments therefore establish a hardware benchmark
 for these classical OR instances across superconducting
 and trapped-ion architectures. They do not establish
@@ -1485,7 +1470,7 @@ gap-B, $m{=}16$ & 12 & 0.000 & 34 & 0.000 (0.001) & $-0.1$ & 68 & 0.000 (0.000) 
 % ===========================================================================
 \subsection{Answers to the research questions}\label{sec:answers}
 
-\paragraph{RQ1 (Scalability).} Assignment elimination reduces the register from $nm+m$ to $m$ qubits, and NDGR reduces it further where the dual bound is strong: the ORLIB instances cap101 and cap102 need $1{,}275$ variables as assignment QUBOs but $16$ and $13$ qubits as H-R, and run on all three processors. The chain quadratization needs $3$ to $202$ times fewer couplings than the assignment QUBO, and on the tiny instances H-R needs $93$ to $95\%$ fewer routed two-qubit gates. The reduction removes $91$ to $97\%$ of the assignment QUBO's variables on ORLIB but nothing from the assignment-free models on the Gap classes: its reach is set by the integrality gap and the cost structure.
+\paragraph{RQ1 (Scalability).} Assignment elimination reduces the register from $nm+m$ to $m$ qubits, and NDGR reduces it further where the dual bound is strong, down to $16$ and $13$ qubits for the ORLIB instances cap101 and cap102, which run on all three processors (\cref{sec:results-hw-large}). The chain quadratization needs $3$ to $202$ times fewer couplings than the assignment QUBO, and on the tiny instances H-R needs $93$ to $95\%$ fewer routed two-qubit gates. The reduction removes $91$ to $97\%$ of the assignment QUBO's variables on ORLIB but nothing from the assignment-free models on the Gap classes: its reach is set by the integrality gap and the cost structure.
 
 \paragraph{RQ2 (Solution quality and sampling efficiency).} With one exception, an assignment-free model gives the best results under each method: PB-SA on the HUBOs ends within $0.04\%$ of the optimum on the K\"orkel--Ghosh instances against $31\%$ for the assignment QUBO, Gurobi proves the assignment-free QUBOs optimal on ORLIB but certifies none of the assignment QUBO solutions, and on hardware QAOA samples an optimum of tinyA with probability $0.83$ to $0.94$ per shot against at most $0.005$ for the assignment QUBO. The exception is D-Wave SA on the K\"orkel--Ghosh instances, where the assignment QUBO beats the quadratized models. Most of the gain comes from assignment elimination; the reduction adds smaller and less systematic gains in quality, and the Gap classes stay hard for every sampler.
 
@@ -1501,9 +1486,57 @@ gap-B, $m{=}16$ & 12 & 0.000 & 34 & 0.000 (0.001) & $-0.1$ & 68 & 0.000 (0.000) 
 \section{Conclusion}\label{sec:conclusion}
 % ===========================================================================
 
-We have replaced the assignment model of the UFLP, used in every quantum study so far, by an assignment-free polynomial in the facility variables, and we have shown that this change removes the assignment variables, the constraint penalties and the infeasible samples at once. The nested structure of the polynomial gives a cheap quadratization with local, tight penalty weights for annealers and a cheap phase separator for QAOA. The nested dual-guided reduction supplies bounds, exact fixing and an exact per-customer sparsification. For the assignment model itself we have given instance-dependent exact penalties that are attained in the worst case and are smaller than the existing bound by a factor of order $nm$.
+This study demonstrates that mathematical formulation and
+optimality-preserving preprocessing can fundamentally change
+the resources required for quantum optimization. For the UFLP,
+we exploit the classical Hammer--Beresnev pseudo-Boolean
+representation to eliminate assignment variables and the
+associated constraint penalties, while retaining a feasible
+solution for every nonzero facility vector. Its nested
+structure admits a compact, exact quadratization with
+customer-specific penalty bounds, as well as a direct
+gate-based implementation. We further establish
+worst-case tight sufficient penalties for the conventional
+assignment QUBO and develop a nested dual-guided reduction
+(NDGR) that combines classical bounds, variable fixing,
+and optimality-preserving sparsification.
 
-The experiments separate the effects. The representation alone decides the outcome on hard instances: under the same exact solver the quadratized model is proven optimal where the assignment QUBO is not closed at all, and under the same annealer it lowers the mean gap of the samples on every family but the densest. The reduction decides it where the dual is strong: it certifies most ORLIB instances outright and leaves registers of $5$ to $16$ qubits for a standard benchmark that the assignment model maps to hundreds or thousands. With these registers, cap101 and cap102, whose assignment QUBOs have $1{,}275$ variables, ran as single $16$- and $13$-qubit QAOA circuits on superconducting and trapped-ion processors, which to the best of our knowledge are the first gate-based quantum executions of these benchmark instances; every processor returned solutions within $1.1\%$ of the optimum. The limits are those of the classical structure itself: a large integrality gap leaves the lists long, and dense costs erode the advantage of the quadratized model in solution quality, though not that of the HUBO. Quantum hardware runs on the residual instances that the reduction leaves open, and initial states and mixers tailored to the assignment-free model, among them warm starts from the relaxation and cardinality-aware starts, are the natural next steps.
+The computational results show that these
+improvements extend well beyond model dimensions.
+Assignment elimination improves solution quality under
+identical solvers on most instance families, particularly
+when the higher-order formulation is optimized directly.
+Where dual-based reduction is effective, NDGR further
+decreases the required quantum resources. Two standard
+ORLIB instances, whose assignment QUBOs require $1{,}275$
+variables, are reduced to $16$ and $13$ qubits and executed
+on three gate-based quantum processors, to our knowledge
+the first such executions of these benchmark instances.
+All three processors return solutions within $1.1\%$ of
+the optimum. On smaller instances, the proposed formulations
+reduce two-qubit-gate counts by up to $95\%$ and substantially
+increase the probability of sampling an optimum.
+These gains are not universal: large integrality gaps
+limit reduction, and dense service costs can erase, or
+under some samplers reverse, the sampling advantage of
+quadratized formulations. Nor do the hardware results
+establish quantum computational advantage over classical
+optimization.
+
+Modern mathematical programming solvers owe much of their
+efficiency and scalability to extensive presolving,
+reformulation, and variable fixing before the optimization
+algorithm begins~\citep{bixby2007progress,achterberg2020presolve}.
+Quantum optimization can benefit from the same principles.
+Our results suggest that quantum algorithms should operate
+on the smallest exact, optimality-preserving representation
+that classical optimization theory can provide, rather
+than on a direct penalization of the original integer
+program. The broader lesson is that progress in quantum
+optimization need not come solely from better quantum
+algorithms or hardware: it can also come from better
+mathematical optimization before the quantum computation
+begins.
 
 \begin{acknowledgements}
 We acknowledge the use of IBM Quantum services for this work. The author gratefully acknowledges the use of the quantum system Euro-Q-Exa, co-funded by the EuroHPC JU, BMFTR (grant 13N16690), and the Bavarian State Ministry of Science and the Arts, operated by the Leibniz Supercomputing Centre (LRZ) in Garching, Germany, for providing the computational resources for this work. We acknowledge the EuroHPC Joint Undertaking for awarding this project access to the EuroHPC quantum computer PIAST-Q, hosted by the Pozna\'n Supercomputing and Networking Center (PCSS, Poland), through a EuroHPC Quantum Access Pilot call. The views expressed are those of the author, and do not reflect the official policy or position of IBM or the IBM Quantum team.
@@ -1564,6 +1597,8 @@ $f_j$ & 15 & 16 & 19 & 9\\
 \paragraph{Author contributions} Evren G{\"u}ney: Conceptualization, Methodology, Software, Formal analysis, Validation, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing, Project administration.
 
 \paragraph{Ethics approval} Not applicable.
+
+\paragraph{Use of generative AI.} A generative AI tool (Claude Opus~5.5, Anthropic) assisted with code and language checks. The author reviewed, tested and verified all such output and takes full responsibility for the code, the results and the text.
 
 \paragraph{Data and code availability} The C\# implementation, the Python scripts for the quantum simulations and the hardware runs, the instance files (including the generated instances and the two small instances of \cref{sec:results-tiny}) and the raw result files that produce every table and figure are available at \url{https://github.com/guneye-academic/QuboUflp}. The classical experiments are regenerated by the \texttt{pipeline} command of the C\# program, one launch profile per experiment, on the instance lists in \texttt{data/}; the quantum simulations by the Python scripts in \texttt{quantum/} from the same exported model files; and every table and figure of \cref{sec:experiments} by the scripts in \texttt{scripts/}. The file \texttt{REPRODUCE.md} in the repository lists every step with its command line, its output files and the tables and figures it produces. Instance files are downloaded from the OR-Library and the UflLib library of discrete location problems; the generated instances carry their optimum, and the K\"orkel--Ghosh instances the current literature values with their sources, in sidecar files. The hardware runs cannot be regenerated; their raw counts, job identifiers and, where recorded, the device calibration are included. All simulations and samplers are seeded. Software: .NET~8 and Gurobi~12.0 for the classical part; Python~3.12 with Qiskit~2.6.0, Qiskit Aer~0.18.0, qiskit-ibm-runtime~0.50.0, \texttt{dwave-samplers}~1.8.0, NumPy~2.5.4 and SciPy~1.18.1 for the quantum part; the PIAST-Q jobs were submitted with \texttt{pcss-qapi}~0.4.1 and \texttt{qiskit-aqt-provider}~2.0.0 under Qiskit~2.4.1. The version used in this paper, release \texttt{v1.0-mpc}, is archived at Zenodo under \url{https://doi.org/10.5281/zenodo.24876229}.
 
