@@ -3,7 +3,7 @@
 This guide reproduces every table and figure of
 
 > E. Güney, *Assignment-free formulations and exact problem reduction for quantum optimization of the uncapacitated
-> facility location problem*, submitted to Mathematical Programming Computation.
+> facility location problem*, submitted for publication.
 
 It is organized in three levels. Each step gives the command, its run time on the author's machine, its output and
 the part of the paper it feeds. `docs/PAPER_MAP.md` lists the same mapping from the paper's side.

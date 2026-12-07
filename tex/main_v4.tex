@@ -1,11 +1,11 @@
 \RequirePackage{fix-cm}
-% Mathematical Programming Computation: Springer svjour3, option smallextended (journal instructions);
+% Mathematical Methods of Operations Research: Springer svjour3, option smallextended;
 % envcountsect keeps the class's internal theorem counter well defined (without it the class registers the
 % counter under a nonexistent chapter counter, which makes cleveref loop); our own environments are defined below
 \documentclass[smallextended,envcountsect]{svjour3}
 %\usepackage[a4paper,margin=1.2cm]{geometry}  % proof-reading copy only
 \smartqed
-\journalname{Mathematical Programming Computation}
+\journalname{Mathematical Methods of Operations Research}
 % svjour3 predefines theorem-like environments; we undefine those we use and define them with amsthm,
 % so that numbering (Theorem 3.2, Lemma 3.3, ...) and cleveref names stay correct
 \let\theorem\relax\let\endtheorem\relax\let\lemma\relax\let\endlemma\relax
@@ -89,35 +89,32 @@
 \maketitle
 
 \begin{abstract}
-Quantum optimization approaches to the uncapacitated facility
-location problem (UFLP) commonly use assignment-based quadratic
-unconstrained binary optimization (QUBO) formulations, with one variable per customer--facility pair and costly constraint penalties.
-We investigate an assignment-free alternative based on the classical
-Hammer--Beresnev pseudo-Boolean formulation, representing the
-objective through nested noncoverage terms in facility-opening
-variables alone.
-We derive customer-specific, worst-case tight sufficient penalty
-bounds for the assignment QUBO and an exact structured quadratization
-of the higher-order model with linearly many auxiliary variables
-and interactions and local penalty bounds. A nested dual-guided
-reduction (NDGR) combines bound-free elimination, dual ascent
-and tests based on the linear relaxation to sparsify customer--facility lists while
-preserving optimality. Experiments on ORLIB, Kochetov--Ivanenko
-and K\"orkel--Ghosh benchmarks compare exact optimization,
-simulated annealing and the quantum approximate optimization
-algorithm (QAOA). Direct higher-order formulations
-provide strong sampling performance on difficult instances,
-while NDGR further reduces model dimensions where dual-based
-elimination is effective. On two ORLIB instances with $50$
-customers and $25$ facilities, assignment elimination and
-NDGR reduce $1{,}275$ variables to $16$ and $13$ logical qubits.
-On three gate-based quantum processors, the reduced formulation
-samples an optimum on a selected small instance with probability
-$0.83$--$0.94$ per shot, versus at most $0.005$ for the
-assignment QUBO, while requiring up to $95\%$ fewer transpiled
-two-qubit gates. These results demonstrate substantial gains
-in quantum resource efficiency and solution quality from
-formulation and optimality-preserving preprocessing.
+The uncapacitated facility location problem (UFLP) is usually
+brought to quantum optimizers as an assignment-based quadratic
+unconstrained binary optimization (QUBO) model, with one variable per
+customer--facility pair and penalty weights chosen generically or
+empirically. We develop the mathematical basis for a smaller exact
+alternative. First, we derive customer-specific penalty bounds for the
+assignment QUBO that are sufficient for exactness and tight in the
+worst case. Second, starting from the Hammer--Beresnev pseudo-Boolean
+formulation in the facility-opening variables alone, we give an exact
+quadratization of its nested noncoverage terms with linearly many
+auxiliary variables and interactions and local penalty bounds. Third,
+a nested dual-guided reduction (NDGR) combines bound-free elimination,
+dual ascent and tests based on the linear relaxation into an
+optimality-preserving sparsification of the customer--facility lists.
+Experiments on ORLIB, Kochetov--Ivanenko and K\"orkel--Ghosh benchmarks
+compare these models with the assignment QUBO under exact optimization,
+simulated annealing and the quantum approximate optimization algorithm
+(QAOA). The higher-order formulation gives the best samples on
+difficult instances, and NDGR further reduces model dimensions where
+dual-based elimination is effective: on two ORLIB instances with $50$
+customers and $25$ facilities, the $1{,}275$ variables of the
+assignment QUBO shrink to $16$ and $13$ qubits. On three gate-based
+quantum processors, the reduced formulation samples an optimum of a
+small instance with probability $0.83$--$0.94$ per shot, against at
+most $0.005$ for the assignment QUBO, with up to $95\%$ fewer
+transpiled two-qubit gates.
 
 \keywords{Uncapacitated facility location \and Pseudo-Boolean optimization \and QUBO \and Problem reduction \and QAOA \and Quantum hardware}
 \subclass{90B80 \and 90C27 \and 90C09 \and 81P68}
@@ -127,7 +124,7 @@ formulation and optimality-preserving preprocessing.
 \section{Introduction}\label{sec:intro}
 % ===========================================================================
 
-The uncapacitated facility location problem (UFLP), also called the simple plant location problem, asks which facilities to open, each at a fixed cost, so that the sum of fixed costs and of the costs of serving every customer from its cheapest open facility is minimal. It is NP-hard, it is one of the most studied models in location science~\citep{cornuejols1990uflp,laporte2019location}, and it is at the same time well understood classically: the strong linear relaxation is often integral in practice, Erlenkotter's dual-based procedure~\citep{erlenkotter1978dual} and its refinements~\citep{korkel1989exact} solve instances with hundreds of facilities to optimality, and the benchmark families that remain difficult for exact methods are mainly those with a large integrality gap~\citep{kochetov2005difficult} or with cost structures that limit dual-based preprocessing. This combination of practical relevance, a rich polyhedral theory and a known hardness landscape is what makes the UFLP attractive as a benchmark for quantum optimization: it is a problem where one can tell apart what the quantum solver contributes from what the classical optimization theory already provides. Benchmarks of this kind are a recognized need of the field~\citep{abbas2024challenges}, and recent benchmark libraries for quantum optimization deliberately collect problem classes that are hard for state-of-the-art classical solvers, together with classical baseline results~\citep{koch2025qoblib}.
+The uncapacitated facility location problem (UFLP), also called the simple plant location problem, asks which facilities to open, each at a fixed cost, so that the sum of fixed costs and of the costs of serving every customer from its cheapest open facility is minimal. It is NP-hard, it is one of the most studied models in location science~\citep{cornuejols1990uflp,laporte2019location}, and it is at the same time well understood classically: the strong linear relaxation is often integral in practice, Erlenkotter's dual-based procedure~\citep{erlenkotter1978dual} and its refinements~\citep{korkel1989exact} solve instances with hundreds of facilities to optimality, and the benchmark families that remain difficult for exact methods are mainly those with a large integrality gap~\citep{kochetov2005difficult} or with cost structures that limit dual-based preprocessing. This combination of practical relevance, a rich polyhedral theory and a known hardness landscape makes the UFLP a natural test case for a question of mathematical optimization that quantum computing raises: how to bring a constrained combinatorial problem into the unconstrained binary form that quantum solvers require without losing exactness or inflating the model. We answer it for the UFLP with three mathematical results: exact, worst-case tight penalty weights for the standard assignment QUBO; an exact quadratization of linear size for the assignment-free Hammer--Beresnev polynomial; and an optimality-preserving reduction of that polynomial built from classical dual-based tests. We compare the resulting models computationally with the state of the art for quantum formulations of the UFLP, the assignment QUBO with generic~\citep{broesamle2026location} or empirical~\citep{li2026uflp} penalty weights. The UFLP is also a good benchmark for quantum optimization: it is a problem where one can tell apart what the quantum solver contributes from what the classical optimization theory already provides. Benchmarks of this kind are a recognized need of the field~\citep{abbas2024challenges}, and recent benchmark libraries for quantum optimization deliberately collect problem classes that are hard for state-of-the-art classical solvers, together with classical baseline results~\citep{koch2025qoblib}.
 
 A common way to solve combinatorial problems on quantum annealers and with the quantum approximate optimization algorithm (QAOA)~\citep{farhi2014qaoa} is to write them as an unconstrained objective over binary variables: a quadratic unconstrained binary optimization (QUBO) model for annealers, which need quadratic interactions, and a quadratic or higher-order one for gate-based QAOA. The standard route to such a model goes through the integer program: constraints are moved into the objective as quadratic penalties, inequalities receive slack variables, and a penalty weight is chosen that is large enough to make every infeasible configuration more expensive than the optimum~\citep{lucas2014ising,glover2022tutorial}. The quantum studies of the UFLP in the literature follow this route, with one variation: Wang et al.~\citep{wang2024vqapfs} keep the one-hot assignment constraints feasible through the mixer of a variational ansatz and penalize only the linking constraints. Li et al.~\citep{li2026uflp} penalize the assignment and linking constraints of the classical model and solve the resulting QUBO with Gurobi, D-Wave's hybrid solver and a proprietary solver on instances with up to $250{,}000$ variables; the penalty is chosen empirically as a percentage of the optimal value. Broesamle and Nickel~\citep{broesamle2026location} give QUBO models for $p$-median, $p$-center, capacitated fixed-charge location and related problems with a generic penalty bound equal to the sum of all cost coefficients, and run QAOA on a noise-free simulator for instances with three or four sites. Ding et al.~\citep{ding2021logistic} wrap a quantum-annealed assignment subproblem in a classical simulated-annealing search over facility sets. Ciacco et al.~\citep{ciacco2024twolevel} treat a two-level variant with a heuristic network reduction.
 
@@ -815,6 +812,8 @@ Gap-A/B/C (30 inst.), K\"orkel--Ghosh (6 inst.) & 100, 250, 500 & \citep{li2026u
 
 
 \paragraph{Solvers.} All computations ran on a Windows~11 laptop (Intel Core~i7, 2.88~GHz, 16~GB RAM); times are wall-clock times, with Gurobi~12.0 at its default thread setting. Code, instances and raw results are at \url{https://github.com/guneye-academic/QuboUflp}. \emph{Exact:} Gurobi on the standard integer program~\eqref{eq:ip}, which supplies the reference optimum, and on every QUBO, linearized for a strong relaxation (\texttt{PreQLinearize}$=1$): in a pilot on five instances the four settings of this parameter give identical results on the quadratized models, this one give the best incumbents on the assignment QUBO, and under none of them did the assignment QUBO's bound become informative. \emph{Annealing:} Two simulated annealers with the same budgets, from random states: $500$ reads of $1{,}000$ sweeps on the tiny and small sets, $100$ reads of $1{,}000$ sweeps on ORLIB and the Gap classes and $20$ reads of $200$ sweeps on the K\"orkel--Ghosh instances, each read scored by its final state. D-Wave SA, the sampler of \texttt{dwave-samplers}, takes the QUBOs only. PB-SA, our simulated annealing on the pseudo-Boolean model itself, takes the QUBOs and the HUBOs alike: it flips one bit at a time, evaluates the change of a polynomial of any degree from counters of the false literals of each term, and follows the temperature schedule of \texttt{dwave-samplers}. On the QUBOs the two agree within sampling noise (on all $24$ model--instance pairs of a check on the tiny set, and in the family means of every set), so D-Wave SA serves as the cross-check and PB-SA extends the same sampler to the HUBOs. \emph{QAOA:} We run plain QAOA from the uniform state on every model (where it fits the $22$-qubit simulation limit) with depth $p\in\{1,2\}$. The angles are optimized on the exact expectation by Nelder--Mead~\citep{nelder1965simplex} from $8$ random starts and from the interpolated $(p-1)$-layer angles. \emph{Quantum hardware:} the angles found in simulation are executed unchanged on IBM's \texttt{ibm\_fez}, on EQE1 (Euro-Q-Exa), an IQM Radiance device at the Leibniz Supercomputing Centre, and on PIAST-Q, an AQT trapped-ion device at PCSS (\cref{sec:results-ibm}). All samplers are seeded.
+
+\paragraph{Use of generative AI.} A generative AI tool (Claude Opus~5.5, Anthropic) assisted with code and language checks. The author reviewed, tested and verified all such output and takes full responsibility for the code, the results and the text.
 
 \paragraph{Metrics.} To compare scalability we record the number of variables, or qubits, and of interaction terms (\cref{tab:sizes}), whether the model fits in $22$ qubits, and the transpiled two-qubit gate count and depth of one QAOA layer for each instance and model. For solution quality we compute the optimality gap of the best and of the average sample, the fraction of samples that yield a feasible solution, the probability of the optimum and of a solution within $1\%$ of it. For the exact solver we collect the gap of its best solution to the known optimum and its optimality gap against its own bound.
 
@@ -1598,8 +1597,7 @@ $f_j$ & 15 & 16 & 19 & 9\\
 
 \paragraph{Ethics approval} Not applicable.
 
-\paragraph{Use of generative AI.} A generative AI tool (Claude Opus~5.5, Anthropic) assisted with code and language checks. The author reviewed, tested and verified all such output and takes full responsibility for the code, the results and the text.
 
-\paragraph{Data and code availability} The C\# implementation, the Python scripts for the quantum simulations and the hardware runs, the instance files (including the generated instances and the two small instances of \cref{sec:results-tiny}) and the raw result files that produce every table and figure are available at \url{https://github.com/guneye-academic/QuboUflp}. The classical experiments are regenerated by the \texttt{pipeline} command of the C\# program, one launch profile per experiment, on the instance lists in \texttt{data/}; the quantum simulations by the Python scripts in \texttt{quantum/} from the same exported model files; and every table and figure of \cref{sec:experiments} by the scripts in \texttt{scripts/}. The file \texttt{REPRODUCE.md} in the repository lists every step with its command line, its output files and the tables and figures it produces. Instance files are downloaded from the OR-Library and the UflLib library of discrete location problems; the generated instances carry their optimum, and the K\"orkel--Ghosh instances the current literature values with their sources, in sidecar files. The hardware runs cannot be regenerated; their raw counts, job identifiers and, where recorded, the device calibration are included. All simulations and samplers are seeded. Software: .NET~8 and Gurobi~12.0 for the classical part; Python~3.12 with Qiskit~2.6.0, Qiskit Aer~0.18.0, qiskit-ibm-runtime~0.50.0, \texttt{dwave-samplers}~1.8.0, NumPy~2.5.4 and SciPy~1.18.1 for the quantum part; the PIAST-Q jobs were submitted with \texttt{pcss-qapi}~0.4.1 and \texttt{qiskit-aqt-provider}~2.0.0 under Qiskit~2.4.1. The version used in this paper, release \texttt{v1.0-mpc}, is archived at Zenodo under \url{https://doi.org/10.5281/zenodo.24876229}.
+\paragraph{Data and code availability} The C\# implementation, the Python scripts for the quantum simulations and the hardware runs, the instance files (including the generated instances and the two small instances of \cref{sec:results-tiny}) and the raw result files that produce every table and figure are available at \url{https://github.com/guneye-academic/QuboUflp}. The classical experiments are regenerated by the \texttt{pipeline} command of the C\# program, one launch profile per experiment, on the instance lists in \texttt{data/}; the quantum simulations by the Python scripts in \texttt{quantum/} from the same exported model files; and every table and figure of \cref{sec:experiments} by the scripts in \texttt{scripts/}. The file \texttt{REPRODUCE.md} in the repository lists every step with its command line, its output files and the tables and figures it produces. Instance files are downloaded from the OR-Library and the UflLib library of discrete location problems; the generated instances carry their optimum, and the K\"orkel--Ghosh instances the current literature values with their sources, in sidecar files. The hardware runs cannot be regenerated; their raw counts, job identifiers and, where recorded, the device calibration are included. All simulations and samplers are seeded. Software: .NET~8 and Gurobi~12.0 for the classical part; Python~3.12 with Qiskit~2.6.0, Qiskit Aer~0.18.0, qiskit-ibm-runtime~0.50.0, \texttt{dwave-samplers}~1.8.0, NumPy~2.5.4 and SciPy~1.18.1 for the quantum part; the PIAST-Q jobs were submitted with \texttt{pcss-qapi}~0.4.1 and \texttt{qiskit-aqt-provider}~2.0.0 under Qiskit~2.4.1. The version used in this paper, release \texttt{v1.1-mpc}, is archived at Zenodo under \url{https://doi.org/10.5281/zenodo.24950794}.
 
 \end{document}

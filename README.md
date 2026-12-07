@@ -3,7 +3,7 @@
 Code, instances and results of the paper
 
 > E. Güney, *Assignment-free formulations and exact problem reduction for quantum optimization of the uncapacitated
-> facility location problem*, submitted to Mathematical Programming Computation.
+> facility location problem*, submitted for publication.
 
 ## Reproducing the paper in three commands
 
